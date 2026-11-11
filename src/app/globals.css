@@ -252,7 +252,7 @@ select:focus-visible {
   display: none;
 }
 .hero {
-  background: linear-gradient(to top right, #edf5fb 0%, #f7fbfe 45%, #ffffff 85%);
+  background: linear-gradient(to top right, #c9e1f3 0%, #e8f2fa 50%, #ffffff 90%);
   height: 850px;
   position: relative;
   isolation: isolate;
