@@ -28,3 +28,7 @@ The private preview remains non-indexable. Editorial content and real issuer dat
 ## Journal composition
 
 The Journal takes structural inspiration from Miles R Us: one lead feature, compact supporting stories, and subject-specific utility. Its card collage, paper note, typography, and gold/navy palette are original to this site. Topic filtering wraps server-rendered story content; the glossary uses native details elements. No new runtime dependencies or content API calls were added.
+
+## Homepage editorial composition
+
+The card fan leads into a compact contents strip, an illustrated five-type directory with a paper note, asymmetric Journal stories, and an overlapping two-card comparison. Reuses existing content and SVG artwork. All new homepage sections render on the server; no new client state, dependencies, or API calls. Route styles live in home.css; superseded homepage rules were removed from globals.css.
