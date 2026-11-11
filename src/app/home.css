@@ -457,3 +457,19 @@
     transition: none;
   }
 }
+/* Keep the overlaid navigation and card controls clear of the fan. */
+@media (min-width: 1151px) {
+  .hero { height: 900px; }
+  .hero-copy { top: 120px; }
+  .fan-experience { --deck-top: 375px; }
+  .fan-caption { top: 740px; }
+  .fan-selector { bottom: 60px; }
+}
+@media (min-width: 601px) and (max-width: 1150px) {
+  .hero-copy { top: 115px; }
+  .fan-caption { top: 655px; }
+  .fan-instruction { top: 28px; }
+}
+@media (max-width: 600px) {
+  .fan-stage { height: 410px; }
+}
