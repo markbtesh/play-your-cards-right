@@ -14,7 +14,7 @@ export function Header() {
     ["The journal", "/journal/"],
   ];
   return (
-    <header className="header">
+    <header className={pathname === "/" ? "header header-overlay" : "header"}>
       <div className="header-inner">
         <Link
           href="/"
