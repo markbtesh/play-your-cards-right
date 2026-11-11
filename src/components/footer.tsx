@@ -14,8 +14,8 @@ export function Footer() {
             </span>
           </Link>
           <p>
-            A little knowledge.
-            <br />A better hand.
+            Credit card guides
+            <br />& comparisons.
           </p>
           <nav aria-label="Footer navigation">
             <Link href="/cards/">Explore cards</Link>

@@ -63,14 +63,6 @@
 .home-note .text-link {
   font-size: 12px;
 }
-.home-note-signature {
-  display: block;
-  border-top: 1px solid #d9cfbd;
-  margin-top: 30px;
-  padding-top: 15px;
-  font-size: 10px;
-  letter-spacing: 0.03em;
-}
 .home-directory-item {
   display: grid;
   grid-template-columns: 20px 108px 1fr 20px;
@@ -183,13 +175,6 @@
 .home-story-paper em {
   font-style: normal;
   color: #9c7e43;
-}
-.home-scene-caption {
-  position: absolute;
-  bottom: 20px;
-  left: 25px;
-  font-size: 8px;
-  letter-spacing: 0.08em;
 }
 .home-story-meta {
   display: flex;
@@ -330,24 +315,6 @@
   color: var(--muted);
   margin-top: 18px;
 }
-.home-point {
-  border-top: 1px solid var(--navy);
-  padding-block: 50px 70px;
-  display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
-  align-items: start;
-  gap: 30px;
-}
-.home-point h2 {
-  font-size: 42px;
-}
-.home-point h2 span {
-  color: var(--muted);
-}
-.home-point > .text-link {
-  justify-self: end;
-  margin-top: 8px;
-}
 @media (max-width: 1000px) {
   .home-contents > .eyebrow {
     display: none;
@@ -390,13 +357,6 @@
   .home-comparison-art {
     height: 360px;
   }
-  .home-point {
-    grid-template-columns: 1fr 2fr;
-  }
-  .home-point > .text-link {
-    grid-column: 2;
-    justify-self: start;
-  }
 }
 @media (max-width: 700px) {
   .home-contents {
@@ -433,9 +393,6 @@
   .home-note > p {
     font-size: 28px;
     max-width: 280px;
-  }
-  .home-note-signature {
-    margin-top: 20px;
   }
   .home-directory-item {
     grid-template-columns: 15px 83px 1fr 15px;
@@ -490,17 +447,6 @@
   }
   .home-comparison-copy h2 {
     font-size: 44px;
-  }
-  .home-point {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding-block: 35px 50px;
-  }
-  .home-point h2 {
-    font-size: 38px;
-  }
-  .home-point > .text-link {
-    grid-column: auto;
   }
   .home-directory-foot {
     font-size: 7px;

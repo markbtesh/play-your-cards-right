@@ -17,10 +17,10 @@ const profiles: CardProfile[] = [
     slug: "travel",
     name: "The Explorer",
     label: "Travel rewards",
-    eyebrow: "FOR YOUR NEXT CHAPTER",
+    eyebrow: "POINTS & MILES",
     tone: "navy",
     description:
-      "Turn everyday spending into possibilities beyond your everyday.",
+      "Compare points, miles, redemption options, and travel benefits.",
     idealFor:
       "People who want flexible travel rewards and enjoy planning redemptions.",
     rewardStyle: "Points or miles, with redemption rules that vary by issuer.",
@@ -37,10 +37,9 @@ const profiles: CardProfile[] = [
     slug: "cash-back",
     name: "The Everyday",
     label: "Cash back",
-    eyebrow: "A LITTLE MORE FROM EVERYDAY",
+    eyebrow: "CASH REWARDS",
     tone: "sage",
-    description:
-      "A simpler way to make the ordinary feel a little more rewarding.",
+    description: "Compare cash rewards, spending categories, and earning caps.",
     idealFor: "People who prefer straightforward rewards on regular purchases.",
     rewardStyle: "Cash rewards, sometimes with spending categories or caps.",
     fee: "Check annual fees and compare net rewards after costs.",
@@ -55,10 +54,9 @@ const profiles: CardProfile[] = [
     slug: "premium",
     name: "The Reserve",
     label: "Premium perks",
-    eyebrow: "THE DETAILS MAKE THE DIFFERENCE",
+    eyebrow: "FEES & BENEFITS",
     tone: "gold",
-    description:
-      "Look beyond the welcome offer. Find the benefits that belong in your life.",
+    description: "Check annual fees, travel benefits, and credit restrictions.",
     idealFor:
       "Frequent travelers who can use the included benefits consistently.",
     rewardStyle: "Rewards combined with travel or lifestyle benefits.",
@@ -75,9 +73,9 @@ const profiles: CardProfile[] = [
     slug: "building-credit",
     name: "The Beginning",
     label: "Building credit",
-    eyebrow: "A STRONGER START",
+    eyebrow: "STARTER & SECURED CARDS",
     tone: "cream",
-    description: "Understand the essentials before making your next move.",
+    description: "Review deposits, account fees, and credit reporting.",
     idealFor: "People exploring starter or secured card options.",
     rewardStyle: "Focus on manageable costs and clear account terms first.",
     fee: "Check deposits, annual fees, and other account charges.",
@@ -93,10 +91,9 @@ const profiles: CardProfile[] = [
     slug: "business",
     name: "The Enterprise",
     label: "Business",
-    eyebrow: "BUILT AROUND YOUR AMBITION",
+    eyebrow: "BUSINESS EXPENSES",
     tone: "ink",
-    description:
-      "Put your business spending in perspective, one decision at a time.",
+    description: "Compare employee cards, expense controls, and payment terms.",
     idealFor:
       "Business owners comparing expense controls and account features.",
     rewardStyle: "Rewards may emphasize business spending categories.",
@@ -125,9 +122,9 @@ export type Article = {
 const articles: Article[] = [
   {
     slug: "find-your-card-fit",
-    title: "The right card starts with you. Not a welcome bonus.",
+    title: "How to choose a credit card",
     description:
-      "A thoughtful framework for finding a card that fits the life you already live.",
+      "What to check: spending categories, fees, interest, and rewards.",
     category: "THE STARTING POINT",
     art: "compass",
     minutes: 3,
@@ -177,9 +174,9 @@ const articles: Article[] = [
   },
   {
     slug: "credit-card-terms",
-    title: "A little credit knowledge goes a long way.",
+    title: "Credit card terms explained",
     description:
-      "An approachable introduction to the terms behind your next card decision.",
+      "APR, grace periods, balance transfers, and cardholder agreements.",
     category: "CREDIT, EXPLAINED",
     art: "steps",
     minutes: 3,
