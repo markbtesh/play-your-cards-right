@@ -29,9 +29,9 @@ try {
     fullPage: true,
   });
   for (const [topic, title] of [
-    ["Choosing a card", "The right card starts with you. Not a welcome bonus."],
+    ["Choosing a card", "How to choose a credit card"],
     ["Costs & value", "Is that annual fee really worth it?"],
-    ["Credit basics", "A little credit knowledge goes a long way."],
+    ["Credit basics", "Credit card terms explained"],
   ]) {
     await page.getByRole("button", { name: topic, exact: true }).click();
     assert.equal(await page.locator(".journal-story").count(), 1);
