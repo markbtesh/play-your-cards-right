@@ -24,3 +24,7 @@ Mobile gives the headline its own reading area above the cropped card scene. The
 Desktop/mobile screenshots are inspected during implementation. Automated browser checks cover card sweep and tilt, category links, search, comparisons, mobile navigation, reduced motion, console errors, and horizontal overflow at 320, 390, 768, and 1440 pixels. Static-output checks cover internal assets and links, metadata, structured data, and the modern initial JavaScript budget.
 
 The private preview remains non-indexable. Editorial content and real issuer data are still prerequisites for public launch.
+
+## Journal composition
+
+The Journal takes structural inspiration from Miles R Us: one lead feature, compact supporting stories, and subject-specific utility. Its card collage, paper note, typography, and gold/navy palette are original to this site. Topic filtering wraps server-rendered story content; the glossary uses native details elements. No new runtime dependencies or content API calls were added.
