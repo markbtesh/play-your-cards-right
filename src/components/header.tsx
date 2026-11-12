@@ -1,14 +1,32 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useRef, useEffect, type ReactNode } from "react";
 import { Arrow, Suit } from "./icons";
 
-export function Header() {
+export function Header({ cardMenu }: { cardMenu: ReactNode }) {
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      if (menu.current && !menu.current.contains(event.target as Node))
+        menu.current.open = false;
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menu.current?.open) {
+        menu.current.open = false;
+        menu.current.querySelector("summary")?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const links = [
-    ["Explore cards", "/cards/"],
     ["Compare", "/compare/"],
     ["Learn", "/learn/"],
     ["The journal", "/journal/"],
@@ -43,6 +61,22 @@ export function Header() {
           aria-label="Main navigation"
           className={open ? "nav open" : "nav"}
         >
+          <details ref={menu} className="card-menu">
+            <summary>
+              Explore cards <span aria-hidden="true">⌄</span>
+            </summary>
+            <div
+              className="card-menu-panel"
+              onClick={(event) => {
+                if ((event.target as HTMLElement).closest("a")) {
+                  if (menu.current) menu.current.open = false;
+                  setOpen(false);
+                }
+              }}
+            >
+              {cardMenu}
+            </div>
+          </details>
           {links.map(([label, url]) => (
             <Link
               key={url}

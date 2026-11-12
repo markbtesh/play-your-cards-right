@@ -1,0 +1,320 @@
+.card-menu summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+.card-menu summary::-webkit-details-marker {
+  display: none;
+}
+.card-menu summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+.card-menu[open] summary {
+  color: #8d713d;
+}
+.card-menu-panel {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 36px;
+  right: 36px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 28px;
+  box-shadow: 0 20px 35px #132d4314;
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+}
+.card-menu-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+}
+.card-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 30px;
+}
+.card-menu-grid > a {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 5px !important;
+}
+.card-menu-grid > a:after {
+  display: none;
+}
+.card-menu-grid .credit-card {
+  width: 100%;
+  max-width: 170px;
+  transition: transform 0.2s;
+}
+.card-menu-grid > a:hover .credit-card {
+  transform: translateY(-4px) rotate(-3deg);
+}
+.card-menu-grid strong {
+  font-weight: 500;
+  font-size: 17px;
+}
+.card-menu-grid span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.card-menu-note {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 24px;
+}
+.type-directory {
+  border-top: 1px solid var(--navy);
+}
+.type-directory.has-selection {
+  padding-bottom: 120px;
+}
+.type-directory .profile-card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  column-gap: 40px;
+  row-gap: 22px;
+  border-bottom: 1px solid var(--line);
+  padding: 35px 0;
+}
+.type-directory .profile-art {
+  height: auto;
+  padding: 20px 0;
+  background: none;
+  grid-row: 1/4;
+  align-self: start;
+}
+.type-directory .profile-art .credit-card {
+  width: 100%;
+  transform: rotate(-7deg);
+}
+.type-summary h2 {
+  font-size: 32px;
+  margin: 9px 0;
+}
+.type-summary > p:last-child {
+  font-size: 14px;
+  color: var(--muted);
+}
+.type-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin: 0;
+}
+.type-facts dt {
+  font-size: 10px;
+  font-weight: 600;
+  margin-bottom: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.type-facts dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.type-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.compare-toggle {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  font-size: 12px;
+  min-width: 115px;
+}
+.compare-toggle[aria-pressed="true"] {
+  border-color: var(--navy);
+  background: #edf5fb;
+}
+.compare-toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.compare-tray {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1100px, calc(100% - 40px));
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 35px #132d4326;
+  padding: 20px 24px;
+}
+.compare-tray > div:first-child {
+  min-width: 170px;
+}
+.compare-tray strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.compare-tray [aria-live] {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.tray-selection {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+.tray-selection button {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border: 0;
+  background: #eff3f6;
+  padding: 10px;
+  font-size: 12px;
+}
+.tray-clear {
+  border: 0;
+  background: none;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.compare-tray .button {
+  font-size: 12px;
+  padding: 12px 18px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.compare-tray .button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+@media (max-width: 850px) {
+  .card-menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .type-directory .profile-card {
+    grid-template-columns: 120px 1fr;
+    column-gap: 25px;
+  }
+  .type-facts {
+    gap: 18px;
+  }
+  .compare-tray {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .tray-selection {
+    min-width: 40%;
+  }
+}
+@media (max-width: 600px) {
+  .card-menu-panel {
+    position: static;
+    max-height: none;
+    padding: 18px 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .card-menu-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .card-menu-grid > a {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    column-gap: 16px;
+    row-gap: 4px;
+  }
+  .card-menu-grid .credit-card {
+    grid-row: 1/3;
+    align-self: center;
+  }
+  .card-menu-grid strong {
+    font-size: 14px;
+  }
+  .card-menu-grid span {
+    font-size: 11px;
+  }
+  .header .nav.open {
+    max-height: calc(100dvh - 78px);
+    overflow: auto;
+  }
+  .type-directory .profile-card {
+    grid-template-columns: 80px 1fr;
+    gap: 18px;
+    padding: 28px 0;
+  }
+  .type-directory .profile-art {
+    grid-row: auto;
+    padding: 12px 0;
+  }
+  .type-summary h2 {
+    font-size: 25px;
+  }
+  .type-summary > p:last-child {
+    font-size: 12px;
+  }
+  .type-facts {
+    grid-column: 1/-1;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .type-facts > div {
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    gap: 15px;
+  }
+  .type-facts dt {
+    font-size: 9px;
+  }
+  .type-facts dd {
+    font-size: 12px;
+  }
+  .type-actions {
+    grid-column: 1/-1;
+  }
+  .type-actions .text-link {
+    font-size: 12px;
+    gap: 10px;
+  }
+  .compare-tray {
+    width: calc(100% - 20px);
+    bottom: 10px;
+    padding: 14px;
+    gap: 12px;
+  }
+  .compare-tray > div:first-child {
+    width: 100%;
+  }
+  .tray-selection {
+    flex-basis: 100%;
+  }
+  .type-directory.has-selection {
+    padding-bottom: 240px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-menu-grid .credit-card {
+    transition: none;
+  }
+}

@@ -12,15 +12,11 @@ export default function CardsPage() {
     <main id="main" className="container interior">
       <Breadcrumbs items={[{ name: "Explore cards", path: "/cards/" }]} />
       <div className="page-intro">
-        <p className="eyebrow">FIND YOUR STARTING POINT</p>
-        <h1>
-          A card for your
-          <br />
-          <em>kind of life.</em>
-        </h1>
+        <p className="eyebrow">THE CARD DIRECTORY</p>
+        <h1>Explore card types.</h1>
         <p>
-          Get to know the different card types, then decide which questions
-          matter most to you.
+          Review rewards, costs, and restrictions. Select two categories to
+          compare.
         </p>
       </div>
       <div className="notice">

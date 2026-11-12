@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
+import Link from "next/link";
+import { CardArt } from "@/components/card-art";
+import { getProfiles } from "@/lib/content";
+import "./directory.css";
 import { Footer } from "@/components/footer";
 import { indexable, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -34,7 +38,28 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header />
+        <Header
+          cardMenu={
+            <>
+              <div className="card-menu-heading">
+                <span className="eyebrow">EXPLORE CARD TYPES</span>
+                <Link href="/cards/">View all types ↗</Link>
+              </div>
+              <div className="card-menu-grid">
+                {getProfiles().map((profile) => (
+                  <Link key={profile.slug} href={`/cards/${profile.slug}/`}>
+                    <CardArt profile={profile} />
+                    <strong>{profile.label}</strong>
+                    <span>{profile.description}</span>
+                  </Link>
+                ))}
+              </div>
+              <p className="card-menu-note">
+                Category guides, not individual issuer offers.
+              </p>
+            </>
+          }
+        />
         {children}
         <Footer />
       </body>

@@ -32,3 +32,7 @@ The Journal takes structural inspiration from Miles R Us: one lead feature, comp
 ## Homepage editorial composition
 
 The card fan leads into a compact contents strip, an illustrated five-type directory with a paper note, asymmetric Journal stories, and an overlapping two-card comparison. Reuses existing content and SVG artwork. All new homepage sections render on the server; no new client state, dependencies, or API calls. Route styles live in home.css; superseded homepage rules were removed from globals.css.
+
+## Category navigation and comparison
+
+The header receives server-rendered category menu content. The directory keeps filtering and a two-category tray in its existing client component. Selection persists across filtering and transfers through validated first/second query parameters to the comparison page. No product offers, API requests, or new dependencies.

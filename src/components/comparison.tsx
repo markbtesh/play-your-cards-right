@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import type { CardProfile } from "@/lib/content";
 import { CardArt } from "./card-art";
@@ -16,6 +16,15 @@ const rows: {
 export function Comparison({ profiles }: { profiles: CardProfile[] }) {
   const [left, setLeft] = useState(profiles[0].slug),
     [right, setRight] = useState(profiles[1].slug);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const first = profiles.find((p) => p.slug === params.get("first"));
+    const second = profiles.find((p) => p.slug === params.get("second"));
+    if (first && second && first.slug !== second.slug) {
+      setLeft(first.slug);
+      setRight(second.slug);
+    }
+  }, [profiles]);
   const selected = [
     profiles.find((p) => p.slug === left)!,
     profiles.find((p) => p.slug === right)!,
