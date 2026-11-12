@@ -1,125 +1,151 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type { CardProfile } from "@/lib/content";
 import { CardArt } from "./card-art";
 import { Arrow } from "./icons";
-import { CompareTray } from "./compare-tray";
-import { useCardSelection } from "./use-card-selection";
-export type HomeProfile = Pick<
-  CardProfile,
-  "slug" | "label" | "name" | "tone" | "idealFor"
->;
-export function HomeDirectory({ profiles }: { profiles: HomeProfile[] }) {
-  const { selected, toggle, clear } = useCardSelection();
+const goals = [
+  "Travel more",
+  "Earn cash back",
+  "Explore premium perks",
+  "Build credit",
+  "Manage business spending",
+];
+export function HomeDiscovery({ profiles }: { profiles: CardProfile[] }) {
+  const [active, setActive] = useState(0);
+  const [other, setOther] = useState(profiles[1].slug);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const profile = profiles[active];
+  const choose = (index: number) => {
+    setActive(index);
+    if (profiles[index].slug === other) setOther(profile.slug);
+  };
   return (
-    <div className="home-directory">
-      {profiles.map((profile, index) => (
-        <div className="home-directory-row" key={profile.slug}>
-          <Link
-            href={`/cards/${profile.slug}/`}
-            className="home-directory-item"
+    <section
+      className="discovery container"
+      id="find-your-angle"
+      aria-labelledby="discovery-title"
+    >
+      <header className="discovery-heading">
+        <div>
+          <p className="eyebrow">START WITH YOUR GOAL</p>
+          <h2 id="discovery-title">
+            What do you want
+            <br />
+            from your next card?
+          </h2>
+        </div>
+        <p>
+          Pick a goal to explore the category.
+          <br />
+          You can compare it before going further.
+        </p>
+      </header>
+      <div className="goal-tabs" role="tablist" aria-label="Your card goal">
+        {profiles.map((p, index) => (
+          <button
+            key={p.slug}
+            ref={(el) => {
+              tabs.current[index] = el;
+            }}
+            role="tab"
+            id={`goal-${p.slug}`}
+            aria-selected={active === index}
+            aria-controls="goal-panel"
+            tabIndex={active === index ? 0 : -1}
+            onClick={() => choose(index)}
+            onKeyDown={(event) => {
+              let next = active;
+              if (event.key === "ArrowRight")
+                next = (active + 1) % profiles.length;
+              else if (event.key === "ArrowLeft")
+                next = (active + profiles.length - 1) % profiles.length;
+              else if (event.key === "Home") next = 0;
+              else if (event.key === "End") next = profiles.length - 1;
+              else return;
+              event.preventDefault();
+              choose(next);
+              tabs.current[next]?.focus();
+            }}
           >
-            <span className="eyebrow">0{index + 1}</span>
-            <div className="home-mini-card">
-              <CardArt profile={profile} />
+            <span className="goal-number">0{index + 1}</span>
+            {goals[index]}
+            <span className="goal-indicator" aria-hidden="true">
+              ↗
+            </span>
+          </button>
+        ))}
+      </div>
+      <div
+        id="goal-panel"
+        role="tabpanel"
+        aria-labelledby={`goal-${profile.slug}`}
+        className="goal-panel"
+        tabIndex={0}
+      >
+        <div className={`goal-art goal-${profile.tone}`}>
+          <span className="eyebrow">{profile.eyebrow}</span>
+          <div className="goal-card" key={profile.slug}>
+            <CardArt profile={profile} />
+          </div>
+          <p>Illustrative category artwork</p>
+        </div>
+        <div className="goal-detail">
+          <div className="goal-title">
+            <h3>{profile.label}</h3>
+            <span>0{active + 1} / 05</span>
+          </div>
+          <p className="goal-description">{profile.description}</p>
+          <dl>
+            <div>
+              <dt>Rewards</dt>
+              <dd>{profile.rewardStyle}</dd>
             </div>
             <div>
-              <h3>{profile.label}</h3>
-              <p>{profile.idealFor}</p>
+              <dt>Costs to check</dt>
+              <dd>{profile.fee}</dd>
             </div>
-            <Arrow diagonal />
+            <div>
+              <dt>Watch for</dt>
+              <dd>{profile.watchFor}</dd>
+            </div>
+          </dl>
+          <Link className="button primary" href={`/cards/${profile.slug}/`}>
+            Read the {profile.label.toLowerCase()} guide <Arrow diagonal />
           </Link>
-          <button
-            className="compare-toggle"
-            aria-label={`Compare ${profile.label}`}
-            aria-pressed={selected.includes(profile.slug)}
-            disabled={selected.length === 2 && !selected.includes(profile.slug)}
-            onClick={() => toggle(profile.slug)}
-          >
-            {selected.includes(profile.slug) ? "✓ Selected" : "+ Compare"}
-          </button>
-        </div>
-      ))}
-      <p className="home-directory-foot">
-        Choose two categories to compare. These are category guides, not issuer
-        offers.
-      </p>
-      <CompareTray
-        profiles={profiles}
-        selected={selected}
-        toggle={toggle}
-        clear={clear}
-      />
-    </div>
-  );
-}
-export function HomeComparison({ profiles }: { profiles: HomeProfile[] }) {
-  const [first, setFirst] = useState(profiles[1].slug);
-  const [second, setSecond] = useState(profiles[2].slug);
-  const selected = [
-    profiles.find((p) => p.slug === first)!,
-    profiles.find((p) => p.slug === second)!,
-  ];
-  return (
-    <>
-      <div className="home-comparison-art" aria-hidden="true">
-        <span className="eyebrow">
-          {selected[0].label} / {selected[1].label}
-        </span>
-        <div className="home-compare-card first">
-          <CardArt profile={selected[0]} />
-        </div>
-        <span className="home-versus">&amp;</span>
-        <div className="home-compare-card second">
-          <CardArt profile={selected[1]} />
-        </div>
-        <div className="home-compare-labels">
-          <span>{selected[0].label}</span>
-          <span>{selected[1].label}</span>
-        </div>
-      </div>
-      <div className="home-comparison-copy">
-        <p className="eyebrow">03 / SIDE BY SIDE</p>
-        <h2 id="compare-title">
-          Compare
-          <br />
-          card types.
-        </h2>
-        <p>
-          Choose two categories to compare rewards, costs, and restrictions.
-        </p>
-        <form className="home-compare-form" action="/compare/" method="get">
-          {selected.map((profile, index) => (
-            <label key={index}>
-              {index === 0 ? "First card type" : "Second card type"}
+          <form action="/compare/" className="goal-compare">
+            <input type="hidden" name="first" value={profile.slug} />
+            <label htmlFor="goal-other">Or compare with</label>
+            <div>
               <select
-                name={index === 0 ? "first" : "second"}
-                value={profile.slug}
-                onChange={(event) =>
-                  (index === 0 ? setFirst : setSecond)(event.target.value)
-                }
+                id="goal-other"
+                name="second"
+                value={other}
+                onChange={(e) => setOther(e.target.value)}
               >
-                {profiles.map((p) => (
-                  <option
-                    key={p.slug}
-                    value={p.slug}
-                    disabled={p.slug === (index === 0 ? second : first)}
-                  >
-                    {p.label}
-                  </option>
-                ))}
+                {profiles
+                  .filter((p) => p.slug !== profile.slug)
+                  .map((p) => (
+                    <option key={p.slug} value={p.slug}>
+                      {p.label}
+                    </option>
+                  ))}
               </select>
-            </label>
-          ))}
-          <button type="submit" className="button primary">
-            Compare selected types <Arrow diagonal />
-          </button>
-        </form>
-        <span className="home-small-note">
-          Category guides, not individual issuer offers.
-        </span>
+              <button type="submit">
+                Compare <Arrow />
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
-    </>
+      <div className="discovery-foot">
+        <span>
+          Explore categories here. Check individual card terms with the issuer.
+        </span>
+        <Link href="/cards/">
+          View all card types <Arrow diagonal />
+        </Link>
+      </div>
+    </section>
   );
 }

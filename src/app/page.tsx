@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HomeDirectory, HomeComparison } from "@/components/home-card-tools";
+import { HomeDiscovery } from "@/components/home-card-tools";
 import { HeroFan } from "@/components/hero-fan";
 import { CardArt } from "@/components/card-art";
 import { EditorialArt } from "@/components/editorial-art";
@@ -17,15 +17,6 @@ export const metadata = pageMetadata(
 export default function Home() {
   const profiles = getProfiles();
   const articles = getArticles();
-  const homeProfiles = profiles.map(
-    ({ slug, label, name, tone, idealFor }) => ({
-      slug,
-      label,
-      name,
-      tone,
-      idealFor,
-    }),
-  );
   const topics: Record<string, string> = {
     "THE STARTING POINT": "Choosing a card",
     "SMARTER DECISIONS": "Fees",
@@ -63,11 +54,11 @@ export default function Home() {
               Learn what to check before you apply.
             </p>
             <Link
-              href="/cards/"
+              href="#find-your-angle"
               className="hero-cta"
-              aria-label="Explore card types"
+              aria-label="Find your card type"
             >
-              <span>Explore card types</span>
+              <span>Find your card type</span>
               <span className="round-arrow">
                 <Arrow diagonal />
               </span>
@@ -87,45 +78,7 @@ export default function Home() {
           <span>ORIGINAL CONCEPT CARD ART — NOT ISSUER OFFERS</span>
         </div>
       </section>
-      <div className="home-contents container">
-        <span className="eyebrow">ON THIS PAGE</span>
-        <a href="#find-your-angle">
-          01 / Card types <Arrow diagonal />
-        </a>
-        <a href="#home-journal">
-          02 / Guides <Arrow diagonal />
-        </a>
-        <a href="#home-compare">
-          03 / Compare <Arrow diagonal />
-        </a>
-      </div>
-      <section
-        className="home-angle container"
-        id="find-your-angle"
-        aria-labelledby="angle-title"
-      >
-        <div className="home-angle-heading">
-          <p className="eyebrow">01 / THE CARD DIRECTORY</p>
-          <h2 id="angle-title">
-            Choose a
-            <br />
-            card type<span className="gold">.</span>
-          </h2>
-          <p>Explore rewards, fees, and features by category.</p>
-          <aside className="home-note">
-            <span className="eyebrow">BEFORE YOU APPLY</span>
-            <p>
-              What will this card
-              <br />
-              <em>cost you each year?</em>
-            </p>
-            <Link href="/learn/annual-fee-checklist/" className="text-link">
-              Read the annual fee checklist <Arrow diagonal />
-            </Link>
-          </aside>
-        </div>
-        <HomeDirectory profiles={homeProfiles} />
-      </section>
+      <HomeDiscovery profiles={profiles} />
       <section
         className="home-journal"
         id="home-journal"
@@ -134,7 +87,7 @@ export default function Home() {
         <div className="container">
           <div className="home-section-heading">
             <div>
-              <p className="eyebrow">02 / FROM THE JOURNAL</p>
+              <p className="eyebrow">UNDERSTAND BEFORE YOU APPLY</p>
               <h2 id="journal-title">Credit card guides.</h2>
             </div>
             <Link href="/journal/" className="text-link">
@@ -201,13 +154,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
-      <section
-        className="home-comparison container"
-        id="home-compare"
-        aria-labelledby="compare-title"
-      >
-        <HomeComparison profiles={homeProfiles} />
       </section>
     </main>
   );
