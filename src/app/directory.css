@@ -19,6 +19,7 @@
   color: #8d713d;
 }
 .card-menu-panel {
+  border-radius: var(--radius-panel);
   position: absolute;
   top: calc(100% - 1px);
   left: 36px;
@@ -133,6 +134,7 @@
   gap: 20px;
 }
 .compare-toggle {
+  border-radius: var(--radius-pill);
   background: white;
   border: 1px solid var(--line);
   padding: 10px 18px;
@@ -148,6 +150,7 @@
   cursor: not-allowed;
 }
 .compare-tray {
+  border-radius: var(--radius-panel);
   position: fixed;
   bottom: 20px;
   left: 50%;
@@ -183,6 +186,7 @@
   flex-wrap: wrap;
 }
 .tray-selection button {
+  border-radius: var(--radius-pill);
   display: flex;
   gap: 14px;
   align-items: center;

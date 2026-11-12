@@ -36,7 +36,7 @@ export function HomeDiscovery({ profiles }: { profiles: CardProfile[] }) {
           </h2>
         </div>
         <p>
-          Pick a goal to explore the category.
+          Pick a goal to explore the category.{" "}
           <br />
           You can compare it before going further.
         </p>
