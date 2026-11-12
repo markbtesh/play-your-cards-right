@@ -459,17 +459,80 @@
 }
 /* Keep the overlaid navigation and card controls clear of the fan. */
 @media (min-width: 1151px) {
-  .hero { height: 900px; }
-  .hero-copy { top: 120px; }
-  .fan-experience { --deck-top: 375px; }
-  .fan-caption { top: 740px; }
-  .fan-selector { bottom: 60px; }
+  .hero {
+    height: 900px;
+  }
+  .hero-copy {
+    top: 120px;
+  }
+  .fan-experience {
+    --deck-top: 375px;
+  }
+  .fan-caption {
+    top: 740px;
+  }
+  .fan-selector {
+    bottom: 60px;
+  }
 }
 @media (min-width: 601px) and (max-width: 1150px) {
-  .hero-copy { top: 115px; }
-  .fan-caption { top: 655px; }
-  .fan-instruction { top: 28px; }
+  .hero-copy {
+    top: 115px;
+  }
+  .fan-caption {
+    top: 655px;
+  }
+  .fan-instruction {
+    top: 28px;
+  }
 }
 @media (max-width: 600px) {
-  .fan-stage { height: 410px; }
+  .fan-stage {
+    height: 410px;
+  }
+}
+.home-directory-row {
+  border-top: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+.home-directory-row:first-child {
+  border-top-color: var(--navy);
+}
+.home-directory-row .home-directory-item {
+  border-top: 0;
+  padding-bottom: 16px;
+}
+.home-directory-row > .compare-toggle {
+  display: block;
+  margin-left: auto;
+}
+.home-compare-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+.home-compare-form label {
+  font-size: 11px;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.home-compare-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+  font-size: 13px;
+}
+.home-compare-form .button {
+  grid-column: 1/-1;
+  margin-top: 0;
+}
+@media (max-width: 360px) {
+  .home-compare-form {
+    grid-template-columns: 1fr;
+  }
 }

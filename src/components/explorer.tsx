@@ -3,18 +3,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { filterProfiles, type CardProfile } from "@/lib/content";
 import { CardArt } from "./card-art";
+import { CompareTray } from "./compare-tray";
+import { useCardSelection } from "./use-card-selection";
 import { Arrow } from "./icons";
 export function Explorer({ profiles }: { profiles: CardProfile[] }) {
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<string[]>([]);
-  const toggle = (slug: string) =>
-    setSelected((current) =>
-      current.includes(slug)
-        ? current.filter((item) => item !== slug)
-        : current.length < 2
-          ? [...current, slug]
-          : current,
-    );
+  const { selected, toggle, clear } = useCardSelection();
   const filtered = filterProfiles(profiles, query);
   return (
     <>
@@ -86,47 +80,12 @@ export function Explorer({ profiles }: { profiles: CardProfile[] }) {
           </article>
         ))}
       </div>
-      {selected.length > 0 && (
-        <aside className="compare-tray" aria-label="Selected card types">
-          <div>
-            <strong>Compare card types</strong>
-            <span aria-live="polite">
-              {selected.length} of 2 selected
-              {selected.length === 1 ? " — choose one more" : ""}
-            </span>
-          </div>
-          <div className="tray-selection">
-            {selected.map((slug) => {
-              const profile = profiles.find((item) => item.slug === slug)!;
-              return (
-                <button
-                  key={slug}
-                  onClick={() => toggle(slug)}
-                  aria-label={`Remove ${profile.label}`}
-                >
-                  <span>{profile.label}</span>
-                  <span aria-hidden="true">×</span>
-                </button>
-              );
-            })}
-          </div>
-          {selected.length === 2 ? (
-            <Link
-              className="button primary"
-              href={`/compare/?first=${selected[0]}&second=${selected[1]}`}
-            >
-              Compare types <Arrow />
-            </Link>
-          ) : (
-            <button className="button primary" disabled>
-              Compare types
-            </button>
-          )}
-          <button className="tray-clear" onClick={() => setSelected([])}>
-            Clear
-          </button>
-        </aside>
-      )}
+      <CompareTray
+        profiles={profiles}
+        selected={selected}
+        toggle={toggle}
+        clear={clear}
+      />
       {!filtered.length && (
         <div className="empty-state">
           <h2>No card types found.</h2>

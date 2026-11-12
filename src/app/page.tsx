@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HomeDirectory, HomeComparison } from "@/components/home-card-tools";
 import { HeroFan } from "@/components/hero-fan";
 import { CardArt } from "@/components/card-art";
 import { EditorialArt } from "@/components/editorial-art";
@@ -16,6 +17,20 @@ export const metadata = pageMetadata(
 export default function Home() {
   const profiles = getProfiles();
   const articles = getArticles();
+  const homeProfiles = profiles.map(
+    ({ slug, label, name, tone, idealFor }) => ({
+      slug,
+      label,
+      name,
+      tone,
+      idealFor,
+    }),
+  );
+  const topics: Record<string, string> = {
+    "THE STARTING POINT": "Choosing a card",
+    "SMARTER DECISIONS": "Fees",
+    "CREDIT, EXPLAINED": "Credit basics",
+  };
   return (
     <main id="main">
       <script
@@ -109,28 +124,7 @@ export default function Home() {
             </Link>
           </aside>
         </div>
-        <div className="home-directory">
-          {profiles.map((profile, index) => (
-            <Link
-              href={`/cards/${profile.slug}/`}
-              className="home-directory-item"
-              key={profile.slug}
-            >
-              <span className="eyebrow">0{index + 1}</span>
-              <div className="home-mini-card">
-                <CardArt profile={profile} />
-              </div>
-              <div>
-                <h3>{profile.label}</h3>
-                <p>{profile.idealFor}</p>
-              </div>
-              <Arrow diagonal />
-            </Link>
-          ))}
-          <p className="home-directory-foot">
-            CATEGORY GUIDES — NOT INDIVIDUAL CARD RECOMMENDATIONS
-          </p>
-        </div>
+        <HomeDirectory profiles={homeProfiles} />
       </section>
       <section
         className="home-journal"
@@ -168,7 +162,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="home-story-meta">
-                  <span>{articles[0].category}</span>
+                  <span>{topics[articles[0].category]}</span>
                   <span>{articles[0].minutes} MIN READ</span>
                 </div>
                 <h3>{articles[0].title}</h3>
@@ -188,7 +182,7 @@ export default function Home() {
                     </div>
                     <div>
                       <p className="eyebrow">
-                        {article.category} / {article.minutes} MIN
+                        {topics[article.category]} / {article.minutes} MIN
                       </p>
                       <h3>{article.title}</h3>
                       <span className="text-link">
@@ -213,38 +207,7 @@ export default function Home() {
         id="home-compare"
         aria-labelledby="compare-title"
       >
-        <div className="home-comparison-art" aria-hidden="true">
-          <span className="eyebrow">CASH BACK / PREMIUM PERKS</span>
-          <div className="home-compare-card first">
-            <CardArt profile={profiles[1]} />
-          </div>
-          <span className="home-versus">&amp;</span>
-          <div className="home-compare-card second">
-            <CardArt profile={profiles[2]} />
-          </div>
-          <div className="home-compare-labels">
-            <span>CASH BACK</span>
-            <span>PREMIUM PERKS</span>
-          </div>
-        </div>
-        <div className="home-comparison-copy">
-          <p className="eyebrow">03 / SIDE BY SIDE</p>
-          <h2 id="compare-title">
-            Compare
-            <br />
-            card types.
-          </h2>
-          <p>
-            Compare rewards, typical costs, and restrictions for two categories
-            side by side.
-          </p>
-          <Link href="/compare/" className="button primary">
-            Start a comparison <Arrow diagonal />
-          </Link>
-          <span className="home-small-note">
-            Category guides, not individual issuer offers.
-          </span>
-        </div>
+        <HomeComparison profiles={homeProfiles} />
       </section>
     </main>
   );
