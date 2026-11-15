@@ -22,6 +22,9 @@ export function HeroFan({ profiles }: { profiles: HeroCard[] }) {
   const [selected, setSelected] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
   const hoveredRef = useRef<number | null>(null);
+  const touchStart = useRef<{x:number;y:number;index:number}|null>(null);
+  const touchClickUntil = useRef(0);
+  const lastPointer = useRef<{x:number;y:number}|null>(null);
   const anchor = useRef<HTMLDivElement>(null);
   const geometry = useRef<{ x: number; y: number; width: number } | null>(null);
   const reduced = !!useReducedMotion();
@@ -33,6 +36,8 @@ export function HeroFan({ profiles }: { profiles: HeroCard[] }) {
   const engaged = hovered !== null;
 
   function resetPointer() {
+    touchStart.current = null;
+    lastPointer.current = null;
     hoveredRef.current = null;
     setHovered(null);
     pointerX.set(0);
@@ -47,6 +52,19 @@ export function HeroFan({ profiles }: { profiles: HeroCard[] }) {
           className="fan-stage"
           role="group"
           aria-label="Interactive card fan. Use the category buttons below to explore."
+          onPointerDown={(event) => {
+            if (event.pointerType !== "touch") return;
+            touchClickUntil.current = Date.now() + 1000;
+            const card = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLButtonElement>("[data-card-index]");
+            touchStart.current = card ? {x:event.clientX,y:event.clientY,index:Number(card.dataset.cardIndex)} : null;
+          }}
+          onPointerUp={(event) => {
+            const start = touchStart.current;
+            touchStart.current = null;
+            if (event.pointerType !== "touch" || !start || Math.hypot(event.clientX-start.x,event.clientY-start.y)>10) return;
+            touchClickUntil.current = Date.now() + 1000;
+            setSelected(start.index); setHovered(start.index); hoveredRef.current=start.index;
+          }}
           onPointerEnter={() => {
             const bounds = anchor.current?.getBoundingClientRect();
             if (bounds)
@@ -62,12 +80,13 @@ export function HeroFan({ profiles }: { profiles: HeroCard[] }) {
             if (!origin) return;
             const dx = event.clientX - origin.x;
             const dy = event.clientY - origin.y;
-            // Use the fixed pivot, not moving card hitboxes, to avoid hover oscillation.
-            const angle = (Math.atan2(dy, dx) * 180) / Math.PI + 17;
-            const index = Math.max(
-              0,
-              Math.min(4, Math.round((angle + 26) / 13)),
-            );
+            // Select the visible card under the pointer, not an angular slice of the fan.
+            // Ignore stationary events caused by the card moving beneath the pointer.
+            if (lastPointer.current?.x === event.clientX && lastPointer.current?.y === event.clientY) return;
+            lastPointer.current = {x:event.clientX,y:event.clientY};
+            const card = (event.target as Element).closest<HTMLButtonElement>("[data-card-index]");
+            if (!card) return;
+            const index = Number(card.dataset.cardIndex);
             if (hoveredRef.current !== index) {
               hoveredRef.current = index;
               setHovered(index);
@@ -109,15 +128,25 @@ export function HeroFan({ profiles }: { profiles: HeroCard[] }) {
                 >
                   <m.button
                     className="fan-card"
+                    data-card-index={index}
                     aria-label={`Explore ${profile.label.toLowerCase()}`}
                     aria-pressed={active === index}
-                    onClick={() => setSelected(index)}
-                    onFocus={() => {
+                    onClick={() => {
+                      if (Date.now() < touchClickUntil.current) return;
                       setSelected(index);
                       hoveredRef.current = index;
                       setHovered(index);
                     }}
-                    onBlur={resetPointer}
+                    onFocus={(event) => {
+                      if (!event.currentTarget.matches(":focus-visible")) return;
+                      setSelected(index);
+                      hoveredRef.current = index;
+                      setHovered(index);
+                    }}
+                    onBlur={(event) => {
+                      if (Date.now() < touchClickUntil.current) return;
+                      if (!(event.relatedTarget instanceof Element) || !event.relatedTarget.closest(".fan-stage")) resetPointer();
+                    }}
                     style={{
                       rotateX: peeking && !reduced ? rotateX : 0,
                       rotateY: peeking && !reduced ? rotateY : 0,
