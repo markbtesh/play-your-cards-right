@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { HomeDiscovery } from "@/components/home-card-tools";
 import { HeroFan } from "@/components/hero-fan";
 import { CardArt } from "@/components/card-art";
 import { EditorialArt } from "@/components/editorial-art";
-import "./home.css";
 import { Arrow } from "@/components/icons";
 import { getArticles, getProfiles } from "@/lib/content";
 import { jsonLd, pageMetadata, siteName, siteUrl } from "@/lib/site";
+import "./home.css";
 
 export const metadata = pageMetadata(
   "Credit card guides & comparisons",
@@ -19,11 +18,11 @@ export default function Home() {
   const articles = getArticles();
   const topics: Record<string, string> = {
     "THE STARTING POINT": "Choosing a card",
-    "SMARTER DECISIONS": "Fees",
+    "SMARTER DECISIONS": "Fees & benefits",
     "CREDIT, EXPLAINED": "Credit basics",
   };
   return (
-    <main id="main">
+    <main id="main" className="card-edit">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -35,33 +34,32 @@ export default function Home() {
           }),
         }}
       />
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero edit-hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">
-            <span className="gold-rule" /> CREDIT CARDS, EXPLAINED
+            <span className="gold-rule" /> THE CARD EDIT{" "}
+            <span className="edit-issue">/ 01</span>
           </p>
           <h1 id="hero-title">
-            <span>Your</span>
-            <span>next</span>
+            <span>Play your</span>
+            <span>cards</span>
             <span className="hero-last-word">
-              card<span className="gold">.</span>
+              <em>right.</em>
             </span>
           </h1>
           <div className="hero-message">
             <p>
-              Compare card types, costs, and benefits.
+              Credit cards, explained.
               <br />
-              Learn what to check before you apply.
+              The rewards, the costs, and what to look for.
             </p>
             <Link
-              href="#find-your-angle"
+              href="#card-index"
               className="hero-cta"
               aria-label="Find your card type"
             >
               <span>Find your card type</span>
-              <span className="round-arrow">
-                <Arrow diagonal />
-              </span>
+              <Arrow />
             </Link>
           </div>
         </div>
@@ -74,85 +72,124 @@ export default function Home() {
           }))}
         />
         <div className="hero-margin-note">
-          <span>EXPLORE THE FIVE CARD TYPES</span>
-          <span>ORIGINAL CONCEPT CARD ART — NOT ISSUER OFFERS</span>
+          <span>EXPLORE THE HAND / FIVE CARD TYPES</span>
+          <span>CONCEPT ARTWORK — NOT ISSUER OFFERS</span>
         </div>
       </section>
-      <HomeDiscovery profiles={profiles} />
       <section
-        className="home-journal"
-        id="home-journal"
+        className="edit-journal container"
         aria-labelledby="journal-title"
       >
-        <div className="container">
-          <div className="home-section-heading">
-            <div>
-              <p className="eyebrow">UNDERSTAND BEFORE YOU APPLY</p>
-              <h2 id="journal-title">Credit card guides.</h2>
-            </div>
-            <Link href="/journal/" className="text-link">
-              Browse the Journal <Arrow diagonal />
+        <div className="edit-section-line">
+          <h2 id="journal-title">The reading room</h2>
+          <Link href="/journal/" className="text-link">
+            Inside the Journal <Arrow diagonal />
+          </Link>
+        </div>
+        <div className="edit-stories">
+          <article className="edit-lead">
+            <Link
+              href={`/learn/${articles[0].slug}/`}
+              className="edit-lead-link"
+            >
+              <div className="edit-lead-image">
+                <img
+                  src="/images/coastal-terrace.webp"
+                  srcSet="/images/coastal-terrace-small.webp 640w, /images/coastal-terrace.webp 1200w"
+                  sizes="(max-width: 700px) 100vw, 60vw"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Sunlit stone arches beside a pool overlooking the sea"
+                />
+                <div className="edit-cover-copy">
+                  <p className="eyebrow">
+                    THE ESSENTIAL GUIDE / {articles[0].minutes} MIN READ
+                  </p>
+                  <h3>{articles[0].title}</h3>
+                  <span className="edit-read">
+                    Read the guide <Arrow diagonal />
+                  </span>
+                </div>
+              </div>
+              <p className="edit-lead-caption">
+                Start with your spending. Then look at the fees and rewards.
+              </p>
             </Link>
-          </div>
-          <div className="home-stories">
-            <article className="home-lead-story">
-              <Link href={`/learn/${articles[0].slug}/`}>
-                <div className="home-story-scene" aria-hidden="true">
-                  <span className="eyebrow">CHOOSING A CARD</span>
-                  <div className="home-story-card">
-                    <CardArt profile={profiles[0]} />
+          </article>
+          <div className="edit-support">
+            {articles.slice(1).map((article, index) => (
+              <article key={article.slug}>
+                <Link href={`/learn/${article.slug}/`}>
+                  <div className="edit-story-label">
+                    <span>{topics[article.category]}</span>
+                    <span>{article.minutes} MIN READ</span>
                   </div>
-                  <div className="home-story-paper">
-                    <span>BEFORE YOU CHOOSE</span>
-                    <strong>
-                      Spending.
-                      <br />
-                      Fees.
-                      <br />
-                      <em>Rewards.</em>
-                    </strong>
-                    <span>A CHECKLIST BEFORE YOU APPLY</span>
-                  </div>
-                </div>
-                <div className="home-story-meta">
-                  <span>{topics[articles[0].category]}</span>
-                  <span>{articles[0].minutes} MIN READ</span>
-                </div>
-                <h3>{articles[0].title}</h3>
-                <p>{articles[0].description}</p>
-                <span className="text-link">
-                  Read the guide <Arrow diagonal />
-                </span>
-              </Link>
-            </article>
-            <div className="home-side-stories">
-              <p className="eyebrow">MORE GUIDES</p>
-              {articles.slice(1).map((article) => (
-                <article key={article.slug}>
-                  <Link href={`/learn/${article.slug}/`}>
-                    <div className="home-side-art">
+                  <h3>{article.title}</h3>
+                  <div
+                    className={`edit-story-art edit-story-art-${index}`}
+                    aria-hidden="true"
+                  >
+                    {index === 0 ? (
+                      <div className="edit-gold-card">
+                        <CardArt profile={profiles[2]} />
+                      </div>
+                    ) : (
                       <EditorialArt kind={article.art} />
-                    </div>
-                    <div>
-                      <p className="eyebrow">
-                        {topics[article.category]} / {article.minutes} MIN
-                      </p>
-                      <h3>{article.title}</h3>
-                      <span className="text-link">
-                        Read the guide <Arrow diagonal />
-                      </span>
-                    </div>
-                  </Link>
-                </article>
-              ))}
-              <Link href="/learn/" className="home-library-link">
-                <span>
-                  <strong>Browse all guides</strong>
-                </span>
-                <Arrow diagonal />
-              </Link>
-            </div>
+                    )}
+                    <span className="edit-art-arrow">
+                      <Arrow diagonal />
+                    </span>
+                  </div>
+                </Link>
+              </article>
+            ))}
           </div>
+        </div>
+      </section>
+      <section
+        className="edit-index container"
+        id="card-index"
+        aria-labelledby="index-title"
+      >
+        <div className="edit-index-heading">
+          <p className="eyebrow">THE CATEGORY INDEX</p>
+          <h2 id="index-title">
+            Five types.
+            <br />
+            Different
+            <br />
+            <em>priorities.</em>
+          </h2>
+          <p>
+            Find out what each category offers, who it suits, and what to check.
+          </p>
+          <Link href="/compare/" className="button edit-outline">
+            Compare card types <Arrow />
+          </Link>
+        </div>
+        <div className="edit-index-list">
+          {profiles.map((profile, index) => (
+            <Link
+              className="edit-index-row"
+              href={`/cards/${profile.slug}/`}
+              key={profile.slug}
+            >
+              <span className="edit-index-number">0{index + 1}</span>
+              <div className="edit-index-copy">
+                <h3>{profile.label}</h3>
+                <p>{profile.description}</p>
+              </div>
+              <div className="edit-index-card">
+                <CardArt profile={profile} />
+              </div>
+              <Arrow diagonal />
+            </Link>
+          ))}
+          <Link href="/cards/" className="edit-all-types">
+            Browse the full directory <Arrow />
+          </Link>
         </div>
       </section>
     </main>
