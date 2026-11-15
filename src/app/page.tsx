@@ -36,31 +36,20 @@ export default function Home() {
       />
       <section className="hero edit-hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="gold-rule" /> THE CARD EDIT{" "}
-            <span className="edit-issue">/ 01</span>
-          </p>
-          <h1 id="hero-title">
-            <span>Play your</span>
-            <span>cards</span>
-            <span className="hero-last-word">
-              <em>right.</em>
-            </span>
-          </h1>
+          <p className="eyebrow"><span className="gold-rule" /> CREDIT CARD GUIDES &amp; COMPARISONS</p>
+          <h1 id="hero-title"><span>Choose a card.</span><span><em>Know the costs.</em></span></h1>
           <div className="hero-message">
             <p>
-              Credit cards, explained.
-              <br />
-              The rewards, the costs, and what to look for.
+              Explore travel rewards, cash back, and other card types. Understand annual fees, interest, and redemption rules before you apply.
             </p>
-            <Link
+            <div className="hero-actions"><Link
               href="#card-index"
               className="hero-cta"
               aria-label="Find your card type"
             >
               <span>Find your card type</span>
               <Arrow />
-            </Link>
+            </Link><Link href="/learn/find-your-card-fit/" className="hero-guide-link">New to credit cards? Start here <Arrow diagonal /></Link></div>
           </div>
         </div>
         <HeroFan
@@ -81,9 +70,9 @@ export default function Home() {
         aria-labelledby="journal-title"
       >
         <div className="edit-section-line">
-          <h2 id="journal-title">The reading room</h2>
+          <div><p className="eyebrow">FROM THE BLOG / THE JOURNAL</p><h2 id="journal-title">Before you apply.</h2><p className="journal-intro">Guides to choosing a card, understanding fees, and learning the terms.</p></div>
           <Link href="/journal/" className="text-link">
-            Inside the Journal <Arrow diagonal />
+            Browse all articles <Arrow diagonal />
           </Link>
         </div>
         <div className="edit-stories">

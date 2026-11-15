@@ -23,90 +23,6 @@
   font-weight: 400;
   letter-spacing: -0.035em;
 }
-.card-edit .edit-hero {
-  height: 830px;
-  background: linear-gradient(to top right, #c9e1f3 0%, #e8f2fa 50%, #ffffff 90%);
-  border-bottom: 0;
-}
-.edit-hero .hero-copy {
-  left: 51%;
-  right: 4%;
-  top: 125px;
-}
-.edit-hero .hero-copy .eyebrow {
-  font-size: 10px;
-  letter-spacing: 0.13em;
-  gap: 18px;
-}
-.edit-issue {
-  color: var(--gold);
-  margin-left: 8px;
-}
-.edit-hero h1 {
-  font-size: clamp(88px, 9.5vw, 145px);
-  line-height: 0.94;
-  letter-spacing: -0.045em;
-  margin-top: 25px;
-}
-.edit-hero h1 em {
-  color: var(--navy);
-  font-style: italic;
-}
-.edit-hero .hero-message {
-  margin-top: 24px;
-  padding-left: 2px;
-}
-.edit-hero .hero-message > p {
-  font-size: 14px;
-  line-height: 1.7;
-}
-.edit-hero .hero-cta {
-  background: #c5a970;
-  color: var(--navy);
-  border-radius: 999px;
-  padding: 16px 25px;
-  margin-top: 23px;
-  gap: 30px;
-  transition: background 0.2s;
-}
-.edit-hero .hero-cta:hover {
-  background: #d6bf90;
-}
-.edit-hero .hero-cta svg {
-  width: 19px;
-}
-.edit-hero .fan-experience {
-  --card-width: clamp(560px, 48vw, 750px);
-  --deck-left: calc(var(--card-width) * -0.2);
-  --deck-top: 330px;
-}
-.edit-hero .fan-stage {
-  width: 54%;
-  height: 745px;
-}
-.edit-hero .fan-caption {
-  left: 56%;
-  top: 710px;
-}
-.edit-hero .fan-instruction {
-  top: 28px;
-}
-.edit-hero .fan-selector {
-  left: 56%;
-  right: 5%;
-  bottom: 30px;
-  column-gap: 16px;
-}
-.edit-hero .hero-margin-note {
-  left: 56px;
-  right: auto;
-  bottom: 25px;
-  gap: 25px;
-  font-size: 7px;
-}
-.edit-hero .hero-margin-note > span:last-child {
-  display: none;
-}
 .edit-journal {
   padding-top: 22px;
   padding-bottom: 65px;
@@ -353,41 +269,8 @@
 .edit-all-types svg {
   width: 17px;
 }
-@media (min-width: 1700px) {
-  .card-edit .edit-hero {
-    height: 900px;
-  }
-  .edit-hero .hero-copy {
-    top: 160px;
-  }
-  .edit-hero .fan-caption {
-    top: 750px;
-  }
-  .edit-hero .fan-selector {
-    bottom: 65px;
-  }
-  .edit-hero .fan-experience {
-    --deck-top: 350px;
-  }
-}
+
 @media (max-width: 1150px) {
-  .edit-hero .hero-copy {
-    left: 55%;
-    right: 4%;
-    top: 145px;
-  }
-  .edit-hero h1 {
-    font-size: 92px;
-  }
-  .edit-hero .fan-experience {
-    --card-width: 590px;
-    --deck-left: -145px;
-    --deck-top: 320px;
-  }
-  .edit-hero .fan-caption,
-  .edit-hero .fan-selector {
-    left: 55%;
-  }
   .edit-stories {
     gap: 30px;
     grid-template-columns: 1.4fr 1fr;
@@ -412,44 +295,6 @@
   }
 }
 @media (max-width: 850px) {
-  .card-edit .edit-hero {
-    height: 770px;
-  }
-  .edit-hero .hero-copy {
-    left: 52%;
-    top: 140px;
-  }
-  .edit-hero h1 {
-    font-size: 80px;
-  }
-  .edit-hero .fan-experience {
-    --card-width: 520px;
-    --deck-left: -175px;
-    --deck-top: 300px;
-  }
-  .edit-hero .fan-stage {
-    width: 50%;
-    height: 680px;
-  }
-  .edit-hero .hero-copy .eyebrow {
-    font-size: 8px;
-    gap: 8px;
-  }
-  .edit-hero .hero-message > p {
-    font-size: 12px;
-    max-width: none;
-  }
-  .edit-hero .fan-caption {
-    left: 52%;
-    top: 650px;
-  }
-  .edit-hero .fan-selector {
-    left: 52%;
-    bottom: 20px;
-  }
-  .edit-hero .hero-margin-note {
-    left: 36px;
-  }
   .edit-stories {
     gap: 25px;
   }
@@ -489,77 +334,6 @@
   }
 }
 @media (max-width: 600px) {
-  .card-edit .edit-hero {
-    height: 960px;
-  }
-  .edit-hero .hero-copy {
-    left: 25px;
-    right: 25px;
-    top: 112px;
-  }
-  .edit-hero h1 {
-    font-size: 71px;
-    line-height: 0.95;
-    margin-top: 22px;
-    letter-spacing: -0.04em;
-  }
-  .edit-hero h1 > span:first-child {
-    display: block;
-  }
-  .edit-hero h1 > span:first-child:after {
-    content: none;
-  }
-  .edit-hero h1 > span:nth-child(2),
-  .edit-hero h1 > span:last-child {
-    display: inline;
-  }
-  .edit-hero h1 > span:nth-child(2):after {
-    content: " ";
-  }
-  .edit-hero .hero-message {
-    margin-top: 20px;
-    display: block;
-  }
-  .edit-hero .hero-message > p {
-    font-size: 12px;
-    max-width: none;
-  }
-  .edit-hero .hero-cta > span {
-    display: inline;
-  }
-  .edit-hero .hero-cta {
-    margin-top: 17px;
-    padding: 12px 19px;
-    font-size: 12px;
-    gap: 24px;
-  }
-  .edit-hero .fan-experience {
-    --card-width: 405px;
-    --deck-left: -95px;
-    --deck-top: 100px;
-  }
-  .edit-hero .fan-stage {
-    top: 425px;
-    width: 100%;
-    height: 395px;
-  }
-  .edit-hero .fan-caption {
-    left: auto;
-    right: 25px;
-    top: 837px;
-  }
-  .edit-hero .fan-selector {
-    left: 25px;
-    right: 25px;
-    bottom: 30px;
-    column-gap: 12px;
-  }
-  .edit-hero .hero-margin-note {
-    display: none;
-  }
-  .edit-hero .fan-instruction {
-    top: 26px;
-  }
   .edit-journal {
     padding-top: 5px;
     padding-bottom: 40px;
@@ -664,17 +438,6 @@
   }
 }
 @media (max-width: 360px) {
-  .edit-hero h1 {
-    font-size: 62px;
-  }
-  .edit-hero .hero-copy {
-    left: 20px;
-    right: 20px;
-  }
-  .edit-hero .fan-experience {
-    --card-width: 385px;
-    --deck-left: -115px;
-  }
   .edit-support {
     gap: 15px;
   }
@@ -704,5 +467,38 @@
 .edit-lead-image > img, .edit-lead-image:after { border-radius: 18px; }
 .edit-read { max-width: calc(100% - 185px); }
 .edit-index-copy p { display: none; }
-@media (min-width:1151px) { .edit-hero .fan-caption { top: 740px; } .edit-hero .hero-message { margin-top: 18px; } .edit-hero .fan-selector { bottom: 18px; } }
+
 @media (max-width:600px) { .edit-cover-copy { top: 24px; } .edit-feature-card { width: 115px; right: 16px; bottom: -10px; } .edit-read { max-width: calc(100% - 105px); } .edit-lead-caption { padding-top: 24px; } }
+
+/* Hero copy and fan controls share a clear, consistent right-hand column. */
+.card-edit .edit-hero { height:830px; background:linear-gradient(to top right,#c9e1f3 0%,#e8f2fa 50%,#fff 90%); border-bottom:0; }
+.edit-hero .hero-copy { left:54%; right:5%; top:185px; }
+.edit-hero .hero-copy .eyebrow { font-size:9px; letter-spacing:.1em; gap:12px; white-space:normal; }
+.edit-hero h1 { font-size:clamp(62px,5.5vw,88px); line-height:1.08; letter-spacing:-.035em; margin-top:30px; }
+.edit-hero h1 > span { display:block; }
+.edit-hero h1 > span:after { content:none; }
+.edit-hero h1 em { font-style:italic; color:var(--navy); }
+.edit-hero .hero-message { margin-top:26px; padding:0; }
+.edit-hero .hero-message > p { font-size:15px; line-height:1.8; max-width:430px; color:#526576; }
+.hero-actions { display:flex; flex-direction:column; align-items:flex-start; gap:20px; margin-top:27px; }
+.edit-hero .hero-cta { margin:0; background:#c5a970; color:var(--navy); border-radius:999px; padding:16px 24px; gap:28px; font-size:13px; }
+.edit-hero .hero-cta > span { display:inline; }
+.edit-hero .hero-cta:hover { background:#d6bf90; }
+.edit-hero .hero-cta svg { width:19px; }
+.hero-guide-link { display:flex; align-items:center; gap:14px; font-size:12px; }
+.hero-guide-link svg { width:15px; }
+.edit-hero .fan-experience { --card-width:clamp(560px,48vw,750px); --deck-left:calc(var(--card-width) * -.2); --deck-top:330px; }
+.edit-hero .fan-stage { width:53%; height:745px; }
+.edit-hero .fan-caption { left:54%; right:5%; top:665px; padding-top:22px; border-top:1px solid #132d4326; }
+.edit-hero .fan-instruction { top:57px; font-size:8px; }
+.edit-hero .fan-selector { left:54%; right:5%; top:756px; bottom:auto; gap:8px 16px; }
+.edit-hero .hero-margin-note { left:56px; right:auto; bottom:25px; font-size:7px; }
+.edit-hero .hero-margin-note > span:last-child { display:none; }
+.edit-section-line { align-items:end; padding-block:30px; }
+.edit-section-line h2 { font-family:var(--editorial); font-size:48px; font-weight:400; text-transform:none; letter-spacing:-.035em; margin-top:12px; }
+.journal-intro { margin-top:12px; font-size:13px; color:var(--muted); max-width:470px; }
+@media(min-width:1700px) { .card-edit .edit-hero { height:900px; } .edit-hero .hero-copy { top:205px; } .edit-hero .fan-experience { --deck-top:350px; } .edit-hero .fan-caption { top:705px; } .edit-hero .fan-selector { top:795px; } }
+@media(max-width:1150px) { .edit-hero .hero-copy { left:55%; top:165px; } .edit-hero h1 { font-size:65px; } .edit-hero .fan-experience { --card-width:590px; --deck-left:-145px; --deck-top:320px; } .edit-hero .fan-caption,.edit-hero .fan-selector { left:55%; } }
+@media(max-width:850px) { .card-edit .edit-hero { height:800px; } .edit-hero .hero-copy { left:52%; top:150px; } .edit-hero h1 { font-size:55px; } .edit-hero .hero-message > p { font-size:14px; } .edit-hero .fan-experience { --card-width:520px; --deck-left:-175px; --deck-top:300px; } .edit-hero .fan-stage { width:50%;height:680px; } .edit-hero .fan-caption { left:52%;top:640px; } .edit-hero .fan-selector { left:52%;top:731px; } .edit-hero .hero-margin-note { left:36px; } }
+@media(max-width:600px) { .card-edit .edit-hero { height:1040px; } .edit-hero .hero-copy { left:25px;right:25px;top:115px; } .edit-hero h1 { font-size:49px;line-height:1.08;margin-top:22px; } .edit-hero h1 > span:first-child,.edit-hero h1 > span:nth-child(2) { display:block; } .edit-hero .hero-copy .eyebrow { font-size:8px; } .edit-hero .hero-message { margin-top:20px;display:block; } .edit-hero .hero-message > p { font-size:14px;max-width:none; } .hero-actions { margin-top:22px;gap:18px; } .edit-hero .hero-cta { padding:13px 20px; } .edit-hero .fan-experience { --card-width:405px;--deck-left:-95px;--deck-top:100px; } .edit-hero .fan-stage { top:500px;width:100%;height:395px; } .edit-hero .fan-caption { left:25px;right:25px;top:910px;padding-top:0;border:0; } .edit-hero .fan-instruction { top:28px; } .edit-hero .fan-selector { left:25px;right:25px;top:970px;bottom:auto;column-gap:12px; } .edit-hero .hero-margin-note { display:none; } .edit-section-line { align-items:start;flex-direction:column;gap:18px; } .edit-section-line h2 { font-size:40px; } .edit-section-line .text-link { font-size:12px; } }
+@media(max-width:360px) { .edit-hero .hero-copy { left:20px;right:20px; } .edit-hero h1 { font-size:43px; } .edit-hero .hero-copy .eyebrow { font-size:7px; } .edit-hero .fan-experience { --card-width:385px;--deck-left:-115px; } }
