@@ -49,7 +49,7 @@ export default function About() {
         </p>
         <h2>Our review standard</h2>
         <p>
-          Future product reviews will identify the issuer source, when facts
+          Product reviews identify the issuer source, when facts
           were verified, who prepared the review, the evaluation criteria, and
           any commercial relationship. Benefits and limitations will appear
           together.

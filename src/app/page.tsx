@@ -3,7 +3,7 @@ import { HeroFan } from "@/components/hero-fan";
 import { CardArt } from "@/components/card-art";
 import { EditorialArt } from "@/components/editorial-art";
 import { Arrow } from "@/components/icons";
-import { getArticles, getProfiles } from "@/lib/content";
+import { cardReviews, cashBackMatchup, getArticles, getProfiles } from "@/lib/content";
 import { jsonLd, pageMetadata, siteName, siteUrl } from "@/lib/site";
 import "./home.css";
 
@@ -109,6 +109,25 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      <section className="home-matchups container" aria-labelledby="reviews-title">
+        <div className="home-section-title">
+          <div>
+            <h2 id="reviews-title">Two ways to earn 2% cash back</h2>
+            <p>Same base rate, different rules for when you earn it.</p>
+          </div>
+          <Link href="/reviews/" className="text-link">Read the roundup <Arrow diagonal /></Link>
+        </div>
+        <div className="matchup-grid">
+          {cardReviews.map((card) => (
+            <Link key={card.slug} href={`/reviews/${card.slug}/`} className="matchup">
+              <h3>{card.name}</h3>
+              <p>{card.rewards}. {card.annualFee} annual fee.</p>
+              <span className="text-link">Read the review <Arrow diagonal /></span>
+            </Link>
+          ))}
+        </div>
+        <p><Link href={cashBackMatchup} className="text-link">Compare both cards <Arrow diagonal /></Link></p>
+      </section>
       <section className="home-matchups container" aria-labelledby="matchups-title">
         <div className="home-section-title"><div><p className="eyebrow">SIDE BY SIDE</p><h2 id="matchups-title">Compare the trade-offs.</h2><p>Category comparisons to help narrow your search.</p></div><Link href="/compare/" className="text-link">Choose any two types <Arrow diagonal /></Link></div>
         <div className="matchup-grid">
@@ -191,7 +210,7 @@ export default function Home() {
       <section className="home-standards container" aria-labelledby="standards-title">
         <div><p className="eyebrow">OUR EDITORIAL APPROACH</p><h2 id="standards-title">What goes<br/>into a review.</h2><p>Our product-review standard starts with source documents, costs, and limitations.</p><Link href="/methodology/" className="text-link">Read our methodology <Arrow diagonal/></Link></div>
         <ol><li><span>01</span><div><h3>Issuer sources</h3><p>Rates, fees, benefits, and restrictions checked against the issuer’s published terms.</p></div></li><li><span>02</span><div><h3>Benefits and costs together</h3><p>Annual fees, redemption conditions, and ongoing value—not just a welcome offer.</p></div></li><li><span>03</span><div><h3>Clear authorship and disclosures</h3><p>Named reviewers, verification dates, and any commercial relationships.</p></div></li></ol>
-        <p className="standards-status">We currently publish category guides. Individual product reviews and affiliate offers are not yet available.</p>
+        <p className="standards-status">Our reviews use published issuer terms. We have no active affiliate partnerships.</p>
       </section>
     </main>
   );

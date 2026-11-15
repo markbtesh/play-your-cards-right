@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { cashBackMatchup } from "@/lib/content";
 import { Comparison } from "@/components/comparison";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getProfiles } from "@/lib/content";
@@ -23,6 +25,7 @@ export default function ComparePage() {
           questions worth asking.
         </p>
       </div>
+      <p><Link href={cashBackMatchup} className="text-link">Compare Citi Double Cash and Wells Fargo Active Cash</Link></p>
       <Comparison profiles={getProfiles()} />
       <p className="fine-print comparison-note">
         This comparison describes general categories, not specific issuer

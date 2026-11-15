@@ -17,9 +17,8 @@ export default function Disclosure() {
       <div className="prose">
         <h2>This edition</h2>
         <p>
-          This site currently contains educational category guides and original
-          concept card artwork. It does not list actual issuer offers, accept
-          applications, or contain active affiliate application links.
+          We publish category guides, card reviews, and comparisons. Product
+          links lead to issuer websites. We have no active affiliate partnerships.
         </p>
         <h2>Future commercial relationships</h2>
         <p>

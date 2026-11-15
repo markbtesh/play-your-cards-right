@@ -1673,3 +1673,15 @@ select:focus-visible {
 /* Shared controls use the same soft shape across editorial and comparison pages. */
 .search-field input, .comparison-selectors select { border-radius: var(--radius-control); }
 .notice { border-radius: var(--radius-control); }
+
+.review-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.review-table :is(th, td) {
+  padding: 0.7rem 0.45rem;
+  border-bottom: 1px solid #d7e0e7;
+  vertical-align: top;
+}
