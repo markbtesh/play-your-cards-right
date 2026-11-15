@@ -178,9 +178,9 @@ select:focus-visible {
   --nav-height: 82px;
   position: relative;
   z-index: 30;
-  border-bottom: 1px solid #a3b2c450;
-  background: linear-gradient(90deg, #ccd6e36b, #eef3f86b 55%, #ffffff57);
-  box-shadow: 0 6px 24px #182b4110;
+  border-bottom: 1px solid #8e9bab80;
+  background: linear-gradient(90deg, #aab7c6aa, #d5dee8a6 55%, #f5f8fba6);
+  box-shadow: 0 6px 24px #182b411c;
   backdrop-filter: blur(16px) saturate(135%);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
 }
@@ -190,8 +190,8 @@ select:focus-visible {
 }
 .header-disclosure {
   padding: 8px 16px;
-  background: linear-gradient(90deg, #aab9ca59, #e1e8f04d);
-  border-bottom: 1px solid #a3b2c450;
+  background: linear-gradient(90deg, #93a2b580, #c9d4e070);
+  border-bottom: 1px solid #8e9bab80;
   color: #32475a;
   text-align: center;
   font-size: 12px;
