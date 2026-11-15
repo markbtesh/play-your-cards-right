@@ -103,6 +103,7 @@ export default function Home() {
                   decoding="async"
                   alt="Sunlit stone arches beside a pool overlooking the sea"
                 />
+                <div className="edit-feature-card" aria-hidden="true"><CardArt profile={profiles[0]} /></div>
                 <div className="edit-cover-copy">
                   <p className="eyebrow">
                     THE ESSENTIAL GUIDE / {articles[0].minutes} MIN READ
