@@ -4,16 +4,11 @@ import { useState, useRef } from "react";
 import type { CardProfile } from "@/lib/content";
 import { CardArt } from "./card-art";
 import { Arrow } from "./icons";
-const goals = [
-  "Travel more",
-  "Earn cash back",
-  "Explore premium perks",
-  "Build credit",
-  "Manage business spending",
-];
+const goals = ["Travel", "Cash back", "Premium perks", "Build credit", "Business"];
 export function HomeDiscovery({ profiles }: { profiles: CardProfile[] }) {
   const [active, setActive] = useState(0);
   const [other, setOther] = useState(profiles[1].slug);
+  const [comparing, setComparing] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const profile = profiles[active];
   const choose = (index: number) => {
@@ -34,12 +29,8 @@ export function HomeDiscovery({ profiles }: { profiles: CardProfile[] }) {
             <br />
             from your next card?
           </h2>
+          <p className="discovery-instruction">Choose a category to see how it works.</p>
         </div>
-        <p>
-          Pick a goal to explore the category.{" "}
-          <br />
-          You can compare it before going further.
-        </p>
       </header>
       <div className="goal-tabs" role="tablist" aria-label="Your card goal">
         {profiles.map((p, index) => (
@@ -68,11 +59,7 @@ export function HomeDiscovery({ profiles }: { profiles: CardProfile[] }) {
               tabs.current[next]?.focus();
             }}
           >
-            <span className="goal-number">0{index + 1}</span>
             {goals[index]}
-            <span className="goal-indicator" aria-hidden="true">
-              ↗
-            </span>
           </button>
         ))}
       </div>
@@ -84,7 +71,7 @@ export function HomeDiscovery({ profiles }: { profiles: CardProfile[] }) {
         tabIndex={0}
       >
         <div className={`goal-art goal-${profile.tone}`}>
-          <span className="eyebrow">{profile.eyebrow}</span>
+          <span className="eyebrow">CARD CATEGORY</span>
           <div className="goal-card" key={profile.slug}>
             <CardArt profile={profile} />
           </div>
@@ -92,30 +79,28 @@ export function HomeDiscovery({ profiles }: { profiles: CardProfile[] }) {
         </div>
         <div className="goal-detail">
           <div className="goal-title">
+            <div className="goal-thumbnail"><CardArt profile={profile} /></div>
             <h3>{profile.label}</h3>
-            <span>0{active + 1} / 05</span>
           </div>
-          <p className="goal-description">{profile.description}</p>
+          <p className="goal-suits-label">Who it suits</p>
+          <p className="goal-description" key={profile.slug}>{profile.idealFor}</p>
           <dl>
             <div>
-              <dt>Rewards</dt>
+              <dt>What you get</dt>
               <dd>{profile.rewardStyle}</dd>
             </div>
             <div>
-              <dt>Costs to check</dt>
-              <dd>{profile.fee}</dd>
-            </div>
-            <div>
-              <dt>Watch for</dt>
+              <dt>What to check</dt>
               <dd>{profile.watchFor}</dd>
             </div>
           </dl>
           <Link className="button primary" href={`/cards/${profile.slug}/`}>
             Read the {profile.label.toLowerCase()} guide <Arrow diagonal />
           </Link>
-          <form action="/compare/" className="goal-compare">
+          <button type="button" className="goal-compare-reveal" aria-expanded={comparing} aria-controls="goal-comparison" onClick={() => setComparing(!comparing)}>{comparing ? "Hide comparison options" : "Compare with another category"}<span aria-hidden="true">{comparing ? "−" : "+"}</span></button>
+          <form id="goal-comparison" action="/compare/" className="goal-compare" hidden={!comparing}>
             <input type="hidden" name="first" value={profile.slug} />
-            <label htmlFor="goal-other">Or compare with</label>
+            <label htmlFor="goal-other">Compare {profile.label.toLowerCase()} with</label>
             <div>
               <select
                 id="goal-other"
@@ -132,7 +117,7 @@ export function HomeDiscovery({ profiles }: { profiles: CardProfile[] }) {
                   ))}
               </select>
               <button type="submit">
-                Compare <Arrow />
+                Compare {goals[active].toLowerCase()} vs. {goals[profiles.findIndex(p => p.slug === other)].toLowerCase()} <Arrow />
               </button>
             </div>
           </form>

@@ -536,3 +536,26 @@
 .goal-tabs button[aria-selected="true"] { border-color: var(--navy); box-shadow: 0 4px 12px #132d4318; }
 .goal-tabs button:focus-visible { outline-offset: 3px; }
 @media(max-width:600px) { .goal-tabs { border: 0; gap: 8px; } .goal-tabs button { border: 1px solid var(--line); } .home-side-stories article { padding-inline: 12px; } }
+/* Category explorer: one primary action, optional comparison. */
+.discovery-heading { display: block; }
+.discovery-instruction { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.goal-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+.goal-tabs button { justify-content: center; padding: 14px 24px; min-height: 48px; font-size: 13px; }
+.goal-panel { grid-template-columns: 1fr 2fr; min-height: 470px; }
+.goal-art { padding: 26px; justify-content: center; gap: 30px; }
+.goal-card { width: 100%; max-width: 310px; margin-block: 20px; }
+.goal-detail { padding: 32px 40px; }
+.goal-title { justify-content: flex-start; }
+.goal-title h3 { font-size: 36px; }
+.goal-thumbnail { display: none; }
+.goal-suits-label { font-size: 11px; font-weight: 600; margin-top: 22px; }
+.goal-description { margin-top: 5px; font-size: 17px; line-height: 1.6; color: var(--navy); min-height: 55px; animation: goal-enter .2s ease-out; }
+.goal-detail dl { margin-block: 20px 25px; }
+.goal-detail > .button { width: auto; gap: 24px; }
+.goal-compare-reveal { display: flex; align-items: center; gap: 15px; background: none; border: 0; padding: 16px 0 0; font-size: 12px; text-align: left; }
+.goal-compare-reveal span { font-size: 18px; }
+.goal-compare[hidden] { display: none; }
+.goal-compare > div { flex-wrap: wrap; }
+.goal-compare button { justify-content: center; white-space: normal; }
+@media(max-width:900px) { .goal-detail { padding: 28px; } .goal-tabs button { padding-inline: 18px; } .goal-art { padding: 18px; } }
+@media(max-width:600px) { .goal-panel { grid-template-columns: 1fr; min-height: 495px; } .goal-art { display: none; } .goal-thumbnail { display: block; width: 86px; flex-shrink: 0; transform: rotate(-7deg); } .goal-title { gap: 20px; min-height: 65px; } .goal-title h3 { font-size: 28px; } .goal-detail { padding: 25px 20px; } .goal-tabs { gap: 8px; } .goal-tabs button { padding: 11px 16px; min-height: 44px; font-size: 12px; } .goal-detail > .button { width: 100%; } .goal-description { font-size: 16px; min-height: 76px; } .goal-compare > div { flex-direction: column; } .goal-compare button { padding-block: 13px; } }
