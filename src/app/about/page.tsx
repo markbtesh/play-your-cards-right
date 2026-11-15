@@ -54,8 +54,8 @@ export default function About() {
           any commercial relationship. Benefits and limitations will appear
           together.
         </p>
-        <Link className="text-link" href="/disclosure/">
-          Read our editorial disclosure <Arrow />
+        <Link className="text-link" href="/methodology/">
+          Read our review methodology <Arrow />
         </Link>
       </div>
     </main>

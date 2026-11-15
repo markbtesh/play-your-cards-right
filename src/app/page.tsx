@@ -66,11 +66,61 @@ export default function Home() {
         </div>
       </section>
       <section
+        className="edit-index container"
+        id="card-index"
+        aria-labelledby="index-title"
+      >
+        <div className="edit-index-heading">
+          <p className="eyebrow">THE CATEGORY INDEX</p>
+          <h2 id="index-title">
+            Five types.
+            <br />
+            Different
+            <br />
+            <em>priorities.</em>
+          </h2>
+          <p>
+            Find out what each category offers, who it suits, and what to check.
+          </p>
+          <Link href="/compare/" className="button edit-outline">
+            Compare card types <Arrow />
+          </Link>
+        </div>
+        <div className="edit-index-list">
+          {profiles.map((profile, index) => (
+            <Link
+              className="edit-index-row"
+              href={`/cards/${profile.slug}/`}
+              key={profile.slug}
+            >
+              <span className="edit-index-number">0{index + 1}</span>
+              <div className="edit-index-copy">
+                <h3>{profile.label}</h3>
+                <p>{profile.description}</p>
+              </div>
+              <div className="edit-index-card">
+                <CardArt profile={profile} />
+              </div>
+              <Arrow diagonal />
+            </Link>
+          ))}
+          <Link href="/cards/" className="edit-all-types">
+            Browse the full directory <Arrow />
+          </Link>
+        </div>
+      </section>
+      <section className="home-matchups container" aria-labelledby="matchups-title">
+        <div className="home-section-title"><div><p className="eyebrow">SIDE BY SIDE</p><h2 id="matchups-title">Compare the trade-offs.</h2><p>Category comparisons to help narrow your search.</p></div><Link href="/compare/" className="text-link">Choose any two types <Arrow diagonal /></Link></div>
+        <div className="matchup-grid">
+          {[{first:profiles[0],second:profiles[1],title:"Travel rewards or cash back?",description:"Compare points and miles with cash rewards, including redemption rules and costs."},{first:profiles[2],second:profiles[0],title:"Premium perks or travel rewards?",description:"Compare additional benefits, annual fees, and restrictions."}].map(pair=><Link className="matchup" key={pair.first.slug} href={`/compare/?first=${pair.first.slug}&second=${pair.second.slug}`}><div className="matchup-art" aria-hidden="true"><CardArt profile={pair.first}/><span>vs.</span><CardArt profile={pair.second}/></div><h3>{pair.title}</h3><p>{pair.description}</p><span className="text-link">Compare these categories <Arrow diagonal/></span></Link>)}
+        </div>
+      </section>
+      <section
         className="edit-journal container"
         aria-labelledby="journal-title"
       >
         <div className="edit-section-line">
-          <div><p className="eyebrow">FROM THE BLOG / THE JOURNAL</p><h2 id="journal-title">Before you apply.</h2><p className="journal-intro">Guides to choosing a card, understanding fees, and learning the terms.</p></div>
+          <div><p className="eyebrow">THE JOURNAL</p><h2 id="journal-title">From the Blog.</h2><p className="journal-intro">Guides to choosing a card, understanding fees, and learning the terms.</p></div>
           <Link href="/journal/" className="text-link">
             Browse all articles <Arrow diagonal />
           </Link>
@@ -138,49 +188,10 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section
-        className="edit-index container"
-        id="card-index"
-        aria-labelledby="index-title"
-      >
-        <div className="edit-index-heading">
-          <p className="eyebrow">THE CATEGORY INDEX</p>
-          <h2 id="index-title">
-            Five types.
-            <br />
-            Different
-            <br />
-            <em>priorities.</em>
-          </h2>
-          <p>
-            Find out what each category offers, who it suits, and what to check.
-          </p>
-          <Link href="/compare/" className="button edit-outline">
-            Compare card types <Arrow />
-          </Link>
-        </div>
-        <div className="edit-index-list">
-          {profiles.map((profile, index) => (
-            <Link
-              className="edit-index-row"
-              href={`/cards/${profile.slug}/`}
-              key={profile.slug}
-            >
-              <span className="edit-index-number">0{index + 1}</span>
-              <div className="edit-index-copy">
-                <h3>{profile.label}</h3>
-                <p>{profile.description}</p>
-              </div>
-              <div className="edit-index-card">
-                <CardArt profile={profile} />
-              </div>
-              <Arrow diagonal />
-            </Link>
-          ))}
-          <Link href="/cards/" className="edit-all-types">
-            Browse the full directory <Arrow />
-          </Link>
-        </div>
+      <section className="home-standards container" aria-labelledby="standards-title">
+        <div><p className="eyebrow">OUR EDITORIAL APPROACH</p><h2 id="standards-title">What goes<br/>into a review.</h2><p>Our product-review standard starts with source documents, costs, and limitations.</p><Link href="/methodology/" className="text-link">Read our methodology <Arrow diagonal/></Link></div>
+        <ol><li><span>01</span><div><h3>Issuer sources</h3><p>Rates, fees, benefits, and restrictions checked against the issuer’s published terms.</p></div></li><li><span>02</span><div><h3>Benefits and costs together</h3><p>Annual fees, redemption conditions, and ongoing value—not just a welcome offer.</p></div></li><li><span>03</span><div><h3>Clear authorship and disclosures</h3><p>Named reviewers, verification dates, and any commercial relationships.</p></div></li></ol>
+        <p className="standards-status">We currently publish category guides. Individual product reviews and affiliate offers are not yet available.</p>
       </section>
     </main>
   );

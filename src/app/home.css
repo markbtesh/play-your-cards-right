@@ -502,3 +502,29 @@
 @media(max-width:850px) { .card-edit .edit-hero { height:800px; } .edit-hero .hero-copy { left:52%; top:150px; } .edit-hero h1 { font-size:55px; } .edit-hero .hero-message > p { font-size:14px; } .edit-hero .fan-experience { --card-width:520px; --deck-left:-175px; --deck-top:300px; } .edit-hero .fan-stage { width:50%;height:680px; } .edit-hero .fan-caption { left:52%;top:640px; } .edit-hero .fan-selector { left:52%;top:731px; } .edit-hero .hero-margin-note { left:36px; } }
 @media(max-width:600px) { .card-edit .edit-hero { height:1040px; } .edit-hero .hero-copy { left:25px;right:25px;top:115px; } .edit-hero h1 { font-size:49px;line-height:1.08;margin-top:22px; } .edit-hero h1 > span:first-child,.edit-hero h1 > span:nth-child(2) { display:block; } .edit-hero .hero-copy .eyebrow { font-size:8px; } .edit-hero .hero-message { margin-top:20px;display:block; } .edit-hero .hero-message > p { font-size:14px;max-width:none; } .hero-actions { margin-top:22px;gap:18px; } .edit-hero .hero-cta { padding:13px 20px; } .edit-hero .fan-experience { --card-width:405px;--deck-left:-95px;--deck-top:100px; } .edit-hero .fan-stage { top:500px;width:100%;height:395px; } .edit-hero .fan-caption { left:25px;right:25px;top:910px;padding-top:0;border:0; } .edit-hero .fan-instruction { top:28px; } .edit-hero .fan-selector { left:25px;right:25px;top:970px;bottom:auto;column-gap:12px; } .edit-hero .hero-margin-note { display:none; } .edit-section-line { align-items:start;flex-direction:column;gap:18px; } .edit-section-line h2 { font-size:40px; } .edit-section-line .text-link { font-size:12px; } }
 @media(max-width:360px) { .edit-hero .hero-copy { left:20px;right:20px; } .edit-hero h1 { font-size:43px; } .edit-hero .hero-copy .eyebrow { font-size:7px; } .edit-hero .fan-experience { --card-width:385px;--deck-left:-115px; } }
+.home-matchups {border-top:1px solid var(--edit-rule);padding-block:45px 65px;}
+.home-section-title {display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px;}
+.home-section-title h2 {font-size:46px;line-height:1.1;margin:14px 0 10px;}
+.home-section-title p:not(.eyebrow) {font-size:13px;color:var(--muted);}
+.matchup-grid {display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.matchup {padding:26px;border:1px solid var(--line);border-radius:20px;background:#f7f9fa;}
+.matchup-art {display:flex;align-items:center;justify-content:center;gap:24px;padding:8px 12px 28px;}
+.matchup-art .credit-card {width:36%;max-width:190px;transform:rotate(-7deg);box-shadow:0 10px 15px -10px #132d4355;}
+.matchup-art .credit-card:last-child {transform:rotate(7deg);}
+.matchup-art>span {font-family:var(--editorial);font-style:italic;color:var(--gold);font-size:23px;}
+.matchup h3 {font-size:30px;margin-bottom:12px;}
+.matchup>p {font-size:13px;color:var(--muted);max-width:430px;}
+.matchup>.text-link {margin-top:22px;font-size:12px;}
+.matchup:hover {border-color:var(--gold);}
+.home-standards {border-top:1px solid var(--edit-rule);padding-block:50px 65px;display:grid;grid-template-columns:1fr 1.2fr;gap:35px 70px;}
+.home-standards h2 {font-size:50px;line-height:1.08;margin-block:18px;}
+.home-standards>div>p:not(.eyebrow) {font-size:14px;max-width:330px;color:var(--muted);}
+.home-standards .text-link {margin-top:25px;}
+.home-standards ol {list-style:none;padding:0;margin:0;}
+.home-standards li {display:flex;gap:24px;border-bottom:1px solid var(--line);padding:22px 0;}
+.home-standards li:first-child {padding-top:0;}
+.home-standards li>span {color:var(--gold);font-size:12px;padding-top:6px;}
+.home-standards h3 {font-size:27px;}
+.home-standards li p {font-size:13px;color:var(--muted);margin-top:9px;}
+.standards-status {grid-column:1/-1;font-size:11px;color:var(--muted);}
+@media(max-width:700px){.home-section-title{align-items:start;flex-direction:column;gap:18px}.home-section-title h2{font-size:38px}.matchup-grid{grid-template-columns:1fr;gap:20px}.matchup{padding:22px}.matchup h3{font-size:28px}.home-matchups{padding-block:35px 45px}.home-standards{grid-template-columns:1fr;gap:30px;padding-block:35px 45px}.home-standards h2{font-size:40px}}

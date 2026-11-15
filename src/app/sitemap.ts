@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/learn/",
     "/journal/",
     "/about/",
+    "/methodology/",
     "/disclosure/",
     "/privacy/",
     ...getProfiles().map((p) => `/cards/${p.slug}/`),

@@ -22,6 +22,8 @@ export function Footer() {
             <Link href="/compare/">Compare</Link>
             <Link href="/learn/">Learn</Link>
             <Link href="/about/">Our approach</Link>
+            <Link href="/methodology/">Review methodology</Link>
+            <Link href="/journal/">The Blog</Link>
           </nav>
         </div>
         <div className="footer-bottom">
