@@ -15,9 +15,10 @@
   outline-offset: 5px;
 }
 .card-menu[open] summary {
-  color: #8d713d;
+  color: #e7cf9b;
 }
 .card-menu-panel {
+  color: #132d42;
   border-radius: var(--radius-panel);
   position: absolute;
   top: calc(100% - 1px);
@@ -231,6 +232,9 @@
   }
 }
 @media (max-width: 600px) {
+  .card-menu[open] summary {
+    color: #795e30;
+  }
   .card-menu-panel {
     position: static;
     max-height: none;

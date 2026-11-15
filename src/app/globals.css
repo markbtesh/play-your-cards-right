@@ -178,8 +178,9 @@ select:focus-visible {
   --nav-height: 82px;
   position: relative;
   z-index: 30;
-  border-bottom: 1px solid #244e702e;
-  background: linear-gradient(90deg, #c0d8ecb3, #deedf8a6 55%, #f5faffbf);
+  border-bottom: 1px solid #ddc28b66;
+  background: linear-gradient(90deg, #0d2237f5, #173651eb 62%, #244663e8);
+  color: #f8f5ee;
   box-shadow: 0 6px 24px #163a620e;
   backdrop-filter: blur(16px) saturate(135%);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
@@ -190,15 +191,16 @@ select:focus-visible {
 }
 .header-disclosure {
   padding: 8px 16px;
-  background: #163a6210;
-  border-bottom: 1px solid #244e702e;
-  color: #32475a;
+  background: #050f2060;
+  border-bottom: 1px solid #d0dce52b;
+  color: #dce7f1;
   text-align: center;
   font-size: 12px;
   line-height: 1.4;
 }
 
 .header-disclosure a {
+  color: #f1d59c;
   margin-left: 0.35em;
   font-weight: 700;
   text-decoration: underline;
@@ -264,8 +266,8 @@ select:focus-visible {
   font-weight: 700;
   border-radius: 14px;
   padding: 12px 18px;
-  background: var(--navy, #132d42);
-  color: #fff;
+  background: #e4ca94;
+  color: #132d42;
 }
 .header-about svg {
   width: 16px;
@@ -1291,6 +1293,7 @@ select:focus-visible {
     display: none;
     position: absolute;
     top: 100%;
+    color: #132d42;
     left: -20px;
     right: -20px;
     background: #fff;
