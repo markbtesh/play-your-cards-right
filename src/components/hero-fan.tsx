@@ -87,18 +87,15 @@ export function HeroFan({ profiles }: { profiles: HeroCard[] }) {
         >
           <div className="fan-anchor" ref={anchor}>
             {profiles.map((profile, index) => {
-              const lifted = engaged && active === index;
+              const peeking = engaged && active === index;
               return (
                 <m.div
                   key={profile.slug}
                   className="fan-position"
                   initial={false}
                   animate={{
-                    rotate:
-                      angles[index] + (engaged ? (index - active) * 3 : 0),
-                    x: lifted ? 65 : 0,
-                    y: lifted ? -20 : 0,
-                    scale: lifted ? 1.025 : 1,
+                    rotate: angles[index],
+                    x: peeking ? 110 : 0,
                   }}
                   transition={
                     reduced
@@ -106,7 +103,7 @@ export function HeroFan({ profiles }: { profiles: HeroCard[] }) {
                       : { type: "spring", stiffness: 135, damping: 25 }
                   }
                   style={{
-                    zIndex: lifted ? 12 : 5 - index,
+                    zIndex: 5 - index,
                     animationDelay: `${index * 75}ms`,
                   }}
                 >
@@ -122,8 +119,8 @@ export function HeroFan({ profiles }: { profiles: HeroCard[] }) {
                     }}
                     onBlur={resetPointer}
                     style={{
-                      rotateX: lifted && !reduced ? rotateX : 0,
-                      rotateY: lifted && !reduced ? rotateY : 0,
+                      rotateX: peeking && !reduced ? rotateX : 0,
+                      rotateY: peeking && !reduced ? rotateY : 0,
                     }}
                   >
                     <CardArt profile={profile} />
@@ -148,7 +145,7 @@ export function HeroFan({ profiles }: { profiles: HeroCard[] }) {
           </Link>
           <span className="fan-instruction">
             <span className="pointer-hint">MOVE THROUGH THE DECK</span>
-            <span className="touch-hint">TAP A CARD TO LIFT IT</span>
+            <span className="touch-hint">TAP A CARD TO PEEK</span>
           </span>
         </div>
         <div

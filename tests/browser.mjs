@@ -36,6 +36,7 @@ await page.addInitScript(() => {
 await page.goto(base, { waitUntil: "networkidle" });
 await page.screenshot({ path: `${output}/home-desktop.png`, fullPage: true });
 assert.equal(await page.locator("h1").count(), 1);
+const originalStack = await page.locator(".fan-position").evaluateAll(nodes => nodes.map(node => getComputedStyle(node).zIndex));
 assert.match(
   await page.locator('meta[name="robots"]').getAttribute("content"),
   /noindex/,
@@ -54,6 +55,9 @@ const firstHover = await page.locator(".fan-selected").textContent();
 await page.mouse.move(450, 700, { steps: 12 });
 await page.waitForTimeout(500);
 const secondHover = await page.locator(".fan-selected").textContent();
+assert.deepEqual(await page.locator(".fan-position").evaluateAll(nodes => nodes.map(node => getComputedStyle(node).zIndex)), originalStack, "Hover must preserve the card stack");
+const peekOffset = await page.locator('.fan-card[aria-pressed="true"]').evaluate(node => new DOMMatrix(getComputedStyle(node.parentElement).transform).m41);
+assert.ok(peekOffset > 80, "Hovered card should peek to the right");
 assert.notEqual(
   firstHover,
   secondHover,
