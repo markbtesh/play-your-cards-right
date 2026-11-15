@@ -35,8 +35,8 @@ export function Header({ cardMenu }: { cardMenu: ReactNode }) {
   return (
     <header className={pathname === "/" ? "header header-overlay" : "header"}>
       <div className="header-disclosure">
-        <span>We have no active affiliate partnerships.</span>{" "}
-        <Link href="/disclosure/">Disclosure</Link>
+        <span>Card reviews based on published issuer terms.</span>{" "}
+        <Link href="/methodology/">How we review cards</Link>
       </div>
       <div className="header-inner">
         <Link

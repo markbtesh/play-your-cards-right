@@ -179,16 +179,16 @@ select:focus-visible {
   position: relative;
   z-index: 30;
   border-bottom: 1px solid var(--line);
-  background: #fff;
+  background: linear-gradient(110deg, #d6dbe1 0%, #e8ebef 58%, #f5f6f8 100%);
 }
 .header.header-overlay {
   position: absolute;
   inset: 0 0 auto;
-  background: transparent;
 }
 .header-disclosure {
   padding: 8px 16px;
-  background: linear-gradient(105deg, #dce1e7, #f1f3f5 52%, #dde2e8);
+  background: #cbd2db;
+  border-bottom: 1px solid #bac3ce;
   color: #32475a;
   text-align: center;
   font-size: 12px;
