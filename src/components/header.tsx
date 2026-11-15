@@ -27,12 +27,17 @@ export function Header({ cardMenu }: { cardMenu: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const links = [
+    ["Reviews", "/reviews/"],
     ["Compare", "/compare/"],
     ["Learn", "/learn/"],
-    ["The journal", "/journal/"],
+    ["Blog", "/journal/"],
   ];
   return (
     <header className={pathname === "/" ? "header header-overlay" : "header"}>
+      <div className="header-disclosure">
+        <span>We have no active affiliate partnerships.</span>{" "}
+        <Link href="/disclosure/">Disclosure</Link>
+      </div>
       <div className="header-inner">
         <Link
           href="/"
@@ -95,8 +100,8 @@ export function Header({ cardMenu }: { cardMenu: ReactNode }) {
             Our approach
           </Link>
         </nav>
-        <Link href="/about/" className="header-about">
-          Our approach <Arrow diagonal />
+        <Link href="/cards/" className="header-about">
+          Browse cards <Arrow diagonal />
         </Link>
       </div>
     </header>

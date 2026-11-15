@@ -5,8 +5,7 @@
   align-items: center;
   gap: 9px;
   padding: 8px 0;
-  font-size: 12px;
-  font-weight: 500;
+  font: inherit;
 }
 .card-menu summary::-webkit-details-marker {
   display: none;
@@ -260,7 +259,7 @@
     font-size: 11px;
   }
   .header .nav.open {
-    max-height: calc(100dvh - 78px);
+    max-height: calc(100dvh - 115px);
     overflow: auto;
   }
   .type-directory .profile-card {
