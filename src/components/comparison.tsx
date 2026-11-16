@@ -108,29 +108,33 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
           </caption>
           <thead>
             <tr>
-              <th scope="col">What matters</th>
-              {pair.map((p) => (
-                <th scope="col" key={p.slug}>
+              {pair.map((p, index) => (
+                <th id={`compare-column-${index}`} scope="col" key={p.slug}>
                   {p.label}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.key}>
-                <th scope="row">{row.label}</th>
-                {pair.map((p) => (
-                  <td key={p.slug}>{p[row.key]}</td>
+          {rows.map((row) => (
+            <tbody key={row.key}>
+              <tr className="comparison-topic">
+                <th id={`compare-topic-${row.key}`} colSpan={2} scope="rowgroup">{row.label}</th>
+              </tr>
+              <tr>
+                {pair.map((card, index) => (
+                  <td key={card.slug} headers={`compare-topic-${row.key} compare-column-${index}`}>
+                    {card[row.key]}
+                  </td>
                 ))}
               </tr>
-            ))}
+            </tbody>
+          ))}
+          <tbody className="comparison-links">
             <tr>
-              <th scope="row">Take a closer look</th>
               {pair.map((p) => (
                 <td key={p.slug}>
                   <Link className="text-link" href={`/cards/${p.slug}/`}>
-                    Explore <span className="sr-only">{p.label}</span>
+                    Explore {p.label}
                     <Arrow />
                   </Link>
                 </td>
