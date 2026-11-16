@@ -103,7 +103,7 @@ await page.goto(`${base}/compare/`);
 await page.getByRole("group", { name: "Left card types" }).getByRole("button", { name: "Premium perks", exact: true }).click();
 await page.getByRole("columnheader", { name: "Premium perks" }).waitFor();
 assert.equal(
-  await page.getByRole("group", { name: "Right card types" }).getByRole("button", { name: "Premium perks", exact: true }).isDisabled(),
+  await page.getByRole("group", { name: "Right card types" }).getByRole("button", { name: "Premium perks", exact: true, includeHidden: true }).isHidden(),
   true,
 );
 await page.goto(`${base}/learn/credit-card-terms/`);
