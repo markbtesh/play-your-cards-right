@@ -1706,3 +1706,94 @@ select:focus-visible {
   border-bottom: 1px solid #d7e0e7;
   vertical-align: top;
 }
+
+.comparison {
+  padding: clamp(12px, 3vw, 34px);
+  background: #eef5fb;
+  border: 1px solid #d9e6f0;
+  border-radius: 26px;
+}
+.comparison-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.comparison-toolbar h2 {
+  font-family: var(--editorial);
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 400;
+}
+.comparison-toolbar button {
+  border: 1px solid #bacddb;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  padding: 8px 13px;
+  cursor: pointer;
+}
+.comparison-selectors {
+  margin: 0 0 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 22px);
+}
+.comparison-choice {
+  padding: clamp(8px, 2vw, 20px);
+  background: #fff;
+  border: 1px solid #d9e6f0;
+  border-radius: 17px;
+}
+.comparison-choice label {
+  color: #40586c;
+  font-weight: 700;
+}
+.comparison-choice select {
+  cursor: pointer;
+  background: #f5f8fb;
+}
+.comparison-choice .compare-art {
+  background: transparent;
+  margin-top: 8px;
+  padding: clamp(8px, 2vw, 24px) 0 4px;
+}
+.comparison-choice .credit-card {
+  max-width: 220px;
+}
+.comparison-results {
+  background: white;
+  border: 1px solid #d9e6f0;
+  border-radius: 17px;
+}
+.comparison-results thead {
+  background: #132d42;
+  color: #fff;
+}
+.comparison-results thead th:first-child {
+  border-top-left-radius: 16px;
+}
+.comparison-results thead th:last-child {
+  border-top-right-radius: 16px;
+}
+.comparison-results tbody tr:nth-child(even) {
+  background: #f7fafc;
+}
+.comparison-results tbody th {
+  padding-left: clamp(7px, 2vw, 23px);
+  font-weight: 700;
+}
+.comparison-results td {
+  color: #40586c;
+}
+.comparison-results tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.comparison-product-link {
+  margin-top: 24px;
+}
+@media (max-width: 600px) {
+  .comparison-results :is(th, td) {
+    font-size: 12px;
+  }
+}

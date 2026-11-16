@@ -9,9 +9,9 @@ const rows: {
   label: string;
 }[] = [
   { key: "idealFor", label: "Who it may suit" },
-  { key: "rewardStyle", label: "The reward approach" },
-  { key: "fee", label: "Costs to consider" },
-  { key: "watchFor", label: "Read the fine print" },
+  { key: "rewardStyle", label: "Rewards" },
+  { key: "fee", label: "Costs" },
+  { key: "watchFor", label: "Restrictions" },
 ];
 export function Comparison({ profiles }: { profiles: CardProfile[] }) {
   const [left, setLeft] = useState(profiles[0].slug),
@@ -31,9 +31,15 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
   ];
   return (
     <div className="comparison">
+      <div className="comparison-toolbar">
+        <h2>Choose two card types</h2>
+        <button type="button" onClick={() => { setLeft(right); setRight(left); }}>
+          <span aria-hidden="true">⇄</span> Swap sides
+        </button>
+      </div>
       <div className="comparison-selectors">
         {selected.map((profile, i) => (
-          <div key={i}>
+          <div className="comparison-choice" key={i}>
             <label htmlFor={`card-${i}`}>
               {i === 0 ? "First card type" : "Second card type"}
             </label>
@@ -52,12 +58,13 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
                 </option>
               ))}
             </select>
-            <div className="compare-art">
+            <div className="compare-art" aria-hidden="true">
               <CardArt profile={profile} />
             </div>
           </div>
         ))}
       </div>
+      <div className="comparison-results">
       <table>
         <caption className="sr-only">
           Compare {selected[0].label} and {selected[1].label}
@@ -94,6 +101,7 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
   );
 }
