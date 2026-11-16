@@ -10,7 +10,7 @@ export const metadata = pageMetadata(
 );
 export default function ComparePage() {
   return (
-    <main id="main" className="container interior">
+    <main id="main" className="container interior compare-page">
       <Breadcrumbs items={[{ name: "Compare", path: "/compare/" }]} />
       <div className="page-intro">
         <h1>Compare card types</h1>
