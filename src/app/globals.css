@@ -1832,3 +1832,69 @@ select:focus-visible {
   }
 }
 
+
+.comparison-studio {
+  padding: clamp(12px, 3vw, 32px);
+  margin-bottom: 20px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #10283c, #214760);
+  color: #f8f5ee;
+}
+.comparison-studio .compare-slot {
+  grid-template-areas: "side art" "name art" "action art";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+  align-items: center;
+  background: #ffffff0d;
+  border-color: #a4bfd766;
+  color: inherit;
+}
+.comparison-studio .compare-slot[aria-pressed="true"] {
+  background: #ffffff1a;
+  border-color: #ddc18a;
+  box-shadow: inset 0 2px #ddc18a;
+}
+.comparison-studio .compare-slot-side { grid-area: side; }
+.comparison-studio .compare-slot strong { grid-area: name; }
+.comparison-studio .compare-slot-action { grid-area: action; }
+.comparison-studio .compare-slot :is(.compare-slot-side, .compare-slot-action) {
+  color: #d2e2ef;
+}
+.comparison-studio .compare-slot[aria-pressed="true"] .compare-slot-action {
+  color: #f4d79e;
+}
+.comparison-studio .credit-card {
+  grid-area: art;
+  width: 100%;
+  max-width: 165px;
+  justify-self: end;
+  transform: rotate(-6deg);
+}
+.comparison-studio .compare-options {
+  margin-bottom: 0;
+}
+.comparison-studio .compare-options button {
+  background: #132d42;
+  border-color: #a4bfd780;
+  color: #fff;
+}
+.comparison-studio .compare-options button[aria-disabled="true"] {
+  background: #ecdfc8;
+  color: #193348;
+}
+.comparison-studio .compare-options button[aria-disabled="false"]:hover {
+  background: #31566e;
+  border-color: #ddc18a;
+}
+@media (max-width: 600px) {
+  .comparison-studio .compare-slot {
+    grid-template-areas: "side" "art" "name" "action";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    align-items: start;
+  }
+  .comparison-studio .credit-card {
+    width: 78%;
+    justify-self: center;
+    margin-block: 6px;
+  }
+}

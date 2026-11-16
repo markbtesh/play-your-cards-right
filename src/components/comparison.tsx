@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import type { CardProfile } from "@/lib/content";
+import { CardArt } from "./card-art";
 import { Arrow } from "./icons";
 const rows: {
   key: "idealFor" | "rewardStyle" | "fee" | "watchFor";
@@ -37,42 +38,45 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
 
   return (
     <div className="comparison">
-      <div className="comparison-toolbar">
-        <h2>Selected card types</h2>
-        <button type="button" onClick={() => setChoices([choices[1], choices[0]])}>
-          Swap sides
-        </button>
-      </div>
-      <div className="compare-hand" role="group" aria-label="Choose a side to edit">
-        {pair.map((profile, side) => (
-          <button
-            type="button"
-            key={side}
-            className="compare-slot"
-            data-card={profile.slug}
-            aria-pressed={side === activeSide}
-            onClick={() => setActiveSide(side)}
-          >
-            <span className="compare-slot-side">{side === 0 ? "Left card type" : "Right card type"}</span>
-            <strong>{profile.label}</strong>
-            <span className="compare-slot-action">{side === activeSide ? "Editing" : "Change"}</span>
+      <div className="comparison-studio">
+        <div className="comparison-toolbar">
+          <h2>Selected card types</h2>
+          <button type="button" onClick={() => setChoices([choices[1], choices[0]])}>
+            Swap sides
           </button>
-        ))}
-      </div>
-      <p className="compare-options-label" aria-live="polite">
-        Change the <strong>{activeSide === 0 ? "left" : "right"}</strong> card type
-      </p>
-      <div className="compare-options" role="group" aria-label="Card types">
-        {profiles.map((profile) => (
-          <button
-            type="button"
-            key={profile.slug}
-            aria-disabled={choices.includes(profile.slug)}
-            onClick={() => changeChoice(profile.slug)}
-          >
-            {profile.label}
-          </button>
-        ))}
+        </div>
+        <div className="compare-hand" role="group" aria-label="Choose a side to edit">
+          {pair.map((profile, side) => (
+            <button
+              type="button"
+              key={side}
+              className="compare-slot"
+              data-card={profile.slug}
+              aria-pressed={side === activeSide}
+              onClick={() => setActiveSide(side)}
+            >
+              <span className="compare-slot-side">{side === 0 ? "Left card type" : "Right card type"}</span>
+              <strong>{profile.label}</strong>
+              <CardArt profile={profile} />
+              <span className="compare-slot-action">{side === activeSide ? "Editing" : "Change"}</span>
+            </button>
+          ))}
+        </div>
+        <p className="compare-options-label" aria-live="polite">
+          Change the <strong>{activeSide === 0 ? "left" : "right"}</strong> card type
+        </p>
+        <div className="compare-options" role="group" aria-label="Card types">
+          {profiles.map((profile) => (
+            <button
+              type="button"
+              key={profile.slug}
+              aria-disabled={choices.includes(profile.slug)}
+              onClick={() => changeChoice(profile.slug)}
+            >
+              {profile.label}
+            </button>
+          ))}
+        </div>
       </div>
       <div className="comparison-results">
         <table>
