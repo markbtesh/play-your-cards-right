@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import Link from "next/link";
 import type { CardProfile } from "@/lib/content";
 import { CardArt } from "./card-art";
@@ -28,35 +28,8 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
 
   const pair = choices.map((slug) => profiles.find((card) => card.slug === slug)!);
 
-  const viewers = useRef<(HTMLDivElement | null)[]>([]);
-  const pendingSelection = useRef<{ side: number; origin: DOMRect } | null>(null);
-
-  useLayoutEffect(() => {
-    const pending = pendingSelection.current;
-    pendingSelection.current = null;
-    if (!pending) return;
-
-    const face = viewers.current[pending.side]?.querySelector(".credit-card");
-    if (!face) return;
-    const target = face.getBoundingClientRect();
-    const { origin } = pending;
-    const x = origin.left + origin.width / 2 - target.left - target.width / 2;
-    const y = origin.top + origin.height / 2 - target.top - target.height / 2;
-    face.animate(
-      [
-        { transform: `translate(${x}px, ${y}px) scale(.82)`, opacity: 0.65 },
-        { transform: "none", opacity: 1 },
-      ],
-      { duration: 320, easing: "cubic-bezier(.2,.75,.2,1)" },
-    );
-  }, [choices]);
-
-  function changeChoice(side: number, slug: string, card: HTMLButtonElement) {
+  function changeChoice(side: number, slug: string) {
     if (choices.includes(slug)) return;
-    const origin = card.querySelector(".credit-card")?.getBoundingClientRect();
-    if (origin && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      pendingSelection.current = { side, origin };
-    }
     const next: [string, string] = [...choices];
     next[side] = slug;
     setChoices(next);
@@ -83,18 +56,19 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
                     aria-label={option.label}
                     aria-pressed={option.slug === profile.slug}
                     aria-disabled={option.slug === choices[1 - side]}
-                    style={{ "--fan-index": index } as CSSProperties}
-                    onClick={(event) => changeChoice(side, option.slug, event.currentTarget)}
+                    style={{
+                      "--reel-offset": index - profiles.indexOf(profile),
+                      "--reel-distance": Math.abs(index - profiles.indexOf(profile)),
+                      zIndex: profiles.length - Math.abs(index - profiles.indexOf(profile)),
+                    } as CSSProperties}
+                    onClick={() => changeChoice(side, option.slug)}
                   >
                     <CardArt profile={option} />
                     <span>{option.label}</span>
                   </button>
                 ))}
               </div>
-              <div className="compare-viewer" ref={(node) => { viewers.current[side] = node; }}>
-                <CardArt key={profile.slug} profile={profile} />
-                <p className="compare-slot" data-card={profile.slug} aria-live="polite">{profile.label}</p>
-              </div>
+              <p className="compare-slot" data-card={profile.slug} aria-live="polite">{profile.label}</p>
             </div>
           ))}
         </div>
