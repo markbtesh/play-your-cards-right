@@ -184,7 +184,7 @@
   color: #8b7039;
 }
 .edit-index-section {
-  background: linear-gradient(115deg, #e7f0f8, #f4f8fc);
+  background: #f7f3eb;
   scroll-margin-top: 30px;
 }
 .edit-index {
@@ -222,7 +222,7 @@
 .edit-index-list {
   min-width: 0;
   padding: 4px clamp(15px, 2.4vw, 34px) 0;
-  border: 1px solid #dbe7f0;
+  border: 1px solid #e7dfd0;
   border-radius: 26px;
   background: #fff;
   box-shadow: 0 16px 36px -16px #183e642e, 0 3px 9px #183e640a;
@@ -233,7 +233,7 @@
   align-items: center;
   gap: 18px;
   min-height: 92px;
-  border-bottom: 1px solid #e1e8ef;
+  border-bottom: 1px solid #e9e2d7;
   padding-block: 16px;
 }
 .edit-index-number {
@@ -496,17 +496,18 @@
 .edit-hero .fan-experience { --card-width:clamp(480px,41vw,650px); --deck-left:calc(var(--card-width) * -.2); --deck-top:330px; }
 .edit-hero .fan-stage { width:53%; height:745px; }
 .edit-hero .fan-caption { left:54%; right:5%; top:665px; padding-top:22px; border-top:1px solid #132d4326; }
-.edit-hero .fan-instruction { top:57px; font-size:8px; }
+.edit-hero .fan-instruction { top:57px; font-size:9px; color:#465c70; }
 .edit-hero .fan-selector { left:54%; right:5%; top:756px; bottom:auto; gap:8px 16px; }
-.edit-hero .hero-margin-note { left:56px; right:auto; bottom:25px; font-size:7px; }
-.edit-hero .hero-margin-note > span:last-child { display:none; }
+.edit-hero .fan-selector button:not([aria-pressed="true"]),
+.edit-hero .fan-selector button > span,
+.edit-hero .fan-index > span { color:#465c70; }
 .edit-section-line { align-items:end; padding-block:30px; }
 .edit-section-line h2 { font-family:var(--editorial); font-size:48px; font-weight:400; text-transform:none; letter-spacing:-.035em; margin-top:12px; }
 .journal-intro { margin-top:12px; font-size:13px; color:var(--muted); max-width:470px; }
 @media(min-width:1700px) { .card-edit .edit-hero { height:900px; } .edit-hero .hero-copy { top:205px; } .edit-hero .fan-experience { --deck-top:350px; } .edit-hero .fan-caption { top:705px; } .edit-hero .fan-selector { top:795px; } }
 @media(max-width:1150px) { .edit-hero .hero-copy { left:55%; top:165px; } .edit-hero h1 { font-size:65px; } .edit-hero .fan-experience { --card-width:505px; --deck-left:-125px; --deck-top:320px; } .edit-hero .fan-caption,.edit-hero .fan-selector { left:55%; } }
-@media(max-width:850px) { .card-edit .edit-hero { height:800px; } .edit-hero .hero-copy { left:52%; top:150px; } .edit-hero h1 { font-size:55px; } .edit-hero .hero-message > p { font-size:14px; } .edit-hero .fan-experience { --card-width:450px; --deck-left:-150px; --deck-top:300px; } .edit-hero .fan-stage { width:50%;height:680px; } .edit-hero .fan-caption { left:52%;top:640px; } .edit-hero .fan-selector { left:52%;top:731px; } .edit-hero .hero-margin-note { left:36px; } }
-@media(max-width:600px) { .card-edit .edit-hero { height:1040px; } .edit-hero .hero-copy { left:25px;right:25px;top:115px; } .edit-hero h1 { font-size:49px;line-height:1.08;margin-top:22px; } .edit-hero h1 > span:first-child,.edit-hero h1 > span:nth-child(2) { display:block; } .edit-hero .hero-copy .eyebrow { font-size:8px; } .edit-hero .hero-message { margin-top:20px;display:block; } .edit-hero .hero-message > p { font-size:14px;max-width:none; } .hero-actions { margin-top:22px;gap:18px; } .edit-hero .hero-cta { padding:13px 20px; } .edit-hero .fan-experience { --card-width:350px;--deck-left:-82px;--deck-top:100px; } .edit-hero .fan-stage { top:500px;width:100%;height:395px; } .edit-hero .fan-caption { left:25px;right:25px;top:910px;padding-top:0;border:0; } .edit-hero .fan-instruction { top:28px; } .edit-hero .fan-selector { left:25px;right:25px;top:970px;bottom:auto;column-gap:12px; } .edit-hero .hero-margin-note { display:none; } .edit-section-line { align-items:start;flex-direction:column;gap:18px; } .edit-section-line h2 { font-size:40px; } .edit-section-line .text-link { font-size:12px; } }
+@media(max-width:850px) { .card-edit .edit-hero { height:800px; } .edit-hero .hero-copy { left:52%; top:150px; } .edit-hero h1 { font-size:55px; } .edit-hero .hero-message > p { font-size:14px; } .edit-hero .fan-experience { --card-width:450px; --deck-left:-150px; --deck-top:300px; } .edit-hero .fan-stage { width:50%;height:680px; } .edit-hero .fan-caption { left:52%;top:640px; } .edit-hero .fan-selector { left:52%;top:731px; } }
+@media(max-width:600px) { .card-edit .edit-hero { height:1040px; } .edit-hero .hero-copy { left:25px;right:25px;top:115px; } .edit-hero h1 { font-size:49px;line-height:1.08;margin-top:22px; } .edit-hero h1 > span:first-child,.edit-hero h1 > span:nth-child(2) { display:block; } .edit-hero .hero-copy .eyebrow { font-size:8px; } .edit-hero .hero-message { margin-top:20px;display:block; } .edit-hero .hero-message > p { font-size:14px;max-width:none; } .hero-actions { margin-top:22px;gap:18px; } .edit-hero .hero-cta { padding:13px 20px; } .edit-hero .fan-experience { --card-width:350px;--deck-left:-82px;--deck-top:100px; } .edit-hero .fan-stage { top:500px;width:100%;height:395px; } .edit-hero .fan-caption { left:25px;right:25px;top:910px;padding-top:0;border:0; } .edit-hero .fan-instruction { top:28px; } .edit-hero .fan-selector { left:25px;right:25px;top:970px;bottom:auto;column-gap:12px; } .edit-section-line { align-items:start;flex-direction:column;gap:18px; } .edit-section-line h2 { font-size:40px; } .edit-section-line .text-link { font-size:12px; } }
 @media(max-width:360px) { .edit-hero .hero-copy { left:20px;right:20px; } .edit-hero h1 { font-size:43px; } .edit-hero .hero-copy .eyebrow { font-size:7px; } .edit-hero .fan-experience { --card-width:330px;--deck-left:-98px; } }
 .home-matchups {border-top:1px solid var(--edit-rule);padding-block:45px 65px;}
 .home-section-title {display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px;}

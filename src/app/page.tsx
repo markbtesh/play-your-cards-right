@@ -60,10 +60,6 @@ export default function Home() {
             tone,
           }))}
         />
-        <div className="hero-margin-note">
-          <span>EXPLORE THE HAND / FIVE CARD TYPES</span>
-          <span>CONCEPT ARTWORK — NOT ISSUER OFFERS</span>
-        </div>
       </section>
       <section className="edit-index-section" id="card-index" aria-labelledby="index-title">
         <div className="edit-index container">
