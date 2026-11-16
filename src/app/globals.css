@@ -1830,7 +1830,7 @@ select:focus-visible {
   --reel-direction: 1;
   position: relative;
   isolation: isolate;
-  height: clamp(215px, 24vw, 320px);
+  height: clamp(300px, 38vw, 440px);
   overflow: clip;
   margin-left: calc(-1 * var(--studio-inset));
 }
@@ -2011,8 +2011,7 @@ select:focus-visible {
   }
   .compare-page .compare-fan {
     --viewer-center: clamp(65px, 7vw, 112px);
-    height: clamp(215px, 19vw, 305px);
-    mask-image: linear-gradient(#000 88%, transparent);
+    height: clamp(365px, 31vw, 540px);
   }
   .compare-page .compare-fan button,
   .compare-page .compare-fan::before {
