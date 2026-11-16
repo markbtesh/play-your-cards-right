@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import Link from "next/link";
 import type { CardProfile } from "@/lib/content";
 import { CardArt } from "./card-art";
@@ -65,15 +65,17 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
         <p className="compare-options-label" aria-live="polite">
           Change the <strong>{activeSide === 0 ? "left" : "right"}</strong> card type
         </p>
-        <div className="compare-options" role="group" aria-label="Card types">
-          {profiles.map((profile) => (
+        <div className="compare-deck" role="group" aria-label="Card types">
+          {profiles.map((profile, index) => (
             <button
               type="button"
               key={profile.slug}
+              aria-label={profile.label}
               aria-disabled={choices.includes(profile.slug)}
+              style={{ "--fan-offset": index - (profiles.length - 1) / 2 } as CSSProperties}
               onClick={() => changeChoice(profile.slug)}
             >
-              {profile.label}
+              <PlayingFace profile={profile} index={index} />
             </button>
           ))}
         </div>
@@ -120,3 +122,22 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
   );
 }
 
+const playingMarks = [
+  { rank: "A", suit: "♠" },
+  { rank: "K", suit: "♥" },
+  { rank: "Q", suit: "♦" },
+  { rank: "J", suit: "♣" },
+  { rank: "10", suit: "♠" },
+];
+
+function PlayingFace({ profile, index }: { profile: CardProfile; index: number }) {
+  const { rank, suit } = playingMarks[index];
+  return (
+    <span className="playing-face" data-tone={profile.tone}>
+      <span className="playing-index" aria-hidden="true">{rank}<br />{suit}</span>
+      <span className="playing-suit" aria-hidden="true">{suit}</span>
+      <span className="playing-label">{profile.label}</span>
+      <span className="playing-index playing-index-bottom" aria-hidden="true">{rank}<br />{suit}</span>
+    </span>
+  );
+}
