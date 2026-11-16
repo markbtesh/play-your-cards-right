@@ -100,12 +100,11 @@ await page.getByRole("searchbox").fill("missing");
 await page.getByRole("button", { name: "Clear search" }).click();
 assert.equal(await page.locator(".profile-card").count(), 5);
 await page.goto(`${base}/compare/`);
-await page.getByRole("group", { name: "Left card types" }).getByRole("button", { name: "Premium perks", exact: true }).click();
-await page.getByRole("columnheader", { name: "Premium perks" }).waitFor();
-assert.equal(
-  await page.getByRole("group", { name: "Right card types" }).getByRole("button", { name: "Premium perks", exact: true, includeHidden: true }).isHidden(),
-  true,
-);
+await page.getByRole("combobox", { name: "Left card type" }).selectOption("premium");
+assert.equal(await page.getByRole("group", { name: "Right card types" })
+  .getByRole("button", { name: "Premium perks", exact: true }).isVisible(), true);
+await page.getByRole("combobox", { name: "Right card type" }).selectOption("premium");
+assert.equal(await page.getByRole("columnheader", { name: "Premium perks" }).count(), 2);
 await page.goto(`${base}/learn/credit-card-terms/`);
 await page
   .getByRole("heading", { name: "Grace period", exact: true })

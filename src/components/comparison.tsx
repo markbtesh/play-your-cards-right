@@ -19,7 +19,7 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
     const params = new URLSearchParams(window.location.search);
     const first = params.get("first");
     const second = params.get("second");
-    if (first && second && first !== second &&
+    if (first && second &&
         profiles.some((card) => card.slug === first) &&
         profiles.some((card) => card.slug === second)) {
       setChoices([first, second]);
@@ -29,17 +29,16 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
   const pair = choices.map((slug) => profiles.find((card) => card.slug === slug)!);
 
   function changeChoice(side: number, slug: string) {
-    if (choices.includes(slug)) return;
+    if (choices[side] === slug) return;
     const next: [string, string] = [...choices];
     next[side] = slug;
     setChoices(next);
   }
 
   function stepChoice(side: number, direction: number) {
-    const options = profiles.filter((profile) => profile.slug !== choices[1 - side]);
-    const index = options.findIndex((profile) => profile.slug === choices[side]);
-    const next = (index + direction + options.length) % options.length;
-    changeChoice(side, options[next].slug);
+    const index = profiles.findIndex((profile) => profile.slug === choices[side]);
+    const next = (index + direction + profiles.length) % profiles.length;
+    changeChoice(side, profiles[next].slug);
   }
 
   return (
@@ -62,7 +61,6 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
                     key={option.slug}
                     aria-label={option.label}
                     aria-pressed={option.slug === profile.slug}
-                    aria-disabled={option.slug === choices[1 - side]}
                     style={{
                       "--reel-offset": index - profiles.indexOf(profile),
                       "--reel-distance": Math.abs(index - profiles.indexOf(profile)),
@@ -87,7 +85,7 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
                   onChange={(event) => changeChoice(side, event.target.value)}
                 >
                   {profiles.map((option) => (
-                    <option key={option.slug} value={option.slug} disabled={option.slug === choices[1 - side]}>
+                    <option key={option.slug} value={option.slug}>
                       {option.label}
                     </option>
                   ))}
@@ -109,7 +107,7 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
           <thead>
             <tr>
               {pair.map((p, index) => (
-                <th id={`compare-column-${index}`} scope="col" key={p.slug}>
+                <th id={`compare-column-${index}`} scope="col" key={index}>
                   {p.label}
                 </th>
               ))}
@@ -122,7 +120,7 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
               </tr>
               <tr>
                 {pair.map((card, index) => (
-                  <td key={card.slug} headers={`compare-topic-${row.key} compare-column-${index}`}>
+                  <td key={index} headers={`compare-topic-${row.key} compare-column-${index}`}>
                     {card[row.key]}
                   </td>
                 ))}
@@ -131,8 +129,8 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
           ))}
           <tbody className="comparison-links">
             <tr>
-              {pair.map((p) => (
-                <td key={p.slug}>
+              {pair.map((p, index) => (
+                <td key={index}>
                   <Link className="text-link" href={`/cards/${p.slug}/`}>
                     Explore {p.label}
                     <Arrow />

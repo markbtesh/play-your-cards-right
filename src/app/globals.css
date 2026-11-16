@@ -1889,9 +1889,6 @@ select:focus-visible {
 .compare-fan button[aria-pressed="true"] .credit-card {
   outline: 1px solid #f4d79e;
 }
-.compare-fan button[aria-disabled="true"] {
-  visibility: hidden;
-}
 .compare-fan button:focus-visible {
   z-index: 6 !important;
 }
