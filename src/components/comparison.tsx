@@ -15,7 +15,6 @@ const rows: {
 ];
 export function Comparison({ profiles }: { profiles: CardProfile[] }) {
   const [choices, setChoices] = useState<[string, string]>([profiles[0].slug, profiles[1].slug]);
-  const [activeSide, setActiveSide] = useState(0);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const first = params.get("first");
@@ -29,11 +28,19 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
 
   const pair = choices.map((slug) => profiles.find((card) => card.slug === slug)!);
 
-  function changeChoice(slug: string) {
-    if (choices.includes(slug)) return;
+  function changeChoice(side: number, slug: string, card: HTMLButtonElement) {
+    if (choices[1 - side] === slug) return;
     const next: [string, string] = [...choices];
-    next[activeSide] = slug;
+    next[side] = slug;
     setChoices(next);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fan = card.parentElement;
+    fan?.getAnimations().forEach((animation) => animation.cancel());
+    fan?.animate(
+      [{ transform: `translateX(${side === 0 ? -16 : 16}px)` }, { transform: "translateX(0)" }],
+      { duration: 250, easing: "cubic-bezier(.2,.75,.3,1)" },
+    );
   }
 
   return (
@@ -45,38 +52,28 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
             Swap sides
           </button>
         </div>
-        <div className="compare-hand" role="group" aria-label="Choose a side to edit">
+        <div className="compare-hand">
           {pair.map((profile, side) => (
-            <button
-              type="button"
-              key={side}
-              className="compare-slot"
-              data-card={profile.slug}
-              aria-pressed={side === activeSide}
-              onClick={() => setActiveSide(side)}
-            >
-              <span className="compare-slot-side">{side === 0 ? "Left card type" : "Right card type"}</span>
-              <strong>{profile.label}</strong>
-              <CardArt profile={profile} />
-              <span className="compare-slot-action">{side === activeSide ? "Editing" : "Change"}</span>
-            </button>
-          ))}
-        </div>
-        <p className="compare-options-label" aria-live="polite">
-          Change the <strong>{activeSide === 0 ? "left" : "right"}</strong> card type
-        </p>
-        <div className="compare-deck" role="group" aria-label="Card types">
-          {profiles.map((profile, index) => (
-            <button
-              type="button"
-              key={profile.slug}
-              aria-label={profile.label}
-              aria-disabled={choices.includes(profile.slug)}
-              style={{ "--fan-offset": index - (profiles.length - 1) / 2 } as CSSProperties}
-              onClick={() => changeChoice(profile.slug)}
-            >
-              <PlayingFace profile={profile} index={index} />
-            </button>
+            <div className="compare-side" key={side}>
+              <p className="compare-slot-side">{side === 0 ? "Left card type" : "Right card type"}</p>
+              <div className="compare-fan" data-side={side} role="group" aria-label={side === 0 ? "Left card types" : "Right card types"}>
+                {profiles.map((option, index) => (
+                  <button
+                    type="button"
+                    key={option.slug}
+                    aria-label={option.label}
+                    aria-pressed={option.slug === profile.slug}
+                    aria-disabled={option.slug === choices[1 - side]}
+                    style={{ "--fan-index": index } as CSSProperties}
+                    onClick={(event) => changeChoice(side, option.slug, event.currentTarget)}
+                  >
+                    <CardArt profile={option} />
+                    <span>{option.label}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="compare-slot" data-card={profile.slug} aria-live="polite">{profile.label}</p>
+            </div>
           ))}
         </div>
       </div>
@@ -119,25 +116,5 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
         </table>
       </div>
     </div>
-  );
-}
-
-const playingMarks = [
-  { rank: "A", suit: "♠" },
-  { rank: "K", suit: "♥" },
-  { rank: "Q", suit: "♦" },
-  { rank: "J", suit: "♣" },
-  { rank: "10", suit: "♠" },
-];
-
-function PlayingFace({ profile, index }: { profile: CardProfile; index: number }) {
-  const { rank, suit } = playingMarks[index];
-  return (
-    <span className="playing-face" data-tone={profile.tone}>
-      <span className="playing-index" aria-hidden="true">{rank}<br />{suit}</span>
-      <span className="playing-suit" aria-hidden="true">{suit}</span>
-      <span className="playing-label">{profile.label}</span>
-      <span className="playing-index playing-index-bottom" aria-hidden="true">{rank}<br />{suit}</span>
-    </span>
   );
 }
