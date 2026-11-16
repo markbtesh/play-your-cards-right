@@ -101,6 +101,7 @@ await page.getByRole("button", { name: "Clear search" }).click();
 assert.equal(await page.locator(".profile-card").count(), 5);
 await page.goto(`${base}/compare/`);
 await page.getByRole("button", { name: "Premium perks", exact: true }).click();
+await page.getByRole("button", { name: "Cash back", exact: true }).click();
 await page.getByRole("columnheader", { name: "Premium perks" }).waitFor();
 assert.equal(
   await page.getByRole("button", { name: "Premium perks", exact: true }).isDisabled(),
@@ -131,7 +132,7 @@ await page
   .click();
 await page
   .getByRole("heading", { level: 1 })
-  .filter({ hasText: "The details." })
+  .filter({ hasText: "Compare card types" })
   .waitFor();
 assert.equal(
   await page
