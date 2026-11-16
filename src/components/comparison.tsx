@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef, type CSSProperties } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import type { CardProfile } from "@/lib/content";
 import { Arrow } from "./icons";
@@ -13,11 +13,8 @@ const rows: {
   { key: "watchFor", label: "Restrictions" },
 ];
 export function Comparison({ profiles }: { profiles: CardProfile[] }) {
-  const [hand, setHand] = useState<[string, string]>(["", ""]);
+  const [choices, setChoices] = useState<[string, string]>([profiles[0].slug, profiles[1].slug]);
   const [activeSide, setActiveSide] = useState(0);
-  const slots = useRef<(HTMLButtonElement | null)[]>([]);
-  const flight = useRef<{ side: number; from: DOMRect } | null>(null);
-
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const first = params.get("first");
@@ -25,158 +22,97 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
     if (first && second && first !== second &&
         profiles.some((card) => card.slug === first) &&
         profiles.some((card) => card.slug === second)) {
-      setHand([first, second]);
+      setChoices([first, second]);
     }
   }, [profiles]);
 
-  useEffect(() => {
-    const deal = flight.current;
-    flight.current = null;
-    if (!deal || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const face = slots.current[deal.side]?.querySelector(".playing-face");
-    if (!face) return;
-    const to = face.getBoundingClientRect();
-    face.animate(
-      [
-        { transform: `translate(${deal.from.left - to.left}px, ${deal.from.top - to.top}px)`, opacity: 0.65 },
-        { transform: "translate(0, 0)", opacity: 1 },
-      ],
-      { duration: 260, easing: "ease-out" },
-    );
-  }, [hand]);
+  const pair = choices.map((slug) => profiles.find((card) => card.slug === slug)!);
 
-  const selected = hand.map((slug) => profiles.find((card) => card.slug === slug));
-  const pair = selected.filter((card) => card !== undefined);
-  const ready = pair.length === 2;
-
-  function dealCard(slug: string, from: DOMRect) {
-    if (hand.includes(slug)) return;
-    const next: [string, string] = [...hand];
+  function changeChoice(slug: string) {
+    if (choices.includes(slug)) return;
+    const next: [string, string] = [...choices];
     next[activeSide] = slug;
-    flight.current = { side: activeSide, from };
-    setHand(next);
-    if (!next[1 - activeSide]) setActiveSide(1 - activeSide);
+    setChoices(next);
   }
 
   return (
     <div className="comparison">
       <div className="comparison-toolbar">
-        <h2>Deal a matchup</h2>
-        <div className="compare-actions">
-          {ready && (
-            <button type="button" onClick={() => setHand([hand[1], hand[0]])}>Swap sides</button>
-          )}
-          {pair.length > 0 && (
-            <button type="button" onClick={() => {
-              setHand(["", ""]);
-              setActiveSide(0);
-            }}>Clear hand</button>
-          )}
-        </div>
+        <h2>Selected card types</h2>
+        <button type="button" onClick={() => setChoices([choices[1], choices[0]])}>
+          Swap sides
+        </button>
       </div>
-      <div className="compare-hand" role="group" aria-label="Choose a side to deal">
-        {selected.map((profile, side) => (
+      <div className="compare-hand" role="group" aria-label="Choose a side to edit">
+        {pair.map((profile, side) => (
           <button
             type="button"
             key={side}
-            ref={(node) => { slots.current[side] = node; }}
             className="compare-slot"
-            data-card={profile?.slug ?? ""}
+            data-card={profile.slug}
             aria-pressed={side === activeSide}
             onClick={() => setActiveSide(side)}
           >
-            <span className="compare-slot-side">{side === 0 ? "Left card" : "Right card"}</span>
-            {profile ? <PlayingFace profile={profile} index={profiles.indexOf(profile)} /> :
-              <span className="playing-placeholder" aria-hidden="true">+</span>}
-            <strong>{profile?.label ?? "Open spot"}</strong>
-            <span className="compare-slot-action">
-              {side === activeSide ? "Next card goes here" : profile ? "Tap to replace" : "Tap to select"}
-            </span>
+            <span className="compare-slot-side">{side === 0 ? "Left card type" : "Right card type"}</span>
+            <strong>{profile.label}</strong>
+            <span className="compare-slot-action">{side === activeSide ? "Editing" : "Change"}</span>
           </button>
         ))}
       </div>
-      <p className="compare-deck-instruction" aria-live="polite">
-        Pick a card for the <strong>{activeSide === 0 ? "left" : "right"} side</strong>
+      <p className="compare-options-label" aria-live="polite">
+        Change the <strong>{activeSide === 0 ? "left" : "right"}</strong> card type
       </p>
-      <div className="compare-deck" role="group" aria-label="Card types">
-        {profiles.map((profile, index) => {
-          const side = hand.indexOf(profile.slug);
-          return (
-            <button
-              type="button"
-              key={profile.slug}
-              aria-label={profile.label}
-              aria-disabled={side !== -1}
-              style={{ "--fan-offset": index - (profiles.length - 1) / 2 } as CSSProperties}
-              onClick={(event) => dealCard(profile.slug, event.currentTarget.getBoundingClientRect())}
-            >
-              <PlayingFace profile={profile} index={index} />
-              {side !== -1 && <span className="compare-dealt">{side === 0 ? "On left" : "On right"}</span>}
-            </button>
-          );
-        })}
+      <div className="compare-options" role="group" aria-label="Card types">
+        {profiles.map((profile) => (
+          <button
+            type="button"
+            key={profile.slug}
+            aria-disabled={choices.includes(profile.slug)}
+            onClick={() => changeChoice(profile.slug)}
+          >
+            {profile.label}
+          </button>
+        ))}
       </div>
-      {ready && (
-        <div className="comparison-results">
-          <table>
-            <caption className="sr-only">
-              Compare {pair[0].label} and {pair[1].label}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">What matters</th>
-                {pair.map((p) => (
-                  <th scope="col" key={p.slug}>
-                    {p.label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.key}>
-                  <th scope="row">{row.label}</th>
-                  {pair.map((p) => (
-                    <td key={p.slug}>{p[row.key]}</td>
-                  ))}
-                </tr>
+      <div className="comparison-results">
+        <table>
+          <caption className="sr-only">
+            Compare {pair[0].label} and {pair[1].label}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">What matters</th>
+              {pair.map((p) => (
+                <th scope="col" key={p.slug}>
+                  {p.label}
+                </th>
               ))}
-              <tr>
-                <th scope="row">Take a closer look</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.key}>
+                <th scope="row">{row.label}</th>
                 {pair.map((p) => (
-                  <td key={p.slug}>
-                    <Link className="text-link" href={`/cards/${p.slug}/`}>
-                      Explore <span className="sr-only">{p.label}</span>
-                      <Arrow />
-                    </Link>
-                  </td>
+                  <td key={p.slug}>{p[row.key]}</td>
                 ))}
               </tr>
-            </tbody>
-          </table>
-        </div>
-      )}
+            ))}
+            <tr>
+              <th scope="row">Take a closer look</th>
+              {pair.map((p) => (
+                <td key={p.slug}>
+                  <Link className="text-link" href={`/cards/${p.slug}/`}>
+                    Explore <span className="sr-only">{p.label}</span>
+                    <Arrow />
+                  </Link>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
 
-
-const playingMarks = [
-  { rank: "A", suit: "♠" },
-  { rank: "K", suit: "♥" },
-  { rank: "Q", suit: "♦" },
-  { rank: "J", suit: "♣" },
-  { rank: "10", suit: "♠" },
-];
-
-function PlayingFace({ profile, index }: { profile: CardProfile; index: number }) {
-  const { rank, suit } = playingMarks[index];
-  return (
-    <span className="playing-face" data-tone={profile.tone}>
-      <span className="playing-index" aria-hidden="true">{rank}<br />{suit}</span>
-      <span className="playing-suit" aria-hidden="true">{suit}</span>
-      <span className="playing-label">{profile.label}</span>
-      <span className="playing-index playing-index-bottom" aria-hidden="true">{rank}<br />{suit}</span>
-    </span>
-  );
-}

@@ -45,8 +45,8 @@ try {
   await page.reload();
   assert.equal(await page.locator(".compare-slot").last().getAttribute("data-card"), "premium");
   await page.goto(base + "/compare/?first=invalid&second=invalid");
-  assert.equal(await page.locator(".compare-slot").first().getAttribute("data-card"), "");
-  assert.equal(await page.locator(".compare-slot").last().getAttribute("data-card"), "");
+  assert.equal(await page.locator(".compare-slot").first().getAttribute("data-card"), "travel");
+  assert.equal(await page.locator(".compare-slot").last().getAttribute("data-card"), "cash-back");
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(base + "/cards/");
