@@ -100,10 +100,10 @@ await page.getByRole("searchbox").fill("missing");
 await page.getByRole("button", { name: "Clear search" }).click();
 assert.equal(await page.locator(".profile-card").count(), 5);
 await page.goto(`${base}/compare/`);
-await page.getByLabel("First card type").selectOption("premium");
+await page.getByRole("button", { name: "Premium perks", exact: true }).click();
 await page.getByRole("columnheader", { name: "Premium perks" }).waitFor();
 assert.equal(
-  await page.locator('#card-1 option[value="premium"]').isDisabled(),
+  await page.getByRole("button", { name: "Premium perks", exact: true }).isDisabled(),
   true,
 );
 await page.goto(`${base}/learn/credit-card-terms/`);

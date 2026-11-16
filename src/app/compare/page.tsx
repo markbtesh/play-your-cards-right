@@ -14,7 +14,7 @@ export default function ComparePage() {
       <Breadcrumbs items={[{ name: "Compare", path: "/compare/" }]} />
       <div className="page-intro">
         <h1>Compare card types</h1>
-        <p>Choose two categories to see how their rewards, costs, and restrictions differ.</p>
+        <p>Tap either side of the matchup, then pick a card from the deck. Rewards, costs, and restrictions update as you go.</p>
       </div>
       <Comparison profiles={getProfiles()} />
       <p className="comparison-product-link"><Link href={cashBackMatchup} className="text-link">Compare Citi Double Cash and Wells Fargo Active Cash</Link></p>

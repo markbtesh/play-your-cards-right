@@ -39,14 +39,14 @@ try {
   });
   await page.getByRole("link", { name: "Compare types", exact: true }).click();
   await page.waitForFunction(
-    () => document.querySelector("#card-1")?.value === "premium",
+    () => document.querySelectorAll(".compare-slot")[1]?.getAttribute("data-card") === "premium",
   );
-  assert.equal(await page.locator("#card-0").inputValue(), "travel");
+  assert.equal(await page.locator(".compare-slot").first().getAttribute("data-card"), "travel");
   await page.reload();
-  assert.equal(await page.locator("#card-1").inputValue(), "premium");
+  assert.equal(await page.locator(".compare-slot").last().getAttribute("data-card"), "premium");
   await page.goto(base + "/compare/?first=invalid&second=invalid");
-  assert.equal(await page.locator("#card-0").inputValue(), "travel");
-  assert.equal(await page.locator("#card-1").inputValue(), "cash-back");
+  assert.equal(await page.locator(".compare-slot").first().getAttribute("data-card"), "travel");
+  assert.equal(await page.locator(".compare-slot").last().getAttribute("data-card"), "cash-back");
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(base + "/cards/");

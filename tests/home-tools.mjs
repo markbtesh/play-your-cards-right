@@ -44,7 +44,7 @@ try {
       .click();
     await page.waitForURL("**/compare/");
     await page.getByLabel("First card type").selectOption("business");
-    assert.equal(await page.locator("#card-0").inputValue(), "business");
+    assert.equal(await page.locator(".compare-slot").first().getAttribute("data-card"), "business");
   }
   assert.deepEqual(errors, []);
   console.log(

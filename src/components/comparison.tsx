@@ -16,6 +16,7 @@ const rows: {
 export function Comparison({ profiles }: { profiles: CardProfile[] }) {
   const [left, setLeft] = useState(profiles[0].slug),
     [right, setRight] = useState(profiles[1].slug);
+  const [activeSide, setActiveSide] = useState(0);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const first = profiles.find((p) => p.slug === params.get("first"));
@@ -32,75 +33,89 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
   return (
     <div className="comparison">
       <div className="comparison-toolbar">
-        <h2>Choose two card types</h2>
-        <button type="button" onClick={() => { setLeft(right); setRight(left); }}>
+        <h2>Your matchup</h2>
+        <button type="button" onClick={() => {
+          setLeft(right);
+          setRight(left);
+        }}>
           <span aria-hidden="true">⇄</span> Swap sides
         </button>
       </div>
-      <div className="comparison-selectors">
-        {selected.map((profile, i) => (
-          <div className="comparison-choice" key={i}>
-            <label htmlFor={`card-${i}`}>
-              {i === 0 ? "First card type" : "Second card type"}
-            </label>
-            <select
-              id={`card-${i}`}
-              value={i === 0 ? left : right}
-              onChange={(e) => (i === 0 ? setLeft : setRight)(e.target.value)}
-            >
-              {profiles.map((p) => (
-                <option
-                  key={p.slug}
-                  value={p.slug}
-                  disabled={p.slug === (i === 0 ? right : left)}
-                >
-                  {p.label}
-                </option>
-              ))}
-            </select>
-            <div className="compare-art" aria-hidden="true">
-              <CardArt profile={profile} />
-            </div>
-          </div>
+      <div className="compare-hand" role="group" aria-label="Choose a side to change">
+        {selected.map((profile, side) => (
+          <button
+            type="button"
+            key={side}
+            className="compare-slot"
+            data-card={profile.slug}
+            aria-pressed={side === activeSide}
+            onClick={() => setActiveSide(side)}
+          >
+            <span className="compare-slot-side">{side === 0 ? "Left card" : "Right card"}</span>
+            <CardArt profile={profile} key={profile.slug} />
+            <strong>{profile.label}</strong>
+            <span className="compare-slot-action">{side === activeSide ? "Editing this side" : "Change this card"}</span>
+          </button>
         ))}
       </div>
+      <p className="compare-deck-instruction" aria-live="polite">
+        Pick a card for the <strong>{activeSide === 0 ? "left" : "right"} side</strong>
+      </p>
+      <div className="compare-deck" role="group" aria-label="Card types">
+        {profiles.map((profile) => {
+          const side = selected.findIndex((card) => card.slug === profile.slug);
+          return (
+            <button
+              type="button"
+              key={profile.slug}
+              aria-label={profile.label}
+              disabled={side !== -1}
+              onClick={() => (activeSide === 0 ? setLeft : setRight)(profile.slug)}
+            >
+              <CardArt profile={profile} />
+              <strong>{profile.label}</strong>
+              {side !== -1 && <span>{side === 0 ? "On left" : "On right"}</span>}
+            </button>
+          );
+        })}
+      </div>
       <div className="comparison-results">
-      <table>
-        <caption className="sr-only">
-          Compare {selected[0].label} and {selected[1].label}
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">What matters</th>
-            {selected.map((p) => (
-              <th scope="col" key={p.slug}>
-                {p.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.key}>
-              <th scope="row">{row.label}</th>
+        <table>
+          <caption className="sr-only">
+            Compare {selected[0].label} and {selected[1].label}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">What matters</th>
               {selected.map((p) => (
-                <td key={p.slug}>{p[row.key]}</td>
+                <th scope="col" key={p.slug}>
+                  {p.label}
+                </th>
               ))}
             </tr>
-          ))}
-          <tr>
-            <th scope="row">Take a closer look</th>
-            {selected.map((p) => (
-              <td key={p.slug}>
-                <Link className="text-link" href={`/cards/${p.slug}/`}>
-                  Explore <span className="sr-only">{p.label}</span>
-                  <Arrow />
-                </Link>
-              </td>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.key}>
+                <th scope="row">{row.label}</th>
+                {selected.map((p) => (
+                  <td key={p.slug}>{p[row.key]}</td>
+                ))}
+              </tr>
             ))}
-          </tr>
-        </tbody>
-      </table>
+            <tr>
+              <th scope="row">Take a closer look</th>
+              {selected.map((p) => (
+                <td key={p.slug}>
+                  <Link className="text-link" href={`/cards/${p.slug}/`}>
+                    Explore <span className="sr-only">{p.label}</span>
+                    <Arrow />
+                  </Link>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   );
