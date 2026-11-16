@@ -65,48 +65,46 @@ export default function Home() {
           <span>CONCEPT ARTWORK — NOT ISSUER OFFERS</span>
         </div>
       </section>
-      <section
-        className="edit-index container"
-        id="card-index"
-        aria-labelledby="index-title"
-      >
-        <div className="edit-index-heading">
-          <p className="eyebrow">THE CATEGORY INDEX</p>
-          <h2 id="index-title">
-            Five types.
-            <br />
-            Different
-            <br />
-            <em>priorities.</em>
-          </h2>
-          <p>
-            Find out what each category offers, who it suits, and what to check.
-          </p>
-          <Link href="/compare/" className="button edit-outline">
-            Compare card types <Arrow />
-          </Link>
-        </div>
-        <div className="edit-index-list">
-          {profiles.map((profile, index) => (
-            <Link
-              className="edit-index-row"
-              href={`/cards/${profile.slug}/`}
-              key={profile.slug}
-            >
-              <span className="edit-index-number">0{index + 1}</span>
-              <div className="edit-index-copy">
-                <h3>{profile.label}</h3>
-                <p>{profile.description}</p>
-              </div>
-              <div className="edit-index-card">
-                <CardArt profile={profile} />
-              </div>
-              <Arrow diagonal />
+      <section className="edit-index-section" id="card-index" aria-labelledby="index-title">
+        <div className="edit-index container">
+          <div className="edit-index-heading">
+            <p className="eyebrow">THE CATEGORY INDEX</p>
+            <h2 id="index-title">
+              Five types.
+              <br />
+              Different
+              <br />
+              <em>priorities.</em>
+            </h2>
+            <p>
+              Find out what each category offers, who it suits, and what to check.
+            </p>
+            <Link href="/compare/" className="button edit-outline">
+              Compare card types <Arrow />
             </Link>
-          ))}
-          <Link href="/cards/" className="edit-all-types">
-            Browse the full directory <Arrow />
-          </Link>
+          </div>
+          <div className="edit-index-list">
+            {profiles.map((profile, index) => (
+              <Link
+                className="edit-index-row"
+                href={`/cards/${profile.slug}/`}
+                key={profile.slug}
+              >
+                <span className="edit-index-number">0{index + 1}</span>
+                <div className="edit-index-copy">
+                  <h3>{profile.label}</h3>
+                  <p>{profile.description}</p>
+                </div>
+                <div className="edit-index-card">
+                  <CardArt profile={profile} />
+                </div>
+                <Arrow diagonal />
+              </Link>
+            ))}
+            <Link href="/cards/" className="edit-all-types">
+              Browse the full directory <Arrow />
+            </Link>
+          </div>
         </div>
       </section>
       <section className="home-matchups container" aria-labelledby="reviews-title">
