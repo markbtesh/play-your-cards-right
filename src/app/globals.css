@@ -1778,7 +1778,9 @@ select:focus-visible {
 
 
 .comparison-studio {
-  padding: clamp(12px, 3vw, 32px);
+  --studio-inset: clamp(12px, 3vw, 32px);
+  padding: var(--studio-inset);
+  overflow: clip;
   margin-bottom: 20px;
   border-radius: 18px;
   background: linear-gradient(120deg, #10283c, #214760);
@@ -1786,10 +1788,7 @@ select:focus-visible {
 }
 .compare-side {
   min-width: 0;
-  padding: clamp(8px, 2vw, 20px);
-  border: 1px solid #a4bfd766;
-  border-radius: 14px;
-  background: #ffffff0d;
+  padding-block: 12px;
   text-align: center;
 }
 .compare-slot-side {
@@ -1804,26 +1803,31 @@ select:focus-visible {
 .compare-fan {
   position: relative;
   isolation: isolate;
-  height: clamp(88px, 14vw, 158px);
+  height: clamp(172px, 26vw, 310px);
+  overflow: clip;
+  overflow-clip-margin: 0;
 }
+.compare-fan[data-side="0"] { margin-left: calc(-1 * var(--studio-inset)); }
+.compare-fan[data-side="1"] { margin-right: calc(-1 * var(--studio-inset)); }
 .compare-fan button {
   position: absolute;
-  top: 20%;
-  left: calc(2% + var(--fan-index) * 16%);
-  width: 30%;
+  top: calc(6% + var(--fan-index) * 13%);
+  left: calc(-27% + var(--fan-index) * 9%);
+  width: 74%;
   padding: 0;
   border: 0;
   border-radius: 7px;
   background: none;
   color: #fff;
   cursor: pointer;
-  transform: rotate(calc((var(--fan-index) - 2) * 4deg));
+  transform: rotate(calc((var(--fan-index) - 2) * 8deg));
+  z-index: calc(5 - var(--fan-index));
   transform-origin: center bottom;
 }
 .compare-fan[data-side="1"] button {
   left: auto;
-  right: calc(2% + var(--fan-index) * 16%);
-  transform: rotate(calc((2 - var(--fan-index)) * 4deg));
+  right: calc(-27% + var(--fan-index) * 9%);
+  transform: rotate(calc((2 - var(--fan-index)) * 8deg));
 }
 .compare-fan .credit-card {
   width: 100%;
@@ -1852,8 +1856,8 @@ select:focus-visible {
 .compare-fan button[aria-disabled="true"] .credit-card {
   opacity: 0.55;
 }
-.compare-fan button:is(:hover, :focus-visible) {
-  z-index: 1;
+.compare-fan button:focus-visible {
+  z-index: 6;
 }
 .compare-fan button:is(:hover, :focus-visible) > span {
   display: block;
@@ -1863,8 +1867,6 @@ select:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
   .compare-fan {
-    width: min(100%, 300px);
-    height: clamp(92px, 24vw, 126px);
-    margin-inline: auto;
+    height: clamp(180px, 52vw, 285px);
   }
 }
