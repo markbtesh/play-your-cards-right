@@ -201,10 +201,12 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="home-standards container" aria-labelledby="standards-title">
-        <div><p className="eyebrow">OUR EDITORIAL APPROACH</p><h2 id="standards-title">What goes<br/>into a review.</h2><p>Our product-review standard starts with source documents, costs, and limitations.</p><Link href="/methodology/" className="text-link">Read our methodology <Arrow diagonal/></Link></div>
-        <ol><li><span>01</span><div><h3>Issuer sources</h3><p>Rates, fees, benefits, and restrictions checked against the issuer’s published terms.</p></div></li><li><span>02</span><div><h3>Benefits and costs together</h3><p>Annual fees, redemption conditions, and ongoing value—not just a welcome offer.</p></div></li><li><span>03</span><div><h3>Clear authorship and disclosures</h3><p>Named reviewers, verification dates, and any commercial relationships.</p></div></li></ol>
-        <p className="standards-status">Our reviews use published issuer terms. We have no active affiliate partnerships.</p>
+      <section className="home-standards-section" aria-labelledby="standards-title">
+        <div className="home-standards container">
+          <div><p className="eyebrow">OUR EDITORIAL APPROACH</p><h2 id="standards-title">What goes<br/>into a review.</h2><p>Our product-review standard starts with source documents, costs, and limitations.</p><Link href="/methodology/" className="text-link">Read our methodology <Arrow diagonal/></Link></div>
+          <ol><li><span>01</span><div><h3>Issuer sources</h3><p>Rates, fees, benefits, and restrictions checked against the issuer’s published terms.</p></div></li><li><span>02</span><div><h3>Benefits and costs together</h3><p>Annual fees, redemption conditions, and ongoing value—not just a welcome offer.</p></div></li><li><span>03</span><div><h3>Clear authorship and disclosures</h3><p>Named reviewers, verification dates, and any commercial relationships.</p></div></li></ol>
+          <p className="standards-status">Our reviews use published issuer terms. We have no active affiliate partnerships.</p>
+        </div>
       </section>
     </main>
   );

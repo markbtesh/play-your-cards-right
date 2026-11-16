@@ -523,7 +523,11 @@
 .matchup>p {font-size:13px;color:var(--muted);max-width:430px;}
 .matchup>.text-link {margin-top:22px;font-size:12px;}
 .matchup:hover {border-color:var(--gold);}
-.home-standards {border-top:1px solid var(--edit-rule);padding-block:50px 65px;display:grid;grid-template-columns:1fr 1.2fr;gap:35px 70px;}
+.home-standards-section {
+  background: #f3f7fb;
+  border-top: 1px solid #dce6ef;
+}
+.home-standards {padding-block:50px 65px;display:grid;grid-template-columns:1fr 1.2fr;gap:35px 70px;}
 .home-standards h2 {font-size:50px;line-height:1.08;margin-block:18px;}
 .home-standards>div>p:not(.eyebrow) {font-size:14px;max-width:330px;color:var(--muted);}
 .home-standards .text-link {margin-top:25px;}

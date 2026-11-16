@@ -536,9 +536,14 @@ select:focus-visible {
   }
 }
 .footer {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #ddc28b66;
   padding: 45px 0 25px;
-  background: #fff;
+  background: linear-gradient(90deg, #0d2237, #173651);
+  color: #f8f5ee;
+}
+.footer .brand > svg,
+.footer a:hover {
+  color: #e4ca94;
 }
 .footer-top {
   display: flex;
@@ -559,12 +564,12 @@ select:focus-visible {
   font-size: 12px;
 }
 .footer-bottom {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #d0dce53d;
   padding-top: 24px;
   display: flex;
   justify-content: space-between;
   font-size: 10px;
-  color: var(--muted);
+  color: #c5d4e2;
   gap: 20px;
 }
 .footer-bottom > div {
@@ -577,6 +582,7 @@ select:focus-visible {
   line-height: 1.7;
 }
 .footer .fine-print {
+  color: #c5d4e2;
   font-size: 10px;
   margin-top: 21px;
   max-width: 920px;
