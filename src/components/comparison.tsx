@@ -36,11 +36,31 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const fan = card.parentElement;
-    fan?.getAnimations().forEach((animation) => animation.cancel());
-    fan?.animate(
-      [{ transform: `translateX(${side === 0 ? -16 : 16}px)` }, { transform: "translateX(0)" }],
-      { duration: 250, easing: "cubic-bezier(.2,.75,.3,1)" },
+    if (!fan) return;
+    const direction = side === 0 ? 1 : -1;
+    const from = getComputedStyle(fan).transform;
+    fan.getAnimations().forEach((animation) => animation.cancel());
+    fan.animate(
+      [
+        { transform: from },
+        { transform: `translateX(${direction * 13}px) rotate(${direction * 4}deg)`, offset: 0.46 },
+        { transform: "none" },
+      ],
+      { duration: 450, easing: "ease-in-out" },
     );
+
+    Array.from(fan.children).forEach((item, index) => {
+      const from = getComputedStyle(item).rotate;
+      item.getAnimations().forEach((animation) => animation.cancel());
+      item.animate(
+        [
+          { rotate: from },
+          { rotate: `${direction * (index - 2) * 1.6}deg`, offset: 0.44 },
+          { rotate: "0deg" },
+        ],
+        { duration: 380, delay: index * 12, easing: "ease-in-out", fill: "backwards" },
+      );
+    });
   }
 
   return (

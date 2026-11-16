@@ -1807,8 +1807,14 @@ select:focus-visible {
   overflow: clip;
   overflow-clip-margin: 0;
 }
-.compare-fan[data-side="0"] { margin-left: calc(-1 * var(--studio-inset)); }
-.compare-fan[data-side="1"] { margin-right: calc(-1 * var(--studio-inset)); }
+.compare-fan[data-side="0"] {
+  margin-left: calc(-1 * var(--studio-inset));
+  transform-origin: left bottom;
+}
+.compare-fan[data-side="1"] {
+  margin-right: calc(-1 * var(--studio-inset));
+  transform-origin: right bottom;
+}
 .compare-fan button {
   position: absolute;
   top: calc(6% + var(--fan-index) * 13%);
