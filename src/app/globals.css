@@ -1794,8 +1794,36 @@ select:focus-visible {
   color: #d2e2ef;
   font-size: 12px;
 }
-.compare-slot {
-  color: #f4d79e;
+.compare-controls {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 6px;
+  max-width: 340px;
+  margin-inline: auto;
+}
+.compare-controls :is(button, select) {
+  min-height: 44px;
+  border: 1px solid #a4bfd7;
+  border-radius: 9px;
+  font: inherit;
+}
+.compare-controls button {
+  cursor: pointer;
+  background: #24465f;
+  color: #fff;
+  font-size: 21px;
+}
+.compare-controls button:hover {
+  background: #365c76;
+}
+.compare-controls select {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 8px;
+  cursor: pointer;
+  background: #f8f5ee;
+  color: #132d42;
+  font-size: 14px;
   font-weight: 700;
 }
 .compare-fan {
@@ -1879,5 +1907,22 @@ select:focus-visible {
 @media (max-width: 600px) {
   .compare-hand {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 600px) {
+  .comparison {
+    padding: 8px;
+  }
+  .comparison-results table :is(th, td) {
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: normal;
+  }
+  .comparison-results table th:first-child {
+    width: 24%;
+    font-size: 12px;
+    overflow-wrap: anywhere;
   }
 }

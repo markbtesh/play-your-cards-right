@@ -35,6 +35,13 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
     setChoices(next);
   }
 
+  function stepChoice(side: number, direction: number) {
+    const options = profiles.filter((profile) => profile.slug !== choices[1 - side]);
+    const index = options.findIndex((profile) => profile.slug === choices[side]);
+    const next = (index + direction + options.length) % options.length;
+    changeChoice(side, options[next].slug);
+  }
+
   return (
     <div className="comparison">
       <div className="comparison-studio">
@@ -68,7 +75,28 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
                   </button>
                 ))}
               </div>
-              <p className="compare-slot" data-card={profile.slug} aria-live="polite">{profile.label}</p>
+              <div className="compare-controls">
+                <button type="button" aria-label={side === 0 ? "Previous left card type" : "Previous right card type"} onClick={() => stepChoice(side, -1)}>
+                  <span aria-hidden="true">←</span>
+                </button>
+                <select
+                  className="compare-slot"
+                  data-card={profile.slug}
+                  aria-label={side === 0 ? "Left card type" : "Right card type"}
+                  value={profile.slug}
+                  onChange={(event) => changeChoice(side, event.target.value)}
+                >
+                  {profiles.map((option) => (
+                    <option key={option.slug} value={option.slug} disabled={option.slug === choices[1 - side]}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                <button type="button" aria-label={side === 0 ? "Next left card type" : "Next right card type"} onClick={() => stepChoice(side, 1)}>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <p className="sr-only" aria-live="polite">{side === 0 ? "Left" : "Right"}: {profile.label}</p>
             </div>
           ))}
         </div>
