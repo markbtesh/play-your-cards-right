@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, type CSSProperties } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import type { CardProfile } from "@/lib/content";
 import { CardArt } from "./card-art";
@@ -28,39 +28,38 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
 
   const pair = choices.map((slug) => profiles.find((card) => card.slug === slug)!);
 
+  const viewers = useRef<(HTMLDivElement | null)[]>([]);
+  const pendingSelection = useRef<{ side: number; origin: DOMRect } | null>(null);
+
+  useLayoutEffect(() => {
+    const pending = pendingSelection.current;
+    pendingSelection.current = null;
+    if (!pending) return;
+
+    const face = viewers.current[pending.side]?.querySelector(".credit-card");
+    if (!face) return;
+    const target = face.getBoundingClientRect();
+    const { origin } = pending;
+    const x = origin.left + origin.width / 2 - target.left - target.width / 2;
+    const y = origin.top + origin.height / 2 - target.top - target.height / 2;
+    face.animate(
+      [
+        { transform: `translate(${x}px, ${y}px) scale(.82)`, opacity: 0.65 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 320, easing: "cubic-bezier(.2,.75,.2,1)" },
+    );
+  }, [choices]);
+
   function changeChoice(side: number, slug: string, card: HTMLButtonElement) {
-    if (choices[1 - side] === slug) return;
+    if (choices.includes(slug)) return;
+    const origin = card.querySelector(".credit-card")?.getBoundingClientRect();
+    if (origin && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      pendingSelection.current = { side, origin };
+    }
     const next: [string, string] = [...choices];
     next[side] = slug;
     setChoices(next);
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const fan = card.parentElement;
-    if (!fan) return;
-    const direction = side === 0 ? 1 : -1;
-    const from = getComputedStyle(fan).transform;
-    fan.getAnimations().forEach((animation) => animation.cancel());
-    fan.animate(
-      [
-        { transform: from },
-        { transform: `translateX(${direction * 13}px) rotate(${direction * 4}deg)`, offset: 0.46 },
-        { transform: "none" },
-      ],
-      { duration: 450, easing: "ease-in-out" },
-    );
-
-    Array.from(fan.children).forEach((item, index) => {
-      const from = getComputedStyle(item).rotate;
-      item.getAnimations().forEach((animation) => animation.cancel());
-      item.animate(
-        [
-          { rotate: from },
-          { rotate: `${direction * (index - 2) * 1.6}deg`, offset: 0.44 },
-          { rotate: "0deg" },
-        ],
-        { duration: 380, delay: index * 12, easing: "ease-in-out", fill: "backwards" },
-      );
-    });
   }
 
   return (
@@ -74,7 +73,7 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
         </div>
         <div className="compare-hand">
           {pair.map((profile, side) => (
-            <div className="compare-side" key={side}>
+            <div className="compare-side" data-side={side} key={side}>
               <p className="compare-slot-side">{side === 0 ? "Left card type" : "Right card type"}</p>
               <div className="compare-fan" data-side={side} role="group" aria-label={side === 0 ? "Left card types" : "Right card types"}>
                 {profiles.map((option, index) => (
@@ -92,7 +91,10 @@ export function Comparison({ profiles }: { profiles: CardProfile[] }) {
                   </button>
                 ))}
               </div>
-              <p className="compare-slot" data-card={profile.slug} aria-live="polite">{profile.label}</p>
+              <div className="compare-viewer" ref={(node) => { viewers.current[side] = node; }}>
+                <CardArt key={profile.slug} profile={profile} />
+                <p className="compare-slot" data-card={profile.slug} aria-live="polite">{profile.label}</p>
+              </div>
             </div>
           ))}
         </div>

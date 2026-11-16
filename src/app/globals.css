@@ -1788,9 +1788,34 @@ select:focus-visible {
 }
 .compare-side {
   min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas: "label label" "fan viewer";
+  align-items: center;
+  gap: 8px;
   padding-block: 12px;
   text-align: center;
 }
+.compare-side[data-side="1"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: "label label" "viewer fan";
+}
+.compare-side .compare-slot-side { grid-area: label; }
+.compare-viewer {
+  grid-area: viewer;
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  padding: clamp(8px, 2vw, 18px);
+  border: 1px solid #e2ca9680;
+  border-radius: 13px;
+  background: #0b2337;
+  box-shadow: inset 0 0 18px #07162680;
+}
+.compare-viewer .credit-card {
+  width: 100%;
+}
+
 .compare-slot-side {
   color: #d2e2ef;
   font-size: 12px;
@@ -1801,9 +1826,10 @@ select:focus-visible {
   font-weight: 700;
 }
 .compare-fan {
+  grid-area: fan;
   position: relative;
   isolation: isolate;
-  height: clamp(172px, 26vw, 310px);
+  height: clamp(150px, 18vw, 235px);
   overflow: clip;
   overflow-clip-margin: 0;
 }
@@ -1873,6 +1899,6 @@ select:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
   .compare-fan {
-    height: clamp(180px, 52vw, 285px);
+    height: clamp(145px, 43vw, 205px);
   }
 }
