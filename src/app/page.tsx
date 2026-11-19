@@ -3,7 +3,7 @@ import { HeroFan } from "@/components/hero-fan";
 import { CardArt } from "@/components/card-art";
 import { EditorialArt } from "@/components/editorial-art";
 import { Arrow } from "@/components/icons";
-import { getArticles, getProfiles } from "@/lib/content";
+import { getArticles, getProfiles, topics as siteTopics } from "@/lib/content";
 import { jsonLd, pageMetadata, siteName, siteUrl } from "@/lib/site";
 import "./home.css";
 
@@ -60,6 +60,10 @@ export default function Home() {
             tone,
           }))}
         />
+      </section>
+      <section className="home-topics container">
+        <h2>What would you like to understand?</h2>
+        <div>{siteTopics.map((topic) => <Link key={topic.slug} href={`/topics/${topic.slug}/`}><h3>{topic.title}</h3><p>{topic.description}</p></Link>)}</div>
       </section>
       <section className="edit-index-section" id="card-index" aria-labelledby="index-title">
         <div className="edit-index container">

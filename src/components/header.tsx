@@ -27,8 +27,7 @@ export function Header({ cardMenu }: { cardMenu: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const links = [
-    ["Card guides", "/reviews/"],
-    ["Compare", "/compare/"],
+        ["Compare", "/compare/"],
     ["Learn", "/learn/"],
     ["Blog", "/journal/"],
   ];
@@ -68,7 +67,7 @@ export function Header({ cardMenu }: { cardMenu: ReactNode }) {
         >
           <details ref={menu} className="card-menu">
             <summary>
-              Explore cards <span aria-hidden="true">⌄</span>
+              Explore topics <span aria-hidden="true">⌄</span>
             </summary>
             <div
               className="card-menu-panel"

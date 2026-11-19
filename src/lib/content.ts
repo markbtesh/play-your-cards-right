@@ -226,3 +226,5 @@ export function filterProfiles(items: CardProfile[], query: string) {
 export const sourceLink =
   "https://www.consumerfinance.gov/consumer-tools/credit-cards/answers/key-terms/";
 
+
+export { topics } from "./topics.ts";

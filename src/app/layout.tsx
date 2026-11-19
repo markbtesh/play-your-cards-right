@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import Link from "next/link";
-import { CardArt } from "@/components/card-art";
-import { getProfiles } from "@/lib/content";
+import { topics } from "@/lib/content";
 import "./directory.css";
 import { Footer } from "@/components/footer";
 import { indexable, siteName, siteUrl } from "@/lib/site";
@@ -28,9 +27,9 @@ export default function RootLayout({
       <head>
         <link
           rel="preload"
-          href="/fonts/dm-sans.woff2"
+          href="/fonts/inter.ttf"
           as="font"
-          type="font/woff2"
+          type="font/ttf"
           crossOrigin="anonymous"
         />
       </head>
@@ -41,22 +40,16 @@ export default function RootLayout({
         <Header
           cardMenu={
             <>
-              <div className="card-menu-heading">
-                <span className="eyebrow">EXPLORE CARD TYPES</span>
-                <Link href="/cards/">View all types ↗</Link>
-              </div>
-              <div className="card-menu-grid">
-                {getProfiles().map((profile) => (
-                  <Link key={profile.slug} href={`/cards/${profile.slug}/`}>
-                    <CardArt profile={profile} />
-                    <strong>{profile.label}</strong>
-                    <span>{profile.description}</span>
-                  </Link>
+              <div className="mega-heading"><div><strong>Make sense of your next move.</strong><p>Explore credit, rewards, and everyday account questions.</p></div><Link href="/learn/">All guides</Link></div>
+              <div className="mega-topics">
+                {topics.map((topic) => (
+                  <section key={topic.slug}>
+                    <h2><Link href={`/topics/${topic.slug}/`}>{topic.title}</Link></h2>
+                    <p>{topic.description}</p>
+                    {topic.links.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+                  </section>
                 ))}
               </div>
-              <p className="card-menu-note">
-                Category guides, not individual issuer offers.
-              </p>
             </>
           }
         />

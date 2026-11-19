@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getArticles, getProfiles } from "@/lib/content";
+import { getArticles, getProfiles, topics } from "@/lib/content";
 import { indexable, siteUrl } from "@/lib/site";
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/cards/",
     "/compare/",
     "/reviews/",
+    ...topics.map((topic) => `/topics/${topic.slug}/`),
     "/learn/",
     "/journal/",
     "/about/",

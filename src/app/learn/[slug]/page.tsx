@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EditorialArt } from "@/components/editorial-art";
 import { Arrow } from "@/components/icons";
-import { getArticle, getArticles, sourceLink } from "@/lib/content";
+import { getArticle, getArticles, sourceLink, topics } from "@/lib/content";
 import { jsonLd, pageMetadata, siteName, siteUrl } from "@/lib/site";
 export function generateStaticParams() {
   return getArticles().map((a) => ({ slug: a.slug }));
@@ -83,6 +83,7 @@ export default async function ArticlePage({
           </Link>
         </article>
       </div>
+      <section className="topic-related"><h2>What to read next</h2><div>{getArticles().filter((item) => item.slug !== a.slug).map((item) => <Link key={item.slug} href={`/learn/${item.slug}/`}><h3>{item.title}</h3><p>{item.description}</p></Link>)}<Link href={`/topics/${a.slug === "find-your-card-fit" ? topics[0].slug : topics[3].slug}/`}><h3>Explore the full topic</h3><p>Read the related guides and account questions.</p></Link></div></section>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
