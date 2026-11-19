@@ -61,9 +61,9 @@ export default function Home() {
           }))}
         />
       </section>
-      <section className="home-topics container">
-        <h2>What would you like to understand?</h2>
-        <div>{siteTopics.map((topic) => <Link key={topic.slug} href={`/topics/${topic.slug}/`}><h3>{topic.title}</h3><p>{topic.description}</p></Link>)}</div>
+      <section className="home-topics discovery-index container">
+        <div className="section-heading"><div><p className="eyebrow">YOUR NEXT MOVE</p><h2>Five topics. Plenty to get into.</h2></div><Link href="/learn/">Explore the learning library</Link></div>
+        <div>{siteTopics.map(topic => <article key={topic.slug} className="home-topic-card"><Link href={`/topics/${topic.slug}/`}><span className="topic-symbol" aria-hidden="true">{topic.slug === "security-disputes" ? "♧" : "◇"}</span><h3>{topic.title}</h3><p>{topic.description}</p></Link><div>{topic.subtopics.slice(0,3).map(sub=><Link key={sub.slug} href={`/topics/${topic.slug}/#${sub.slug}`}>{sub.title}</Link>)}</div></article>)}</div>
       </section>
       <section className="edit-index-section" id="card-index" aria-labelledby="index-title">
         <div className="edit-index container">

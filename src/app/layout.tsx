@@ -6,6 +6,7 @@ import "./directory.css";
 import { Footer } from "@/components/footer";
 import { indexable, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
+import "./editorial.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -37,22 +38,13 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header
-          cardMenu={
-            <>
-              <div className="mega-heading"><div><strong>Make sense of your next move.</strong><p>Explore credit, rewards, and everyday account questions.</p></div><Link href="/learn/">All guides</Link></div>
-              <div className="mega-topics">
-                {topics.map((topic) => (
-                  <section key={topic.slug}>
-                    <h2><Link href={`/topics/${topic.slug}/`}>{topic.title}</Link></h2>
-                    <p>{topic.description}</p>
-                    {topic.links.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
-                  </section>
-                ))}
-              </div>
-            </>
-          }
-        />
+        <Header menus={topics.map(topic => ({ slug: topic.slug, title: topic.title, content: (
+          <div className="editorial-mega">
+            <div className="mega-identity"><span className="eyebrow">EXPLORE THE TOPIC</span><h2>{topic.headline}</h2><p>{topic.description}</p><Link href={`/topics/${topic.slug}/`}>Visit {topic.title.toLowerCase()}</Link></div>
+            <div className="mega-subtopics">{topic.subtopics.map(sub => <Link key={sub.slug} href={`/topics/${topic.slug}/#${sub.slug}`}><strong>{sub.title}</strong><span>{sub.description}</span></Link>)}</div>
+            <aside className="mega-feature"><span className="eyebrow">A USEFUL START</span><h3>{topic.links[0].label}</h3><p>Get comfortable with the details before your next decision.</p><Link href={topic.links[0].href}>Start reading</Link><Link href="/learn/">Browse the learning library</Link></aside>
+          </div>
+        ) }))} />
         {children}
         <Footer />
       </body>

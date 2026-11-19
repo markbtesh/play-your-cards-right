@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReadingPath } from "@/components/reading-path";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EditorialArt } from "@/components/editorial-art";
@@ -23,6 +24,9 @@ export default async function ArticlePage({
 }) {
   const a = getArticle((await params).slug);
   if (!a) notFound();
+  const topicSlug = a.slug === "find-your-card-fit" ? "credit-cards" : a.slug === "annual-fee-checklist" ? "rewards" : "payments-costs";
+  const topic = topics.find(t=>t.slug===topicSlug)!;
+  const nextQuestions = topic.subtopics.slice(0, a.sections.length);
   return (
     <main id="main" className="container interior">
       <Breadcrumbs
@@ -55,13 +59,14 @@ export default async function ArticlePage({
                 {s.heading}
               </a>
             ))}
-          </nav>
+          </nav><div className="article-sidebar-topic"><p className="eyebrow">MORE IN {topic.title.toUpperCase()}</p>{topic.subtopics.map(sub=><Link key={sub.slug} href={`/topics/${topic.slug}/#${sub.slug}`}>{sub.title}</Link>)}</div>
         </aside>
         <article className="article-body">
           {a.sections.map((s, i) => (
             <section id={`section-${i + 1}`} key={s.heading}>
               <h2>{s.heading}</h2>
               <p>{s.body}</p>
+              {nextQuestions[i] && <aside className="article-next-question"><p>Related question</p><Link href={`/topics/${topicSlug}/#${nextQuestions[i].slug}`}>{nextQuestions[i].title}</Link></aside>}
             </section>
           ))}
           <div className="sources">
@@ -83,7 +88,7 @@ export default async function ArticlePage({
           </Link>
         </article>
       </div>
-      <section className="topic-related"><h2>What to read next</h2><div>{getArticles().filter((item) => item.slug !== a.slug).map((item) => <Link key={item.slug} href={`/learn/${item.slug}/`}><h3>{item.title}</h3><p>{item.description}</p></Link>)}<Link href={`/topics/${a.slug === "find-your-card-fit" ? topics[0].slug : topics[3].slug}/`}><h3>Explore the full topic</h3><p>Read the related guides and account questions.</p></Link></div></section>
+      <ReadingPath current={a.slug}/>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

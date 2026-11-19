@@ -1,6 +1,7 @@
 import { ArticleGrid } from "@/components/article-grid";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { getArticles } from "@/lib/content";
+import Link from "next/link";
+import { getArticles, topics } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "The learning library",
@@ -23,6 +24,7 @@ export default function LearnPage() {
           next move with more perspective.
         </p>
       </div>
+      <section className="library-topic-index" aria-label="Browse guides by topic"><div>{topics.map(topic=><section key={topic.slug}><h2><Link href={`/topics/${topic.slug}/`}>{topic.title}</Link></h2>{topic.subtopics.map(sub=><Link key={sub.slug} href={`/topics/${topic.slug}/#${sub.slug}`}>{sub.title}</Link>)}</section>)}</div></section>
       <ArticleGrid articles={getArticles()} />
     </main>
   );

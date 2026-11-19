@@ -1,4 +1,4 @@
-export const topics = [
+const baseTopics = [
   {
     slug: "credit-cards", title: "Credit cards",
     description: "Choose a card type, understand the terms, and compare your options.",
@@ -60,7 +60,7 @@ export const topics = [
     source: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/",
   },
   {
-    slug: "security-disputes", title: "Security & disputes",
+    slug: "security-disputes", title: "Security & fraud",
     description: "Understand identity protection and find the right starting point for account problems.",
     intro: "Identify whether the problem concerns an existing account, a purchase, or a new account opened in your name. That distinction helps you choose the appropriate official guidance.",
     sections: [
@@ -75,3 +75,178 @@ export const topics = [
     source: "https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts",
   },
 ];
+
+export type Subtopic = { slug: string; title: string; description: string; href: string; action: string };
+const taxonomy: Record<string, { headline: string; art: "compass" | "balance" | "steps"; subtopics: Subtopic[] }> = {
+  "credit-cards": {
+    "headline": "Get the fundamentals right.",
+    "art": "compass",
+    "subtopics": [
+      {
+        "slug": "choosing",
+        "title": "Choosing a card",
+        "description": "Start with how you plan to use the account, then compare costs and repayment terms.",
+        "href": "/learn/find-your-card-fit/",
+        "action": "Read the choosing guide"
+      },
+      {
+        "slug": "first-card",
+        "title": "First & secured cards",
+        "description": "Check the deposit, fees and whether account activity is reported. A security deposit does not replace your monthly payments.",
+        "href": "/cards/building-credit/",
+        "action": "Explore starter card types"
+      },
+      {
+        "slug": "authorized-users",
+        "title": "Authorized users",
+        "description": "An added user can spend on an account. Before sharing access, ask about responsibility for charges, reporting and removal.",
+        "href": "/topics/credit-health/#reporting",
+        "action": "Understand reporting"
+      },
+      {
+        "slug": "keep-or-close",
+        "title": "Keep, change or close",
+        "description": "Weigh the annual cost and usefulness of an account. Consider how losing its limit would change your overall utilization.",
+        "href": "/learn/annual-fee-checklist/",
+        "action": "Work through the fee checklist"
+      }
+    ]
+  },
+  "credit-health": {
+    "headline": "Understand what shapes your credit.",
+    "art": "steps",
+    "subtopics": [
+      {
+        "slug": "utilization",
+        "title": "Balances & utilization",
+        "description": "Compare reported revolving balances with available limits. Review individual accounts as well as the overall picture.",
+        "href": "/topics/payments-costs/#statements",
+        "action": "Understand your statement"
+      },
+      {
+        "slug": "reporting",
+        "title": "Credit reports & reporting",
+        "description": "Check account ownership, balances and payment history. Reporting dates can differ from the date you made a payment.",
+        "href": "/topics/security-disputes/#report-errors",
+        "action": "Check a possible report error"
+      },
+      {
+        "slug": "score-changes",
+        "title": "Understanding score changes",
+        "description": "Compare the report, scoring model and date before interpreting a change. A score alone cannot identify the cause.",
+        "href": "/topics/credit-health/#reporting",
+        "action": "Start with your report"
+      },
+      {
+        "slug": "limits",
+        "title": "Credit limits & building credit",
+        "description": "Before requesting more credit, ask whether a credit check is involved and consider whether the account remains manageable.",
+        "href": "/cards/building-credit/",
+        "action": "Explore building credit"
+      }
+    ]
+  },
+  "payments-costs": {
+    "headline": "Know where your money goes.",
+    "art": "balance",
+    "subtopics": [
+      {
+        "slug": "statements",
+        "title": "Statements & payment dates",
+        "description": "Your statement is a snapshot at the end of a billing cycle. Your current balance can change as later transactions post.",
+        "href": "/learn/credit-card-terms/",
+        "action": "Read the account terms guide"
+      },
+      {
+        "slug": "interest",
+        "title": "Interest & grace periods",
+        "description": "Understand when interest starts and which balances have different rates. Purchase grace periods do not apply to every transaction.",
+        "href": "/learn/credit-card-terms/#section-2",
+        "action": "Understand grace periods"
+      },
+      {
+        "slug": "fees",
+        "title": "Annual fees & account costs",
+        "description": "Compare costs with benefits you would actually use. Include conditions and expiration dates in your assessment.",
+        "href": "/learn/annual-fee-checklist/",
+        "action": "Use the annual-fee checklist"
+      },
+      {
+        "slug": "repayment",
+        "title": "Repayment & getting help",
+        "description": "List balances, rates and due dates before comparing repayment approaches. If payments become difficult, contact the issuer about available assistance.",
+        "href": "/topics/payments-costs/#statements",
+        "action": "Review the payment basics"
+      }
+    ]
+  },
+  "rewards": {
+    "headline": "Make the value work for you.",
+    "art": "compass",
+    "subtopics": [
+      {
+        "slug": "cash-back",
+        "title": "Cash back essentials",
+        "description": "Check the eligible spending, earning rate, caps and redemption rules. Calculate rewards using spending you already plan to make.",
+        "href": "/cards/cash-back/",
+        "action": "Explore cash back"
+      },
+      {
+        "slug": "points",
+        "title": "Points & redemption",
+        "description": "Points do not have one universal cash value. Compare the amount needed with what you can actually redeem.",
+        "href": "/compare/",
+        "action": "Compare reward approaches"
+      },
+      {
+        "slug": "net-value",
+        "title": "Fees versus real value",
+        "description": "Separate benefits you already use from benefits requiring extra purchases. Reassess ongoing value without introductory incentives.",
+        "href": "/learn/annual-fee-checklist/",
+        "action": "Work out what a fee buys"
+      },
+      {
+        "slug": "reward-rules",
+        "title": "Caps, conditions & expiration",
+        "description": "Look for activation steps, eligible transactions, redemption minimums and expiry terms before relying on an earning rate.",
+        "href": "/learn/find-your-card-fit/",
+        "action": "Build your decision checklist"
+      }
+    ]
+  },
+  "security-disputes": {
+    "headline": "Protect your cards. Know your next step.",
+    "art": "steps",
+    "subtopics": [
+      {
+        "slug": "suspicious-charges",
+        "title": "Suspicious charges & card fraud",
+        "description": "Use the official app or a trusted number to contact your issuer about an unfamiliar charge. Keep a record of what you find and report.",
+        "href": "/topics/payments-costs/#statements",
+        "action": "Review your statement"
+      },
+      {
+        "slug": "prevention",
+        "title": "Everyday security",
+        "description": "Review transactions and account alerts. Reach the issuer through a trusted channel instead of a link or number in an unexpected message.",
+        "href": "/topics/security-disputes/#suspicious-charges",
+        "action": "Check a suspicious charge"
+      },
+      {
+        "slug": "identity",
+        "title": "Credit freezes & identity theft",
+        "description": "A credit-file freeze helps restrict access for new-account applications. It is different from locking an existing payment card.",
+        "href": "/topics/credit-health/#reporting",
+        "action": "Understand credit reports"
+      },
+      {
+        "slug": "report-errors",
+        "title": "Disputes & reporting errors",
+        "description": "An incorrect charge and an error on a credit report use different processes. Identify which record is wrong and keep supporting documents.",
+        "href": "/topics/credit-health/#reporting",
+        "action": "Review your credit report"
+      }
+    ]
+  }
+};
+export const topics = baseTopics.map(topic => ({ ...topic, ...taxonomy[topic.slug] }));
