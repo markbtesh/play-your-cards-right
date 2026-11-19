@@ -10,3 +10,5 @@ Use Ponytail discipline: understand callers before editing; reuse existing code;
 - No global CMS integration scaffolding; replace the content functions when needed.
 - Run npm run verify and relevant browser checks before delivery.
 - Do not enable indexing on a preview or invent a public canonical domain.
+
+- Never publish real credit card product names anywhere on the site, blog, metadata, structured data, artwork, URLs, or outbound product links. Use generic card categories and educational examples.

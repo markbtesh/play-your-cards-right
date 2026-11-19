@@ -3,7 +3,7 @@ import { HeroFan } from "@/components/hero-fan";
 import { CardArt } from "@/components/card-art";
 import { EditorialArt } from "@/components/editorial-art";
 import { Arrow } from "@/components/icons";
-import { cardReviews, cashBackMatchup, getArticles, getProfiles } from "@/lib/content";
+import { getArticles, getProfiles } from "@/lib/content";
 import { jsonLd, pageMetadata, siteName, siteUrl } from "@/lib/site";
 import "./home.css";
 
@@ -102,25 +102,6 @@ export default function Home() {
             </Link>
           </div>
         </div>
-      </section>
-      <section className="home-matchups container" aria-labelledby="reviews-title">
-        <div className="home-section-title">
-          <div>
-            <h2 id="reviews-title">Two ways to earn 2% cash back</h2>
-            <p>Same base rate, different rules for when you earn it.</p>
-          </div>
-          <Link href="/reviews/" className="text-link">Read the roundup <Arrow diagonal /></Link>
-        </div>
-        <div className="matchup-grid">
-          {cardReviews.map((card) => (
-            <Link key={card.slug} href={`/reviews/${card.slug}/`} className="matchup">
-              <h3>{card.name}</h3>
-              <p>{card.rewards}. {card.annualFee} annual fee.</p>
-              <span className="text-link">Read the review <Arrow diagonal /></span>
-            </Link>
-          ))}
-        </div>
-        <p><Link href={cashBackMatchup} className="text-link">Compare both cards <Arrow diagonal /></Link></p>
       </section>
       <section className="home-matchups container" aria-labelledby="matchups-title">
         <div className="home-section-title"><div><p className="eyebrow">SIDE BY SIDE</p><h2 id="matchups-title">Compare the trade-offs.</h2><p>Category comparisons to help narrow your search.</p></div><Link href="/compare/" className="text-link">Choose any two types <Arrow diagonal /></Link></div>

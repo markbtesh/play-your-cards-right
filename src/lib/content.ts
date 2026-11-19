@@ -226,4 +226,3 @@ export function filterProfiles(items: CardProfile[], query: string) {
 export const sourceLink =
   "https://www.consumerfinance.gov/consumer-tools/credit-cards/answers/key-terms/";
 
-export { cardReviews, cardFactsChecked, cashBackMatchup } from "./card-reviews.ts";

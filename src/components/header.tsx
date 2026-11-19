@@ -27,7 +27,7 @@ export function Header({ cardMenu }: { cardMenu: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const links = [
-    ["Reviews", "/reviews/"],
+    ["Card guides", "/reviews/"],
     ["Compare", "/compare/"],
     ["Learn", "/learn/"],
     ["Blog", "/journal/"],
@@ -35,7 +35,7 @@ export function Header({ cardMenu }: { cardMenu: ReactNode }) {
   return (
     <header className={pathname === "/" ? "header header-overlay" : "header"}>
       <div className="header-disclosure">
-        <span>Card reviews based on published issuer terms.</span>{" "}
+        <span>Understand credit cards, costs, and rewards.</span>{" "}
         <Link href="/methodology/">How we review cards</Link>
       </div>
       <div className="header-inner">

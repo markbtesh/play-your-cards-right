@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { Comparison } from "@/components/comparison";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { cashBackMatchup, getProfiles } from "@/lib/content";
+import { getProfiles } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "Compare card types",
@@ -17,7 +16,6 @@ export default function ComparePage() {
         <p>Compare rewards, costs, and restrictions side by side. Use the arrows to browse each deck, or choose a card type from its menu.</p>
       </div>
       <Comparison profiles={getProfiles()} />
-      <p className="comparison-product-link"><Link href={cashBackMatchup} className="text-link">Compare Citi Double Cash and Wells Fargo Active Cash</Link></p>
       <p className="fine-print comparison-note">
         This comparison describes general categories, not specific issuer
         products. Terms and eligibility vary by card. No application or
