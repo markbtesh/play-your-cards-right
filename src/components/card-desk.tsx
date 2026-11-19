@@ -22,7 +22,7 @@ export function CardDesk({initial="credit-health",fixed=false}:{initial?:string;
  const costValid=balance!==""&&apr!==""&&b>=0&&Number(apr)>=0;
  const earned=Number(spend)*12*Number(rate)/100;const selected=situations[situation];
  function field(label:string,value:string,set:(v:string)=>void,suffix:string){return <label className="desk-field"><span>{label}</span><div><span aria-hidden="true">{suffix==="$"?"$":""}</span><input type="number" min="0" step="any" value={value} onChange={e=>set(e.target.value)} aria-label={label}/><span aria-hidden="true">{suffix!=="$"?suffix:""}</span></div></label>;}
- return <section className="card-desk" aria-labelledby={`${id}-title`}>
+ return <section id="card-desk" className="card-desk" aria-labelledby={`${id}-title`}>
   <div className="desk-top"><span className="eyebrow">THE CARD DESK</span><span>Try the numbers. Explore your next step.</span></div>
   {!fixed&&<div className="desk-tabs" aria-label="Choose a tool">{modes.map(m=><button key={m.id} aria-pressed={m.id===active} onClick={()=>setActive(m.id)}>{m.label}</button>)}</div>}
   <div className="desk-workspace"><div className="desk-inputs"><h2 id={`${id}-title`}>{mode.title}</h2><p>{mode.note}</p>

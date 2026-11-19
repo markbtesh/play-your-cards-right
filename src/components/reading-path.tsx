@@ -3,7 +3,7 @@ import { getArticles, topics } from "@/lib/content";
 import { EditorialArt } from "./editorial-art";
 
 export function ReadingPath({ current }: { current: string }) {
-  const topicSlug = current === "annual-fee-checklist" ? "rewards" : current === "credit-card-terms" ? "payments-costs" : current;
+  const topicSlug = getArticles().find(a => a.slug === current)?.topic ?? (current === "annual-fee-checklist" ? "rewards" : current === "credit-card-terms" ? "payments-costs" : current);
   const topic = topics.find(t => t.slug === topicSlug) ?? topics[0];
   const reads = getArticles().filter(a => a.slug !== current).sort((a,b)=>Number(b.topic===topic.slug)-Number(a.topic===topic.slug)).slice(0,3);
   return <section className="reading-path" aria-labelledby="next-read-title">

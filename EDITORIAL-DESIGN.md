@@ -21,3 +21,13 @@ The Card Desk supports utilization, flat cash-back value after annual fee, a sim
 Combined the logo, five topic menus, search and journal access in one masthead row, with a compact reading rail below. Added native-dialog search over the existing content index, including empty results and Escape/focus handling. The footer now exposes the same subtopics.
 
 Added four short source-linked guides, with their primary CFPB/FTC reference on the article: closing an unused account, freezes vs fraud alerts, reporting-error preparation, and purchase grace periods. StoryShelf pairs one lead image/headline/takeaway with three smaller stories, prioritizing the current topic. A new original statements photograph is optimized as a local JPEG. These are illustrated educational examples, not actual card products or statements. No popularity claims, fabricated author credentials, or invented financial offers are used.
+
+## November 19 — publication redesign and competitive review
+
+Reviewed rendered desktop pages for The Points Guy and Bankrate, and the accessible page/navigation structure for NerdWallet (its browser page returned an anti-bot challenge). The critical gap was hierarchy and content depth, not merely whitespace. TPG uses a dominant masthead and differentiated editorial scale; Bankrate provides immediate task selection; NerdWallet groups tools and guides around decisions.
+
+Replaced the compact masthead with a substantial brand row and dedicated five-pillar navigation. Consolidated the navigation and story CSS instead of retaining their historical overrides. Introduced serif editorial headlines, collection mastheads, cover-story leads, more purposeful photography, and open subtopic explanations. Menus link directly to each relevant local tool. Removed the repeated homepage journal and repeated hub reading-path sections. Corrected article reading-path relevance from the article's topic. Preserved the card fan and comparison behavior, search, local calculators, static export, and owner-only audience.
+
+New generated image: `public/images/credit-report-review.webp`, generated with the built-in image tool, resized to 1500px WebP for delivery. Brief: sophisticated editorial still life of a magnifying glass over abstract account records on a navy folder, pale-blue blank card, directional sunlight, no words, product names, logos or numbers. Full generation prompt is summarized in the asset manifest.
+
+Limit: the library still consists of seven short guides. This redesign does not create comprehensive reporting, verified reviewers, product ratings, or affiliate offers.
