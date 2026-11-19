@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getArticles, topics } from "@/lib/content";
 export function StoryShelf({topic}:{topic?:string}){
- const all=getArticles(); const related=all.filter(a=>a.topic===topic); const selection=[...related,...all.filter(a=>a.image&&!related.includes(a))].slice(0,4);
+ const all=getArticles(); const related=topic?all.filter(a=>a.topic===topic):[]; const selection=[...related,...all.filter(a=>a.image&&!related.includes(a))].slice(0,4);
  return <section className="story-shelf" aria-label="Reading selection"><div className="publication-section-title"><span>THE READING ROOM</span><h2>Worth knowing.<br/><em>Worth a closer look.</em></h2><Link href="/journal/">All stories</Link></div><div className="shelf-stories">{selection.map((a,i)=><article key={a.slug} className={i===0?"shelf-lead":"shelf-story"}><Link href={`/learn/${a.slug}/`}><div className="shelf-image"><img src={a.image??"/images/card-desk.jpg"} alt="Editorial still life with an unbranded credit card" width="1536" height="1024" loading="lazy"/><span>{a.minutes} MIN READ</span></div><div className="shelf-copy"><span className="eyebrow">{topics.find(t=>t.slug===a.topic)?.title??"Credit explained"}</span><h3>{a.title}</h3><p>{a.description}</p>{i===0&&a.takeaway&&<div className="shelf-takeaway"><span>THE TAKEAWAY</span>{a.takeaway}</div>}<span className="shelf-read">Read the story</span></div></Link></article>)}</div></section>;
 }

@@ -557,3 +557,4 @@
 }
 @media(min-width:851px){.card-edit .edit-hero{height:530px;}.edit-hero .hero-copy{top:45px;}.edit-hero .fan-experience{--deck-top:195px;--card-width:clamp(370px,32vw,510px);}.edit-hero .fan-stage{height:520px;}.edit-hero .fan-caption{top:365px;}.edit-hero .fan-selector{top:465px;}.edit-hero h1{font-size:clamp(48px,4vw,66px);}.edit-hero .hero-message{margin-top:18px;}.edit-hero .hero-message>p{font-size:14px;}}
 .edit-index-section{padding-block:40px;}.home-matchups{padding-block:35px;}.edit-journal{padding-block:35px;}.home-standards-section{padding-block:35px;}
+@media(min-width:851px){.card-edit .edit-hero{height:570px;}.edit-hero .hero-actions{flex-direction:row;align-items:center;gap:18px;margin-top:22px;}.edit-hero .hero-guide-link{max-width:160px;font-size:12px;line-height:1.5;}.edit-hero .fan-caption{top:415px;}.edit-hero .fan-selector{top:510px;}}
