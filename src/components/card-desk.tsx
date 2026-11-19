@@ -1,0 +1,43 @@
+"use client";
+import Link from "next/link";
+import { useId, useState, type CSSProperties } from "react";
+const modes = [
+ { id:"credit-health", label:"Credit health", title:"Put your balance in perspective.", note:"See how much of your available limit a balance uses." },
+ { id:"security-disputes", label:"Security & fraud", title:"Something doesn't look right?", note:"Choose the situation. Find the appropriate starting point." },
+ { id:"rewards", label:"Rewards", title:"What are your rewards really worth?", note:"Estimate a year of cash back after the annual fee." },
+ { id:"payments-costs", label:"Payments & costs", title:"See the cost of carrying a balance.", note:"A simple interest illustration, using your own numbers." },
+ { id:"credit-cards", label:"Card decisions", title:"Keep the card. Or close the account?", note:"Start with the cost and the reason you still hold it." }
+];
+const situations=[
+ {label:"An unfamiliar charge",title:"Start with the existing account.", steps:["Review the merchant name and transaction details in the official app.","Contact your issuer through its app or the number on the card. Ask about protecting the account and reporting the charge.","Keep statements and a record of your communications."],href:"https://consumer.ftc.gov/articles/using-credit-cards-and-disputing-charges"},
+ {label:"An account I didn't open",title:"Treat this as possible identity theft.",steps:["Review your credit reports for unfamiliar accounts or inquiries.","Visit IdentityTheft.gov for a recovery plan and contact the affected business.","Consider credit-file freezes at each nationwide bureau. Freezes address new accounts; they don't stop charges on an existing card."],href:"https://www.identitytheft.gov/"},
+ {label:"A suspicious text or call",title:"Verify through a separate channel.",steps:["Don't share account details, passwords or one-time codes with the sender or caller.","Open the official app yourself or use a trusted number to verify the message.","If you shared information, contact the issuer promptly and explain what happened."],href:"https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"}
+];
+const dollars=(n:number)=>n.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+export function CardDesk({initial="credit-health",fixed=false}:{initial?:string;fixed?:boolean}){
+ const [active,setActive]=useState(initial);const [balance,setBalance]=useState("1200");const [limit,setLimit]=useState("5000");const [spend,setSpend]=useState("1500");const [rate,setRate]=useState("2");const [fee,setFee]=useState("95");const [apr,setApr]=useState("24");const [situation,setSituation]=useState(0);const [reason,setReason]=useState("fee");const id=useId();
+ const mode=modes.find(m=>m.id===active)??modes[0];const b=Number(balance),l=Number(limit);const utilization=l>0?b/l*100:0;
+ const healthValid=balance!==""&&limit!==""&&b>=0&&l>0;
+ const rewardsValid=[spend,rate,fee].every(v=>v!==""&&Number(v)>=0)&&Number(rate)<=100;
+ const costValid=balance!==""&&apr!==""&&b>=0&&Number(apr)>=0;
+ const earned=Number(spend)*12*Number(rate)/100;const selected=situations[situation];
+ function field(label:string,value:string,set:(v:string)=>void,suffix:string){return <label className="desk-field"><span>{label}</span><div><span aria-hidden="true">{suffix==="$"?"$":""}</span><input type="number" min="0" step="any" value={value} onChange={e=>set(e.target.value)} aria-label={label}/><span aria-hidden="true">{suffix!=="$"?suffix:""}</span></div></label>;}
+ return <section className="card-desk" aria-labelledby={`${id}-title`}>
+  <div className="desk-top"><span className="eyebrow">THE CARD DESK</span><span>Try the numbers. Explore your next step.</span></div>
+  {!fixed&&<div className="desk-tabs" aria-label="Choose a tool">{modes.map(m=><button key={m.id} aria-pressed={m.id===active} onClick={()=>setActive(m.id)}>{m.label}</button>)}</div>}
+  <div className="desk-workspace"><div className="desk-inputs"><h2 id={`${id}-title`}>{mode.title}</h2><p>{mode.note}</p>
+   {active==="credit-health"&&<div className="desk-fields">{field("Balance",balance,setBalance,"$")}{field("Credit limit",limit,setLimit,"$")}</div>}
+   {active==="rewards"&&<div className="desk-fields">{field("Monthly eligible spending",spend,setSpend,"$")}{field("Cash back rate",rate,setRate,"%")}{field("Annual fee",fee,setFee,"$")}</div>}
+   {active==="payments-costs"&&<div className="desk-fields">{field("Balance carried",balance,setBalance,"$")}{field("Purchase APR",apr,setApr,"%")}</div>}
+   {active==="security-disputes"&&<div className="desk-choices">{situations.map((s,i)=><button key={s.label} aria-pressed={situation===i} onClick={()=>setSituation(i)}>{s.label}<span aria-hidden="true">{situation===i?"●":"○"}</span></button>)}</div>}
+   {active==="credit-cards"&&<div className="desk-choices">{[["fee","The annual fee feels too high"],["unused","I rarely use this card"],["spending","It's hard to control spending"]].map(([v,label])=><button key={v} aria-pressed={reason===v} onClick={()=>setReason(v)}>{label}<span aria-hidden="true">{reason===v?"●":"○"}</span></button>)}</div>}
+   <p className="desk-privacy">Your entries stay in this page. No account connection needed.</p>
+  </div><div className="desk-result" aria-live="polite" aria-atomic="true">
+   {active==="credit-health"&&<><div className="utilization-ring" style={{"--progress":`${Math.min(100,Math.max(0,utilization))}%`} as CSSProperties}><div><strong>{healthValid?`${utilization.toFixed(1)}%`:"—"}</strong><span>UTILIZATION</span></div></div><h3>{healthValid?`${dollars(b)} of ${dollars(l)} used`:"Enter a balance and a limit above zero."}</h3><p>Balance ÷ limit × 100. This shows the entered account only. Your report may show a different balance or date; this is not a credit-score prediction.</p><Link href="/topics/credit-health/#reporting">Understand when balances are reported</Link></>}
+   {active==="rewards"&&<><span className="result-kicker">ESTIMATED ANNUAL VALUE</span><strong className="result-number">{rewardsValid?dollars(earned-Number(fee)):"—"}</strong><div className="result-ledger"><span>Cash back earned</span><b>{rewardsValid?dollars(earned):"—"}</b><span>Annual fee</span><b>{rewardsValid?`− ${dollars(Number(fee))}`:"—"}</b></div><p>{rewardsValid?"Assumes a flat rate on all entered spending. Excludes caps, interest, other fees and benefits.":"Enter nonnegative amounts and a rate between 0 and 100%."}</p><Link href="/learn/annual-fee-checklist/">Check the benefits behind the fee</Link></>}
+   {active==="payments-costs"&&<><span className="result-kicker">ILLUSTRATIVE 30-DAY INTEREST</span><strong className="result-number">{costValid?dollars(b*Number(apr)/100/365*30):"—"}</strong><div className="interest-days">{[1,5,10,15,20,25,30].map(d=><span key={d} style={{height:`${20+d*2}px`}}><small>{d}d</small></span>)}</div><p>{costValid?"Balance × APR ÷ 365 × 30. Assumes an unchanged balance, simple daily interest and no grace period; actual statement interest can differ.":"Enter a nonnegative balance and APR."}</p><Link href="/learn/credit-card-terms/#section-2">Understand the purchase grace period</Link></>}
+   {active==="security-disputes"&&<><span className="result-kicker">YOUR STARTING POINT</span><h3>{selected.title}</h3><ol className="response-steps">{selected.steps.map(s=><li key={s}>{s}</li>)}</ol><a href={selected.href}>Open the official recovery guidance</a></>}
+   {active==="credit-cards"&&<><span className="result-kicker">QUESTIONS BEFORE YOU DECIDE</span><h3>{reason==="fee"?"Compare the cost with what you use.":reason==="unused"?"Check what the account contributes.":"Put affordability first."}</h3><ul className="response-steps">{(reason==="fee"?["List the benefits you actually redeemed in the past year.","Ask the issuer whether an account change is available and what terms would change.","Check remaining rewards, subscriptions and balances before closing."]:reason==="unused"?["Review fees and recurring payments you may have forgotten.","Consider how removing the limit changes your overall utilization.","If you keep it, continue reviewing statements for unfamiliar activity."]:["Consider whether keeping the account makes debt harder to manage.","A credit score is one consideration; it should not outweigh managing unaffordable borrowing.","Ask the issuer about repayment options if a balance remains."]).map(s=><li key={s}>{s}</li>)}</ul><a href="https://www.consumerfinance.gov/ask-cfpb/does-it-hurt-my-credit-to-close-a-credit-card-en-1231/">Read the CFPB's closing-account guidance</a></>}
+  </div></div>
+ </section>;
+}

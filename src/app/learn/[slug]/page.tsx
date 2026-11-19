@@ -48,7 +48,7 @@ export default async function ArticlePage({
         </div>
       </header>
       <div className="article-cover">
-        <EditorialArt kind={a.art} />
+        <img className="article-editorial-photo" src="/images/card-desk.jpg" alt="A blank navy card, notebook and laptop on a sunlit desk" width="1536" height="1024" />
       </div>
       <div className="article-layout">
         <aside className="article-toc">

@@ -544,3 +544,14 @@
 .card-edit :is(h1,h2,h3) { font-weight: 700; }
 .card-edit h1 em, .card-edit h2 em { font-style: normal; }
 .edit-hero h1 { letter-spacing: -.055em; line-height: 1.05; }
+/* Bring the editorial experience into the first scroll while retaining the fan. */
+@media(min-width:851px){
+ .card-edit .edit-hero{height:610px;}
+ .edit-hero .hero-copy{top:75px;left:51%;right:6%;}
+ .edit-hero h1{font-size:clamp(52px,4.5vw,76px);margin-top:22px;}
+ .edit-hero .fan-experience{--card-width:clamp(390px,35vw,560px);--deck-top:230px;}
+ .edit-hero .fan-stage{height:580px;width:49%;}
+ .edit-hero .fan-caption{left:51%;top:440px;right:6%;}
+ .edit-hero .fan-selector{left:51%;top:540px;right:6%;}
+ .edit-hero .fan-instruction{top:50px;}
+}

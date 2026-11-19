@@ -9,3 +9,9 @@ Native details menus work without client hydration, are grouped so only one is o
 Hub surfaces: topic navigation pills, a featured starting point, subtopic summaries, source-backed background, available guides, connected topics. Article surfaces: sticky table of contents, sibling subtopics, contextual related questions and next reading. Home and library expose the same taxonomy. No popularity, freshness, expert-review or personalized recommendation claims are fabricated.
 
 Future content: expand authorized users, keep/close decisions, utilization/reporting, limits, fraud response and prevention. Each article should answer a distinct intent and link to the next useful question. Existing articles remain the only long-form guide inventory; richer article-specific relationships should grow with that inventory.
+
+## Revision: working editorial desk
+
+Replaced the homepage's uniform topic cards with a photo-led editorial mosaic, account-decision briefing, direct question links and a five-mode Card Desk. Topic hubs now pair a compact photographic masthead with a topic-specific working component and expandable field-guide rows. Two original generated photographs are stored as optimized local JPEGs in public/images, with explicit dimensions and lazy loading below the hero. They depict unbranded example cards, not real products.
+
+The Card Desk supports utilization, flat cash-back value after annual fee, a simple thirty-day interest illustration, three fraud-response starting points and three keep/close decision paths. It performs no API calls, connects no accounts and does not persist inputs. Calculations state their assumptions and do not predict scores or eligibility. The interface distinguishes existing-card fraud from new-account identity theft.
