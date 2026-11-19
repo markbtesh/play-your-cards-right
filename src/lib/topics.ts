@@ -107,8 +107,8 @@ const taxonomy: Record<string, { headline: string; art: "compass" | "balance" | 
         "slug": "keep-or-close",
         "title": "Keep, change or close",
         "description": "Weigh the annual cost and usefulness of an account. Consider how losing its limit would change your overall utilization.",
-        "href": "/learn/annual-fee-checklist/",
-        "action": "Work through the fee checklist"
+        "href": "/learn/keep-or-close-a-card/",
+        "action": "Read the keep-or-close guide"
       }
     ]
   },
@@ -127,8 +127,8 @@ const taxonomy: Record<string, { headline: string; art: "compass" | "balance" | 
         "slug": "reporting",
         "title": "Credit reports & reporting",
         "description": "Check account ownership, balances and payment history. Reporting dates can differ from the date you made a payment.",
-        "href": "/topics/security-disputes/#report-errors",
-        "action": "Check a possible report error"
+        "href": "/learn/credit-report-error-checklist/",
+        "action": "Work through a reporting error"
       },
       {
         "slug": "score-changes",
@@ -161,8 +161,8 @@ const taxonomy: Record<string, { headline: string; art: "compass" | "balance" | 
         "slug": "interest",
         "title": "Interest & grace periods",
         "description": "Understand when interest starts and which balances have different rates. Purchase grace periods do not apply to every transaction.",
-        "href": "/learn/credit-card-terms/#section-2",
-        "action": "Understand grace periods"
+        "href": "/learn/purchase-grace-period/",
+        "action": "Read the grace-period guide"
       },
       {
         "slug": "fees",
@@ -236,8 +236,8 @@ const taxonomy: Record<string, { headline: string; art: "compass" | "balance" | 
         "slug": "identity",
         "title": "Credit freezes & identity theft",
         "description": "A credit-file freeze helps restrict access for new-account applications. It is different from locking an existing payment card.",
-        "href": "/topics/credit-health/#reporting",
-        "action": "Understand credit reports"
+        "href": "/learn/credit-freeze-or-fraud-alert/",
+        "action": "Compare freezes and fraud alerts"
       },
       {
         "slug": "report-errors",

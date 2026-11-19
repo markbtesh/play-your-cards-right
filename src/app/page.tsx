@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StoryShelf } from "@/components/story-shelf";
 import { CardDesk } from "@/components/card-desk";
 import { HeroFan } from "@/components/hero-fan";
 import { CardArt } from "@/components/card-art";
@@ -70,6 +71,7 @@ export default function Home() {
           <aside className="front-briefing"><p className="eyebrow">DECISIONS WORTH A CLOSER LOOK</p><Link href="/topics/credit-cards/#keep-or-close"><span>YOUR ACCOUNTS</span><h3>Keep it, change it,<br/>or close it?</h3><p>Consider the fee, the limit and how you actually use it.</p></Link><Link href="/topics/credit-cards/#authorized-users"><span>SHARING CREDIT</span><h3>One account.<br/>Two perspectives.</h3><p>What account owners and authorized users should ask first.</p></Link><Link className="briefing-library" href="/learn/">Browse the full library</Link></aside>
         </div>
         <div className="question-strip"><span>GET STRAIGHT TO IT</span><Link href="/topics/credit-health/#limits">Requesting a higher limit</Link><Link href="/topics/payments-costs/#interest">Unexpected interest</Link><Link href="/topics/security-disputes/#suspicious-charges">A charge you don't recognize</Link></div>
+        <StoryShelf/>
         <CardDesk/>
         <div className="topic-directory"><div><p className="eyebrow">EXPLORE THE LIBRARY</p><h2>Follow your curiosity.</h2></div><div>{siteTopics.map(topic=><section key={topic.slug}><h3><Link href={`/topics/${topic.slug}/`}>{topic.title}</Link></h3>{topic.subtopics.map(sub=><Link key={sub.slug} href={`/topics/${topic.slug}/#${sub.slug}`}>{sub.title}</Link>)}</section>)}</div></div>
       </section>
@@ -165,7 +167,7 @@ export default function Home() {
             </Link>
           </article>
           <div className="edit-support">
-            {articles.slice(1).map((article, index) => (
+            {articles.slice(1,3).map((article, index) => (
               <article key={article.slug}>
                 <Link href={`/learn/${article.slug}/`}>
                   <div className="edit-story-label">

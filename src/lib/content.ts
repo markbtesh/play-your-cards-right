@@ -1,3 +1,4 @@
+import { fieldNotes } from "./field-notes.ts";
 export type CardProfile = {
   slug: string;
   name: string;
@@ -117,6 +118,10 @@ export type Article = {
   minutes: number;
   sections: { heading: string; body: string }[];
   relatedProfile: string;
+  topic?: string;
+  image?: string;
+  takeaway?: string;
+  source?: string;
 };
 
 const articles: Article[] = [
@@ -210,10 +215,10 @@ export function getProfile(slug: string) {
   return profiles.find((profile) => profile.slug === slug);
 }
 export function getArticles() {
-  return articles;
+  return [...articles, ...fieldNotes];
 }
 export function getArticle(slug: string) {
-  return articles.find((article) => article.slug === slug);
+  return [...articles, ...fieldNotes].find((article) => article.slug === slug);
 }
 export function filterProfiles(items: CardProfile[], query: string) {
   const normalized = query.trim().toLowerCase();

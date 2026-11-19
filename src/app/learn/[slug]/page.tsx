@@ -24,7 +24,7 @@ export default async function ArticlePage({
 }) {
   const a = getArticle((await params).slug);
   if (!a) notFound();
-  const topicSlug = a.slug === "find-your-card-fit" ? "credit-cards" : a.slug === "annual-fee-checklist" ? "rewards" : "payments-costs";
+  const topicSlug = a.topic ?? (a.slug === "find-your-card-fit" ? "credit-cards" : a.slug === "annual-fee-checklist" ? "rewards" : "payments-costs");
   const topic = topics.find(t=>t.slug===topicSlug)!;
   const nextQuestions = topic.subtopics.slice(0, a.sections.length);
   return (
@@ -47,8 +47,9 @@ export default async function ArticlePage({
           </div>
         </div>
       </header>
+      {a.takeaway&&<aside className="article-big-takeaway"><span>THE TAKEAWAY</span><p>{a.takeaway}</p></aside>}
       <div className="article-cover">
-        <img className="article-editorial-photo" src="/images/card-desk.jpg" alt="A blank navy card, notebook and laptop on a sunlit desk" width="1536" height="1024" />
+        <img className="article-editorial-photo" src={a.image??"/images/card-desk.jpg"} alt="A blank navy card, notebook and laptop on a sunlit desk" width="1536" height="1024" />
       </div>
       <div className="article-layout">
         <aside className="article-toc">
@@ -73,8 +74,8 @@ export default async function ArticlePage({
             <h3>Keep exploring</h3>
             <p>
               For official definitions and account terminology, visit the{" "}
-              <a href={sourceLink} target="_blank" rel="noopener noreferrer">
-                Consumer Financial Protection Bureau’s credit-card key terms
+              <a href={a.source??sourceLink} target="_blank" rel="noopener noreferrer">
+                official source guidance for this article
               </a>
               . Always check current issuer documents before applying.
             </p>

@@ -15,3 +15,9 @@ Future content: expand authorized users, keep/close decisions, utilization/repor
 Replaced the homepage's uniform topic cards with a photo-led editorial mosaic, account-decision briefing, direct question links and a five-mode Card Desk. Topic hubs now pair a compact photographic masthead with a topic-specific working component and expandable field-guide rows. Two original generated photographs are stored as optimized local JPEGs in public/images, with explicit dimensions and lazy loading below the hero. They depict unbranded example cards, not real products.
 
 The Card Desk supports utilization, flat cash-back value after annual fee, a simple thirty-day interest illustration, three fraud-response starting points and three keep/close decision paths. It performs no API calls, connects no accounts and does not persist inputs. Calculations state their assumptions and do not predict scores or eligibility. The interface distinguishes existing-card fraud from new-account identity theft.
+
+## Revision: publication masthead and reading composition
+
+Combined the logo, five topic menus, search and journal access in one masthead row, with a compact reading rail below. Added native-dialog search over the existing content index, including empty results and Escape/focus handling. The footer now exposes the same subtopics.
+
+Added four short source-linked guides, with their primary CFPB/FTC reference on the article: closing an unused account, freezes vs fraud alerts, reporting-error preparation, and purchase grace periods. StoryShelf pairs one lead image/headline/takeaway with three smaller stories, prioritizing the current topic. A new original statements photograph is optimized as a local JPEG. These are illustrated educational examples, not actual card products or statements. No popularity claims, fabricated author credentials, or invented financial offers are used.

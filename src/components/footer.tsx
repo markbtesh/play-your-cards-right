@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { topics } from "@/lib/content";
 import { Suit } from "./icons";
 export function Footer() {
   return (
@@ -26,6 +27,7 @@ export function Footer() {
             <Link href="/journal/">The Blog</Link>
           </nav>
         </div>
+        <div className="footer-topic-map">{topics.map(topic=><section key={topic.slug}><h2><Link href={`/topics/${topic.slug}/`}>{topic.title}</Link></h2>{topic.subtopics.map(sub=><Link key={sub.slug} href={`/topics/${topic.slug}/#${sub.slug}`}>{sub.title}</Link>)}</section>)}</div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Play Your Cards Right</span>
           <div>

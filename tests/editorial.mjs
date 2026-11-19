@@ -20,8 +20,16 @@ for(const width of [390,768,1024,1440]){
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Overflow ${width}`);
  if(width===390){await page.getByRole('button',{name:'Menu',exact:false}).click();await menus.nth(4).locator('summary').click();await page.getByRole('link',{name:'Everyday security',exact:false}).first().click();await page.waitForURL('**/#prevention');assert.equal(await page.locator('.topic-menu[open]').count(),0);await page.screenshot({path:'work/editorial-qa/security-mobile.png',fullPage:true});}
 }
-await page.goto('http://127.0.0.1:3000/learn/annual-fee-checklist/');assert.equal(await page.locator('.article-next-question').count(),3);assert.equal(await page.locator('.reading-card').count(),2);
-await page.goto('http://127.0.0.1:3000/');await page.screenshot({path:'work/editorial-qa/home-desktop.png',fullPage:true});assert.equal(await page.locator('.topic-directory section').count(),5);assert.deepEqual(errors,[]);
+await page.goto('http://127.0.0.1:3000/learn/annual-fee-checklist/');assert.equal(await page.locator('.article-next-question').count(),3);assert.equal(await page.locator('.reading-card').count(),3);
+await page.goto('http://127.0.0.1:3000/');
+await page.getByRole('button',{name:'Search',exact:true}).click();
+await page.getByLabel('Search guides and topics',{exact:true}).fill('freeze');
+assert.ok(await page.locator('.search-matches a').count()>0);
+await page.getByLabel('Search guides and topics',{exact:true}).fill('zzzznotfound');
+assert.ok((await page.locator('.search-status').textContent()).includes('No matches'));
+await page.keyboard.press('Escape');
+await page.locator('dialog').waitFor({state:'hidden'});
+await page.screenshot({path:'work/editorial-qa/home-desktop.png',fullPage:true});assert.equal(await page.locator('.topic-directory section').count(),5);assert.deepEqual(errors,[]);
 await page.getByRole('button',{name:'Rewards',exact:true}).click();
 assert.equal(await page.locator('.result-number').textContent(),'$265');
 await page.getByLabel('Monthly eligible spending',{exact:true}).fill('2000');
