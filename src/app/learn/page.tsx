@@ -1,31 +1,5 @@
-import { ArticleGrid } from "@/components/article-grid";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import Link from "next/link";
-import { getArticles, topics } from "@/lib/content";
-import { pageMetadata } from "@/lib/site";
-export const metadata = pageMetadata(
-  "The learning library",
-  "Straightforward guides to card choices, annual fees, and essential credit terminology.",
-  "/learn/",
-);
-export default function LearnPage() {
-  return (
-    <main id="main" className="container interior">
-      <Breadcrumbs items={[{ name: "Learn", path: "/learn/" }]} />
-      <div className="page-intro">
-        <p className="eyebrow">THE LEARNING LIBRARY</p>
-        <h1>
-          A little knowledge.
-          <br />
-          <em>A better hand.</em>
-        </h1>
-        <p>
-          Start with the essentials. Get comfortable with the details. Make your
-          next move with more perspective.
-        </p>
-      </div>
-      <section className="library-topic-index" aria-label="Browse guides by topic"><div>{topics.map(topic=><section key={topic.slug}><h2><Link href={`/topics/${topic.slug}/`}>{topic.title}</Link></h2>{topic.subtopics.map(sub=><Link key={sub.slug} href={`/topics/${topic.slug}/#${sub.slug}`}>{sub.title}</Link>)}</section>)}</div></section>
-      <ArticleGrid articles={getArticles()} />
-    </main>
-  );
-}
+import {getArticles} from "@/lib/content";
+import {DesignPage} from "@/components/design-page";
+import {pageMetadata} from "@/lib/site";
+export const metadata=pageMetadata("Credit education library","Browse guides about credit cards, rewards, credit health, payments and fraud prevention.","/learn/");
+export default function Page(){return <main id="main"><h1 className="route-title">Credit education library</h1><DesignPage page="library"/><section className="library-stories"><h2>All guides</h2>{getArticles().map(a=><a href={"/learn/"+a.slug+"/"} key={a.slug}><h3>{a.title}</h3><p>{a.description}</p></a>)}</section></main>;}

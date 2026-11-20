@@ -1,0 +1,6 @@
+import {chromium} from '@playwright/test';
+import {mkdir} from 'node:fs/promises';
+const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+const p=await b.newPage({viewport:{width:1440,height:1000}});const errors=[];p.on('pageerror',e=>errors.push(e.message));await mkdir('work/redesign',{recursive:true});
+for(const [name,url] of [['home','/'],['hub','/topics/credit-health/'],['article','/learn/utilization-after-paying/'],['wallet','/wallet/'],['tools','/tools/'],['compare','/compare/']]){await p.goto('http://127.0.0.1:3000'+url);await p.waitForTimeout(300);await p.screenshot({path:'work/redesign/'+name+'.png',fullPage:true});console.log(name,await p.locator('h1').allTextContents(),await p.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,imgs:[...document.images].filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src)})));}
+await p.setViewportSize({width:390,height:844});await p.goto('http://127.0.0.1:3000/');await p.screenshot({path:'work/redesign/mobile.png',fullPage:true});console.log('mobile width',await p.evaluate(()=>document.documentElement.scrollWidth));console.log('errors',errors);await b.close();

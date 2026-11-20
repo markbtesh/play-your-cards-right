@@ -3,9 +3,12 @@ import { getArticles, getProfiles, topics } from "@/lib/content";
 import { indexable, siteUrl } from "@/lib/site";
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!indexable) return [];
+
   return [
     "/",
+    "/tools/",
+    "/wallet/",
+    "/glossary/",
     "/cards/",
     "/compare/",
     "/reviews/",

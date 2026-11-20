@@ -1,0 +1,266 @@
+[
+  {
+    "slug": "statement-balance-vs-current-balance",
+    "title": "Statement balance vs. current balance: which one should you pay?",
+    "description": "A worked billing-cycle example explains what the two balances mean and what to check before scheduling a payment.",
+    "topic": "payments-costs",
+    "category": "PAYMENTS AND COSTS",
+    "art": "steps",
+    "minutes": 2,
+    "relatedProfile": "cash-back",
+    "image": "/redesign/statement-balance-vs-current-balance.svg",
+    "sections": [
+      {
+        "heading": "The number changes because the clock keeps running",
+        "body": "You open your account and see a statement balance of $840 and a current balance of $1,060. Both can be correct. The statement records one completed billing period; the current balance reflects more recent account activity. Before paying, identify which period each number describes.\nThe practical question is whether your planned payment satisfies the bill and, where applicable, preserves your purchase grace period. Paying whatever number looks smallest is a poor substitute for checking the statement and payment settings."
+      },
+      {
+        "heading": "Walk through one billing cycle",
+        "body": "Consider this illustrative account. Its cycle closes on April 5 with $840 owed. The payment deadline shown on that statement is April 30. A $220 purchase posts on April 9. With no other activity, the current balance becomes $1,060 while the April 5 statement still records $840.\nIf the account has an active purchase grace period and no special balance arrangements, paying the full $840 statement balance by the deadline generally avoids interest on that cycle\u2019s purchases. The later purchase belongs to the next cycle. The CFPB explains that grace-period eligibility depends on the account\u2019s terms and whether you are carrying a balance. Check those conditions before applying this example to your bill."
+      },
+      {
+        "heading": "Three payment choices to understand",
+        "body": "Paying the minimum is different from paying the statement balance in full. It can leave debt outstanding. Paying the current balance can also cover newer posted purchases, but it does not mean pending transactions or later activity have disappeared.\nA useful payment review has four fields: the statement date, payment deadline, amount already paid toward that statement, and remaining amount due. Record them together rather than switching between several app screens and guessing what changed.\nFor this example, a $300 payment toward the $840 statement would leave $540 of that statement unpaid, assuming it is applied as expected. The current balance would also change. The original statement remains a historical record, so look for the issuer\u2019s remaining-statement-balance display."
+      },
+      {
+        "heading": "Situations that need a closer look",
+        "body": "A balance transfer, cash advance, installment arrangement, promotional balance, recent refund, or previously carried balance can make the simple example incomplete. Ask the issuer what amount is required to avoid purchase interest and whether a refund changes the required payment. Do not assume a credit replaces your payment obligation.\nAutopay also deserves a deliberate choice. Read whether the setting pays the minimum, full statement balance, or a fixed amount. Before the first scheduled withdrawal, compare that setting with your bill and the money available in the funding account."
+      },
+      {
+        "heading": "A two minute payment routine",
+        "body": "Open the statement rather than relying only on the account home screen. Confirm the deadline and remaining amount due. Check your grace-period status if you have carried debt. Review scheduled payments before adding a manual payment, then retain the confirmation and check that it posts.\nThis routine answers a more useful question than which balance is \u201cright\u201d: what needs to happen for this particular bill to be paid as intended?"
+      }
+    ],
+    "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/",
+    "sources": [
+      {
+        "title": "CFPB grace periods",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/"
+      }
+    ],
+    "wordCount": 470,
+    "sourceChecked": "2026-11-19"
+  },
+  {
+    "slug": "utilization-after-paying",
+    "title": "Why your credit report can show a balance after you paid",
+    "description": "Separate the balance in your account from the balance on your report and work through utilization without score predictions.",
+    "topic": "credit-health",
+    "category": "CREDIT HEALTH",
+    "art": "steps",
+    "minutes": 2,
+    "relatedProfile": "building-credit",
+    "image": "/redesign/utilization-after-paying.svg",
+    "sections": [
+      {
+        "heading": "A paid bill and a reported balance can coexist",
+        "body": "Paying your bill does not mean every credit report instantly changes to zero. Your account and your credit report are separate records, updated through different processes. Before assuming there is an error, compare dates and identify which balance each record is showing.\nStart with evidence: the account statement, payment confirmation, the report\u2019s account details, and its last-updated date. A screenshot of a score alone cannot tell you whether a payment is missing or whether you are looking at an older snapshot."
+      },
+      {
+        "heading": "Calculate what the reported numbers actually say",
+        "body": "Utilization compares a revolving balance with its credit limit. Divide the balance by the limit and multiply by 100. In an illustrative account with a $900 reported balance and a $3,000 limit, utilization is 30%. If the balance later becomes $300 with the same limit, it is 10%.\nThose figures describe borrowing relative to available credit. They do not predict a specific score gain. The CFPB identifies credit use relative to available credit as one factor used in scoring; other information also matters.\nNow consider two fictional cards: one reports $900 against a $3,000 limit, and the other $100 against $7,000. Combined utilization is $1,000 divided by $10,000, or 10%. That combined figure does not erase the first account\u2019s 30% figure. Write down both instead of treating the overall percentage as the whole account picture."
+      },
+      {
+        "heading": "Check timing before changing your payment habits",
+        "body": "Ask the issuer when it normally sends account updates and compare that information with the report. Do not assume every issuer uses the same day or that every reporting company updates simultaneously. If the dates suggest the payment has not yet been reflected, that is different from a payment the issuer itself has failed to credit.\nImagine a report that shows a balance dated May 4 and a payment that posted May 8. The report\u2019s older date is a reason to investigate timing before calling the balance inaccurate. If a later update still looks wrong, save the records and ask a precise question about the amount and date."
+      },
+      {
+        "heading": "Avoid turning a percentage into an expensive goal",
+        "body": "A utilization target should not encourage unnecessary spending or interest. You do not need to buy something simply to make a dashboard display activity. Likewise, moving money needed for essential bills solely to chase a speculative score change can create a more immediate problem.\nUse a worksheet with four columns: reported balance, limit, update date, and payment posting date. Add a fifth for questions. \u201cWhy is the May 4 amount still showing?\u201d gives you a concrete issue to resolve; \u201cWhy did my score move?\u201d is much harder to investigate without the underlying records."
+      },
+      {
+        "heading": "When the issue is more than timing",
+        "body": "An account you never opened, an incorrect limit, or a payment history you believe is wrong needs its own review. Gather supporting records and follow the reporting company\u2019s and information provider\u2019s dispute instructions. Suspected identity theft deserves a recovery response as well.\nYour next step should follow the evidence: confirm account activity, compare reporting dates, or dispute a specific inaccuracy. Avoid paying for a promised score increase when the first useful task is simply understanding the record."
+      }
+    ],
+    "source": "https://www.consumerfinance.gov/ask-cfpb/will-paying-off-my-credit-card-balance-every-month-improve-my-score-en-1293/",
+    "sources": [
+      {
+        "title": "CFPB balances and credit scores",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/will-paying-off-my-credit-card-balance-every-month-improve-my-score-en-1293/"
+      },
+      {
+        "title": "CFPB credit report disputes",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/"
+      }
+    ],
+    "wordCount": 499,
+    "sourceChecked": "2026-11-19"
+  },
+  {
+    "slug": "authorized-user-agreement",
+    "title": "Before adding an authorized user: have this conversation first.",
+    "description": "Set clear expectations about spending, repayment, reporting and ending a shared-card arrangement.",
+    "topic": "credit-cards",
+    "category": "CREDIT CARDS",
+    "art": "steps",
+    "minutes": 2,
+    "relatedProfile": "cash-back",
+    "image": "/redesign/authorized-user-agreement.svg",
+    "sections": [
+      {
+        "heading": "Shared access needs a shared understanding",
+        "body": "Adding an authorized user can look like a simple account setting. In a household, it also creates a spending arrangement that deserves an actual conversation. A person\u2019s permission to use the card and the account owner\u2019s responsibility for the bill are different questions.\nEquifax explains that the primary cardholder remains responsible for the charges. An informal promise to repay the owner does not change that responsibility to the issuer. Start there, before discussing convenience or potential credit benefits."
+      },
+      {
+        "heading": "Agree on what the card is for",
+        "body": "Picture two people sharing household expenses. They agree the added user will buy groceries up to $350 a month. A $600 appliance purchase then appears. The problem is not just the extra $250: their agreement never addressed larger purchases.\nWrite down the permitted categories, a monthly spending budget, and the amount that requires advance discussion. Decide whether subscriptions are allowed and who keeps receipts. Ask the issuer what controls are available; a household rule is not necessarily an enforceable account limit.\nA useful agreement might say: groceries only; discuss any purchase above $100; send receipts weekly; review the account together before the statement closes. These are illustrative conversation prompts, not issuer-provided protections."
+      },
+      {
+        "heading": "Make repayment specific",
+        "body": "\u201cI will pay you back\u201d leaves several details unresolved. Agree on the date, the method, and what happens if repayment is late. The owner should plan for the issuer\u2019s deadline independently of that informal arrangement.\nFor example, if the bill is due on the 28th, a household might set its internal reimbursement date on the 20th. That creates time to spot a missing transfer. It does not remove the owner\u2019s payment responsibility or guarantee the arrangement will stay affordable.\nAlso decide who checks refunds. If a $70 return arrives after the user has reimbursed the owner, the household needs a clear way to account for that credit without paying each other twice."
+      },
+      {
+        "heading": "Ask about reporting before assuming a benefit",
+        "body": "Authorized-user activity may appear on credit reports, but the outcome depends on reporting practices and the account\u2019s history. Equifax notes that an issuer that does not report the activity will not create a credit benefit through that reporting. Missed payments or problematic account use can also undermine the arrangement.\nAsk which reporting companies receive information, whether eligibility or age rules apply, and what happens after removal. Do not promise someone a certain score increase. Review actual reports after the arrangement begins rather than treating the extra physical card as proof that reporting has occurred."
+      },
+      {
+        "heading": "Plan the exit while everyone agrees",
+        "body": "Decide how either person can end the arrangement. Keep a list of recurring expenses, handle outstanding reimbursements, and ask the issuer how removal works. Destroy or return the extra card as instructed, and review subsequent statements for remaining activity.\nThe conversation can be short: what can be bought, who pays, when money changes hands, what gets reported, and how the arrangement ends. If those questions are uncomfortable now, adding spending access is unlikely to make them easier later."
+      }
+    ],
+    "source": "https://www.equifax.com/personal/education/loans/articles/-/learn/authorized-user-on-a-credit-card/",
+    "sources": [
+      {
+        "title": "Equifax authorized users",
+        "url": "https://www.equifax.com/personal/education/loans/articles/-/learn/authorized-user-on-a-credit-card/"
+      }
+    ],
+    "wordCount": 474,
+    "sourceChecked": "2026-11-19"
+  },
+  {
+    "slug": "bank-text-verification",
+    "title": "A text says your card is blocked: how to check safely.",
+    "description": "A practical response to urgent messages asking you to verify a purchase or restore account access.",
+    "topic": "security-disputes",
+    "category": "SECURITY AND FRAUD",
+    "art": "steps",
+    "minutes": 2,
+    "relatedProfile": "cash-back",
+    "image": "/redesign/bank-text-verification.svg",
+    "sections": [
+      {
+        "heading": "Urgency is not proof",
+        "body": "A message arrives while you are busy: your card has been blocked, a purchase needs approval, or your account will be suspended. It uses a familiar company name and asks you to act immediately. The claim might matter, but the message itself should not control how you verify it.\nThe FTC describes phishing messages that impersonate familiar businesses to obtain passwords or financial information. Its central advice is to contact the company through information you already know is genuine, rather than the contact route supplied in the message."
+      },
+      {
+        "heading": "Change the route before you investigate",
+        "body": "Leave the message. Open the account app through your usual shortcut, or use a known website or the number on your physical card. Check account activity there and ask whether the alert is genuine. A familiar-looking logo, a convincing amount, or an urgent tone is not a substitute for that independent check.\nConsider this fictional text: \u201cPurchase of $487 declined. Confirm identity to unlock.\u201d You do not need to prove it false by opening its link. A safer investigation starts in the account you normally use. If there really is a problem, the issuer can address it through that trusted channel."
+      },
+      {
+        "heading": "Keep a short decision record",
+        "body": "When the situation feels pressured, write three things: what the message claims, what it asks you to do, and the independent route you will use. This turns a rushed reaction into a specific task.\nFor example: \u201cIt claims an account block; it wants a password through a link; I will open the app and contact support there.\u201d You can use the same routine for a delivery fee, an unpaid bill, or an unfamiliar invoice. The subject changes, but the verification step stays useful."
+      },
+      {
+        "heading": "If you already responded",
+        "body": "Stop interacting with the sender and contact the real issuer. Tell it exactly what you shared: card details, a password, a verification code, identity information, or money. Those are different exposures and can require different responses.\nThe FTC directs people whose sensitive information was exposed to IdentityTheft.gov for a tailored recovery plan. If you believe a link installed harmful software, its guidance also covers updating security software and running a scan. Keep the message and relevant account records while following the recovery instructions.\nFor your own notes, record the time, the information supplied, and the steps you have already taken. Avoid writing full passwords or full card numbers into a document you might later email."
+      },
+      {
+        "heading": "Build a verification habit you can repeat",
+        "body": "Save the genuine support route before an urgent incident happens. Review the issuer\u2019s notification settings through the account itself. Use the security features the account offers, including multifactor authentication where available.\nThis process is useful even when an alert turns out to be real. You are verifying through a route you selected, with time to understand the issue. Report suspected phishing through the FTC\u2019s official reporting instructions, and investigate any actual account activity separately."
+      }
+    ],
+    "source": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
+    "sources": [
+      {
+        "title": "FTC phishing guidance",
+        "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams"
+      },
+      {
+        "title": "FTC unexpected texts",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2025/04/unexpected-text-scam"
+      }
+    ],
+    "wordCount": 462,
+    "sourceChecked": "2026-11-19"
+  },
+  {
+    "slug": "unfamiliar-charge-checklist",
+    "title": "An unfamiliar charge: a checklist for finding out what happened.",
+    "description": "Distinguish a transaction you forgot from a billing error or suspected fraud and keep a useful record.",
+    "topic": "security-disputes",
+    "category": "SECURITY AND FRAUD",
+    "art": "steps",
+    "minutes": 2,
+    "relatedProfile": "cash-back",
+    "image": "/redesign/unfamiliar-charge-checklist.svg",
+    "sections": [
+      {
+        "heading": "Start with the transaction details",
+        "body": "An unfamiliar description on a statement is a reason to investigate promptly. It is not enough information to decide whether the issue is fraud, a duplicate, a recurring payment, or a purchase described differently than you expected.\nOpen the transaction through your usual account access. Record the amount, date, merchant description, and whether the transaction is pending or posted. Check receipts and subscriptions, and ask any authorized users about the purchase. Keep this initial review brief if you suspect unauthorized use."
+      },
+      {
+        "heading": "Build a record that explains the problem",
+        "body": "Imagine a fictional $64 charge. Your receipt shows one purchase for $32, and the account shows two posted $32 entries. That is a more precise starting point than \u201cthe balance looks wrong.\u201d In another case, no receipt or household purchase matches a single $64 entry. That calls for a different explanation to the issuer.\nCreate a simple note: what appears on the account, what you expected, why they differ, and what documents support your account. Preserve confirmations, cancellation records, return tracking, and relevant correspondence. Keep originals and provide copies when required."
+      },
+      {
+        "heading": "Contact the issuer promptly",
+        "body": "The CFPB advises notifying the card company right away about a disputed charge. Use a trusted support channel rather than a phone number included in a suspicious message. Explain whether you believe the charge was unauthorized or whether a purchase you made was billed incorrectly.\nAsk what happens next, whether the card needs replacement, and what documents are required. If the account has a lock feature, ask what it does and does not prevent. A temporary lock is not the same task as reporting and resolving a transaction."
+      },
+      {
+        "heading": "Know that formal dispute steps can matter",
+        "body": "For the federal credit-card billing-error process described by the FTC, written notice must reach the issuer\u2019s billing-inquiries address within 60 days after the first bill containing the error was sent. That address may differ from the payment address. Follow the official instructions rather than assuming a phone call completes every required step.\nKeep proof of delivery and copies of your supporting records. Continue handling the undisputed part of the bill as required; do not simply stop paying the entire account. Questions about product quality can involve different rules from an unauthorized charge or other billing error. Consult the linked FTC guidance for those distinctions."
+      },
+      {
+        "heading": "Follow through after the first call",
+        "body": "Use a small case log with the date, contact channel, case reference, documents sent, and promised next update. Add the issuer\u2019s response and any action you still need to take. A provisional adjustment should be tracked until you know the final outcome.\nIf a promised refund has not arrived, compare the merchant\u2019s written confirmation with the account activity and follow up using those details. If you suspect identity theft beyond one transaction, use IdentityTheft.gov for recovery guidance.\nYour aim is a documented resolution. A clear timeline, a specific explanation, and preserved evidence make the next conversation more productive than repeating the whole story from memory."
+      }
+    ],
+    "source": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/",
+    "sources": [
+      {
+        "title": "CFPB disputing charges",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/"
+      },
+      {
+        "title": "FTC billing errors and dispute instructions",
+        "url": "https://consumer.ftc.gov/articles/using-credit-cards-and-disputing-charges"
+      }
+    ],
+    "wordCount": 470,
+    "sourceChecked": "2026-11-19"
+  },
+  {
+    "slug": "rewards-after-costs",
+    "title": "What are your card rewards actually worth? Start with the costs.",
+    "description": "Use a simple annual comparison and count only benefits you would use without changing your spending.",
+    "topic": "rewards",
+    "category": "REWARDS",
+    "art": "steps",
+    "minutes": 2,
+    "relatedProfile": "cash-back",
+    "image": "/redesign/rewards-after-costs.svg",
+    "sections": [
+      {
+        "heading": "A rewards total is only the beginning",
+        "body": "A dashboard showing $300 in rewards says little about whether the account improved your finances. You also need the fees, interest, and any extra spending needed to earn those rewards. Start with the result you can actually use.\nThis article uses fictional flat-rate examples. It does not compare products or suggest that advertised earning rates apply to every purchase. Replace the assumptions with your own program\u2019s earning rules and redemption options."
+      },
+      {
+        "heading": "Work through one ordinary year",
+        "body": "Suppose eligible spending is $1,200 per month, or $14,400 a year. At an illustrative 2% cash-back rate, that produces $288 before costs. Subtract a $95 annual fee and the remaining value is $193, before interest or other charges.\nNow imagine a different fictional arrangement with no annual fee and a 1.5% rate on the same eligible spending. It produces $216. The higher earning rate in the first example does not overcome its fee at that spending level.\nThe extra half percentage point earns $5 for each $1,000 of eligible spending. Recovering a $95 fee from that difference alone would require $19,000 of annual eligible spending. This is arithmetic under simplified assumptions, not a recommendation to spend $19,000 or a prediction of your account\u2019s value."
+      },
+      {
+        "heading": "Count benefits according to your own use",
+        "body": "If a benefit offsets something you already buy, record the expense it genuinely replaces. If it requires a new subscription, a higher-priced purchase, or a merchant you would otherwise avoid, account for that change too.\nA practical worksheet has a row for each benefit: expected use, avoided cost, requirements, and extra spending. A nominal $100 benefit that saves you $25 belongs in the worksheet as $25. If you cannot explain how you would use it, leave its estimated value at zero until you can.\nDo the same with points. If 10,000 fictional points redeem for $80 in one option, that is 0.8 cents per point. If another option gives $100, it is 1 cent. The larger number helps only if that redemption suits a purchase you actually want and its conditions work for you."
+      },
+      {
+        "heading": "Keep a record of the rules you rely on",
+        "body": "The CFPB\u2019s report on rewards complaints documents consumer problems involving changing values, redemption restrictions, and unclear conditions. That makes the program\u2019s actual terms important to a value calculation.\nRecord the redemption option you used in your estimate and its requirements. Check eligible purchases, caps, expiration or forfeiture conditions, and what happens if you close the account. Avoid treating an unredeemed points balance as cash already received."
+      },
+      {
+        "heading": "Review the account before the next fee",
+        "body": "Choose a review date and use actual account records rather than memory. Add rewards redeemed and realistic benefit savings, then subtract account costs. Keep interest separate so you can see how much borrowing reduced the result.\nIf the outcome disappoints, the next useful question is whether the account still fits your spending and repayment routine. Earning more rewards by buying things you do not need can make the worksheet look busier while leaving you worse off. A manageable account with value you actually use is the stronger starting point."
+      }
+    ],
+    "source": "https://www.consumerfinance.gov/archive/newsroom/cfpb-report-highlights-consumer-frustrations-with-credit-card-rewards-programs/",
+    "sources": [
+      {
+        "title": "CFPB report on rewards problems",
+        "url": "https://www.consumerfinance.gov/archive/newsroom/cfpb-report-highlights-consumer-frustrations-with-credit-card-rewards-programs/"
+      }
+    ],
+    "wordCount": 492,
+    "sourceChecked": "2026-11-19"
+  }
+]

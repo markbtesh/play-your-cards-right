@@ -1,3 +1,4 @@
+import blogs from "./blogs.json" with { type: "json" };
 import { fieldNotes } from "./field-notes.ts";
 export type CardProfile = {
   slug: string;
@@ -122,6 +123,9 @@ export type Article = {
   image?: string;
   takeaway?: string;
   source?: string;
+  sources?: { title: string; url: string }[];
+  sourceChecked?: string;
+  wordCount?: number;
 };
 
 const articles: Article[] = [
@@ -215,10 +219,10 @@ export function getProfile(slug: string) {
   return profiles.find((profile) => profile.slug === slug);
 }
 export function getArticles() {
-  return [...articles, ...fieldNotes];
+  return [...articles, ...fieldNotes, ...(blogs as Article[])];
 }
 export function getArticle(slug: string) {
-  return [...articles, ...fieldNotes].find((article) => article.slug === slug);
+  return [...articles, ...fieldNotes, ...(blogs as Article[])].find((article) => article.slug === slug);
 }
 export function filterProfiles(items: CardProfile[], query: string) {
   const normalized = query.trim().toLowerCase();
