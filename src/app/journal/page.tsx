@@ -4,7 +4,7 @@ import { CardArt } from "@/components/card-art";
 import { EditorialArt } from "@/components/editorial-art";
 import { Arrow } from "@/components/icons";
 import { JournalFilter } from "@/components/journal-filter";
-import { getArticles, getProfiles } from "@/lib/content";
+import { getArticles, getProfiles, topics as siteTopics } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
 import "./journal.css";
 
@@ -20,14 +20,10 @@ export default function Journal() {
   const terms = articles.find(
     (article) => article.slug === "credit-card-terms",
   )!;
-  const topics = [
-    { id: "THE STARTING POINT", label: "Choosing a card" },
-    { id: "SMARTER DECISIONS", label: "Costs & value" },
-    { id: "CREDIT, EXPLAINED", label: "Credit basics" },
-  ];
+  const topics = siteTopics.map(t=>({id:t.slug,label:t.title}));
   const stories = articles.map((article, index) => ({
     slug: article.slug,
-    topic: article.category,
+    topic: article.topic!,
     content: (
       <article
         className={`journal-story ${index === 0 ? "lead-story" : "support-story"}`}
@@ -109,14 +105,14 @@ export default function Journal() {
           <span className="note-quote" aria-hidden="true">
             “
           </span>
-          <h2>Would I want this card without the welcome bonus?</h2>
+          <h2>Does this account still fit how I spend and pay?</h2>
           <p>
             A useful place to start.
             <br />
             An even better question to come back to.
           </p>
-          <Link href="/about/" className="text-link">
-            Our point of view <Arrow diagonal />
+          <Link href="/learn/keep-or-close-a-card/" className="text-link">
+            Work through the decision <Arrow diagonal />
           </Link>
           <span className="note-foot">PLAY YOUR CARDS RIGHT / FIELD NOTES</span>
         </aside>

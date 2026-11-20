@@ -131,6 +131,7 @@ export type Article = {
 const articles: Article[] = [
   {
     slug: "find-your-card-fit",
+    topic:"credit-cards",
     title: "How to choose a credit card",
     description:
       "What to check: spending categories, fees, interest, and rewards.",
@@ -159,6 +160,7 @@ const articles: Article[] = [
   },
   {
     slug: "annual-fee-checklist",
+    topic:"rewards",
     title: "Is that annual fee really worth it?",
     description:
       "Separate benefits you will use from benefits that just look good on paper.",
@@ -183,6 +185,7 @@ const articles: Article[] = [
   },
   {
     slug: "credit-card-terms",
+    topic:"payments-costs",
     title: "Credit card terms explained",
     description:
       "APR, grace periods, balance transfers, and cardholder agreements.",

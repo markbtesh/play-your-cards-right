@@ -17,8 +17,7 @@ export default function Disclosure() {
       <div className="prose">
         <h2>This edition</h2>
         <p>
-          We publish category guides, card reviews, and comparisons. Product
-          links lead to issuer websites. We have no active affiliate partnerships.
+          We publish educational guides, category comparisons and calculators. Source links lead to supporting public information. We have no active affiliate partnerships.
         </p>
         <h2>Future commercial relationships</h2>
         <p>

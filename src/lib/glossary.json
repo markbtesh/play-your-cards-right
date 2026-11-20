@@ -1,0 +1,58 @@
+[
+  {
+    "term": "APR",
+    "topic": "Payments",
+    "definition": "The yearly rate charged on balances you carry. Most card APRs are variable and can change with a benchmark rate.",
+    "slug": "apr",
+    "href": "/topics/payments-costs/interest-and-grace-periods/"
+  },
+  {
+    "term": "Grace period",
+    "topic": "Payments",
+    "definition": "The time between the end of a billing cycle and the due date. Pay the full statement balance and new purchases usually avoid interest.",
+    "slug": "grace-period",
+    "href": "/learn/purchase-grace-period/"
+  },
+  {
+    "term": "Utilization",
+    "topic": "Credit health",
+    "definition": "The share of your available revolving credit in use, per card and across all cards.",
+    "slug": "utilization",
+    "href": "/learn/utilization-after-paying/"
+  },
+  {
+    "term": "Statement balance",
+    "topic": "Payments",
+    "definition": "What you owed when the billing cycle closed. It is often the balance reported to the bureaus.",
+    "slug": "statement-balance",
+    "href": "/learn/statement-balance-vs-current-balance/"
+  },
+  {
+    "term": "Hard inquiry",
+    "topic": "Credit health",
+    "definition": "A lender check of your credit when you apply. It appears on your report; checking your own credit does not.",
+    "slug": "hard-inquiry",
+    "href": "/topics/credit-cards/applications-and-decisions/"
+  },
+  {
+    "term": "Credit freeze",
+    "topic": "Security",
+    "definition": "Restricts access to your credit report so new accounts are harder to open in your name. Free at all three bureaus.",
+    "slug": "credit-freeze",
+    "href": "/learn/credit-freeze-or-fraud-alert/"
+  },
+  {
+    "term": "Fraud alert",
+    "topic": "Security",
+    "definition": "Asks lenders to verify your identity before opening credit. Place it with one bureau and it notifies the other two.",
+    "slug": "fraud-alert",
+    "href": "/learn/credit-freeze-or-fraud-alert/"
+  },
+  {
+    "term": "Authorized user",
+    "topic": "Credit cards",
+    "definition": "Someone allowed to use an account without generally being responsible for repaying the debt.",
+    "slug": "authorized-user",
+    "href": "/learn/authorized-user-agreement/"
+  }
+]

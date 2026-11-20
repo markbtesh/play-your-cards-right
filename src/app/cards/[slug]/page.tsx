@@ -1,3 +1,4 @@
+import {PageConnections} from "@/components/page-connections";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProfile, getProfiles } from "@/lib/content";
@@ -95,6 +96,6 @@ export default async function ProfilePage({
         This is a category guide, not a review of a specific card. Product-level
         reviews and offers will be added only with verified issuer information.
       </div>
-    </main>
+    <PageConnections topic={p.slug==="building-credit"?"credit-health":p.slug==="business"?"credit-cards":"rewards"}/></main>
   );
 }

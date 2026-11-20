@@ -1,3 +1,4 @@
+import {getConnections} from "@/lib/connections";
 import type { MetadataRoute } from "next";
 import { getArticles, getProfiles, topics } from "@/lib/content";
 import { indexable, siteUrl } from "@/lib/site";
@@ -6,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     "/",
+    ...getConnections().navigation.flatMap(t=>t.groups.map(g=>g.href)),
     "/tools/",
     "/wallet/",
     "/glossary/",

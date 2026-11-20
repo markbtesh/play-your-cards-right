@@ -1,3 +1,4 @@
+import {PageConnections} from "@/components/page-connections";
 import { Explorer } from "@/components/explorer";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getProfiles } from "@/lib/content";
@@ -24,6 +25,6 @@ export default function CardsPage() {
         original concept artwork—not issuer products or available offers.
       </div>
       <Explorer profiles={getProfiles()} />
-    </main>
+    <PageConnections topic="credit-cards"/></main>
   );
 }

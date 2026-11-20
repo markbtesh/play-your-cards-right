@@ -33,7 +33,7 @@ export default function About() {
         <p>
           Play Your Cards Right is an educational publication in development.
           We’re starting with clear explanations and useful ways to compare card
-          categories, then building toward carefully sourced product reviews.
+          categories, adding practical tools and reading paths across credit health, rewards, payments and fraud prevention.
         </p>
         <h2>Context before conclusions</h2>
         <p>
@@ -47,15 +47,12 @@ export default function About() {
           categories. They are not issuer products. We do not present invented
           ratings, unverified offers, or fictional testimonials.
         </p>
-        <h2>Our review standard</h2>
+        <h2>Our editorial standard</h2>
         <p>
-          Product reviews identify the issuer source, when facts
-          were verified, who prepared the review, the evaluation criteria, and
-          any commercial relationship. Benefits and limitations will appear
-          together.
+          Guides link to their supporting sources. Illustrations use hypothetical examples and explain their assumptions. We do not claim an individual expert review where none has taken place.
         </p>
         <Link className="text-link" href="/methodology/">
-          Read our review methodology <Arrow />
+          Read our editorial standards <Arrow />
         </Link>
       </div>
     </main>

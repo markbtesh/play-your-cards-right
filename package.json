@@ -8,9 +8,10 @@
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/content.test.ts",
-    "verify": "npm run typecheck && npm test && npm run build && npm run test:static",
+    "verify": "npm run typecheck && npm test && npm run build && npm run test:static && npm run test:connections",
     "test:static": "node tests/static-output.mjs",
-    "test:browser": "node tests/browser.mjs && node tests/journal.mjs && node tests/directory.mjs && node tests/home-tools.mjs && node tests/fan-target.mjs"
+    "test:browser": "node tests/browser.mjs && node tests/journal.mjs && node tests/directory.mjs && node tests/home-tools.mjs && node tests/fan-target.mjs",
+    "test:connections": "node tests/connections.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

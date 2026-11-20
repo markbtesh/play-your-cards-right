@@ -1,3 +1,4 @@
+import {PageConnections} from "@/components/page-connections";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getArticles } from "@/lib/content";
@@ -18,13 +19,13 @@ export default function ReviewGuides() {
         <p>Understand fees, rewards, and account terms before choosing a card.</p>
       </div>
       <div className="prose">
-        {getArticles().map((article) => (
+        {getArticles().filter(a=>a.topic==="credit-cards"||a.topic==="rewards").map((article) => (
           <section key={article.slug}>
             <h2><Link href={`/learn/${article.slug}/`}>{article.title}</Link></h2>
           </section>
         ))}
         <p><Link href="/compare/">Compare card types</Link></p>
       </div>
-    </main>
+    <PageConnections topic="credit-cards"/></main>
   );
 }

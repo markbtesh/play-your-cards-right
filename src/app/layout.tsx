@@ -1,3 +1,4 @@
+import {ConnectedFooter} from "@/components/connected-footer";
 import type { Metadata } from "next";
 import { DesignPage } from "@/components/design-page";
 import Link from "next/link";
@@ -29,7 +30,7 @@ export default function RootLayout({
       <head>
         <link
           rel="preload"
-          href="/fonts/inter.ttf"
+          href="/fonts/hanken.ttf"
           as="font"
           type="font/ttf"
           crossOrigin="anonymous"
@@ -41,6 +42,7 @@ export default function RootLayout({
         </a>
         <DesignPage page="header" />
         {children}
+        <ConnectedFooter/>
 
       </body>
     </html>
