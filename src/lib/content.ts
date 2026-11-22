@@ -132,7 +132,7 @@ export type Article = {
 const articles: Article[] = [
   {
     slug: "find-your-card-fit",
-    topic:"credit-cards",
+    topic: "credit-cards",
     title: "How to choose a credit card",
     description:
       "What to check: spending categories, fees, interest, and rewards.",
@@ -161,7 +161,7 @@ const articles: Article[] = [
   },
   {
     slug: "annual-fee-checklist",
-    topic:"rewards",
+    topic: "rewards",
     title: "Is that annual fee really worth it?",
     description:
       "Separate benefits you will use from benefits that just look good on paper.",
@@ -186,7 +186,7 @@ const articles: Article[] = [
   },
   {
     slug: "credit-card-terms",
-    topic:"payments-costs",
+    topic: "payments-costs",
     title: "Credit card terms explained",
     description:
       "APR, grace periods, balance transfers, and cardholder agreements.",
@@ -222,9 +222,32 @@ export function getProfiles() {
 export function getProfile(slug: string) {
   return profiles.find((profile) => profile.slug === slug);
 }
-const articleCovers: Record<string,string> = {"credit-health": "/redesign/thumb-report.webp", "payments-costs": "/redesign/thumb-statements.webp", "security-disputes": "/redesign/thumb-security.webp", "rewards": "/redesign/card-hand-wide.webp", "credit-cards": "/redesign/card-hand.webp"};
-const localArticles = [...articles, ...fieldNotes, ...(blogs as Article[])].map(a=>({...a,coverImage:a.coverImage||articleCovers[a.topic||"credit-cards"]}));
-export function getArticles() { return localArticles; }
+const articleCovers: Record<string, string> = {
+  "credit-health": "/images/credit-report-review.webp",
+  "payments-costs": "/images/statements-desk.webp",
+  "security-disputes": "/images/security-desk.webp",
+  rewards: "/redesign/card-hand-wide.webp",
+  "credit-cards": "/images/card-desk.webp",
+};
+const storyCovers: Record<string, string> = {
+  "bank-text-verification": "/redesign/security-desk.webp",
+  "authorized-user-agreement": "/redesign/card-hand.webp",
+  "keep-or-close-a-card": "/images/card-desk.webp",
+  "unfamiliar-charge-checklist": "/images/security-desk.webp",
+  "credit-freeze-or-fraud-alert": "/redesign/security-desk.webp",
+};
+const localArticles = [...articles, ...fieldNotes, ...(blogs as Article[])].map(
+  (a) => ({
+    ...a,
+    coverImage:
+      a.coverImage ||
+      storyCovers[a.slug] ||
+      articleCovers[a.topic || "credit-cards"],
+  }),
+);
+export function getArticles() {
+  return localArticles;
+}
 export function getArticle(slug: string) {
   return getArticles().find((article) => article.slug === slug);
 }
@@ -238,6 +261,5 @@ export function filterProfiles(items: CardProfile[], query: string) {
 }
 export const sourceLink =
   "https://www.consumerfinance.gov/consumer-tools/credit-cards/answers/key-terms/";
-
 
 export { topics } from "./topics.ts";

@@ -8,3 +8,6 @@ The original is retained in the image-generation library. Web exports are 1200px
 
 ### credit-report-review.webp
 Original editorial art generated November 19, 2026 with the built-in image generation tool; converted to 1500px WebP. Prompt: sophisticated editorial photographic collage for US credit education, brushed-metal magnifying glass on abstract financial records, navy folder, blank pale-blue card, directional sunlight, paper texture, navy shadows, restrained gold paperclip. No readable words, numbers, logos or card product names. Used for credit-report-error-checklist and its related previews.
+
+### Editorial web exports
+card-desk.webp, security-desk.webp and statements-desk.webp are 1200px WebP exports of the existing same-name JPG assets in this project. The photographs are unchanged; these exports avoid stretching the old 185px topic thumbnails and reduce transfer size.

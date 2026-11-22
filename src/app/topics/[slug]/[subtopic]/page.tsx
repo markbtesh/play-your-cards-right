@@ -1,8 +1,147 @@
-import {getConnections} from '@/lib/connections';
-import {notFound} from 'next/navigation';
-import {pageMetadata,jsonLd,siteUrl} from '@/lib/site';
-import {Breadcrumbs} from '@/components/breadcrumbs';
-export function generateStaticParams(){return getConnections().navigation.flatMap(t=>t.groups.map(g=>({slug:t.slug,subtopic:g.slug})));}
-async function find(params:Promise<{slug:string;subtopic:string}>){const p=await params;const topic=getConnections().navigation.find(t=>t.slug===p.slug);const group=topic?.groups.find(g=>g.slug===p.subtopic);return {topic,group};}
-export async function generateMetadata({params}:{params:Promise<{slug:string;subtopic:string}>}){const {topic,group}=await find(params);return topic&&group?pageMetadata(`${group.title} — ${topic.title}`,`${group.description} Find practical questions, source-linked guides and related tools.`,group.href):{};}
-export default async function Subtopic({params}:{params:Promise<{slug:string;subtopic:string}>}){const {topic,group}=await find(params);if(!topic||!group)notFound();return <main id="main" className="connected-landing"><Breadcrumbs items={[{name:topic.title,path:topic.href},{name:group.title,path:group.href}]}/><header><p className="eyebrow">{topic.title}</p><h1>{group.title}</h1><p>{group.description}</p></header><div className="landing-columns"><section><h2>Questions to work through</h2><ol>{group.questions.map(q=><li key={q}>{q}</li>)}</ol><h2>Start with these guides</h2><p className="reading-context">These guides cover the related decisions and account details to understand before taking your next step.</p><div className="landing-guides">{group.articles.map(a=><article key={a.slug}><a href={a.href}><img src={a.image||'/redesign/card-hand-wide.webp'} alt="" width="240" height="150"/><h3>{a.title}</h3><p>{a.description}</p><span>{a.minutes} min read</span></a></article>)}</div></section><aside><a className="connected-tool" href={topic.tool.href}><span className="eyebrow">PUT IT INTO PRACTICE</span><h2>{topic.tool.title}</h2><p>{topic.tool.description}</p></a><a className="connected-tool" href={topic.source}><h2>Official guidance</h2><p>Consult the official source for this topic and check the terms for your own account.</p></a></aside></div><section className="landing-neighbors"><h2>More in {topic.title.toLowerCase()}</h2>{topic.groups.filter(g=>g.slug!==group.slug).map(g=><a key={g.slug} href={g.href}><h3>{g.title}</h3><p>{g.description}</p></a>)}</section><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'CollectionPage',name:group.title,description:group.description,url:siteUrl+group.href,hasPart:group.articles.map(a=>({'@type':'Article',headline:a.title,url:siteUrl+a.href}))})}}/></main>}
+import { getConnections } from "@/lib/connections";
+import { getArticle } from "@/lib/content";
+import { editorialNote } from "@/lib/editorial";
+import { notFound } from "next/navigation";
+import { pageMetadata, jsonLd, siteUrl } from "@/lib/site";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { StoryCard, EditorialNewsletter } from "@/components/editorial";
+export function generateStaticParams() {
+  return getConnections().navigation.flatMap((t) =>
+    t.groups.map((g) => ({ slug: t.slug, subtopic: g.slug })),
+  );
+}
+async function find(params: Promise<{ slug: string; subtopic: string }>) {
+  const p = await params;
+  const topic = getConnections().navigation.find((t) => t.slug === p.slug);
+  const group = topic?.groups.find((g) => g.slug === p.subtopic);
+  return { topic, group };
+}
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; subtopic: string }>;
+}) {
+  const { topic, group } = await find(params);
+  return topic && group
+    ? pageMetadata(
+        `${group.title} — ${topic.title}`,
+        `${group.description} Find practical questions, source-linked guides and related tools.`,
+        group.href,
+      )
+    : {};
+}
+export default async function Subtopic({
+  params,
+}: {
+  params: Promise<{ slug: string; subtopic: string }>;
+}) {
+  const { topic, group } = await find(params);
+  if (!topic || !group) notFound();
+  const lead = group.articles[0];
+  const article = getArticle(lead.slug)!;
+  return (
+    <main id="main" className="ed-publication ed-subtopic-page">
+      <Breadcrumbs
+        items={[
+          { name: topic.title, path: topic.href },
+          { name: group.title, path: group.href },
+        ]}
+      />
+      <header className="ed-subtopic-head">
+        <div>
+          <p className="ed-kicker">{topic.title}</p>
+          <h1>{group.title}</h1>
+          <p>{group.description}.</p>
+        </div>
+        <nav aria-label="On this page">
+          <a href="#subject-reading">Recommended reading</a>
+          <a href="#subject-questions">Questions to consider</a>
+          <a href="#related-subjects">Related subjects</a>
+        </nav>
+      </header>
+      <section className="ed-subtopic-lead" id="subject-reading">
+        <article>
+          <span className="ed-kicker">Begin with this guide</span>
+          <StoryCard article={lead} image feature />
+        </article>
+        <aside>
+          <span className="ed-kicker">A useful starting point</span>
+          <h2>What to understand first</h2>
+          <p className="ed-answer-text">{editorialNote(article).answer}</p>
+          <a className="ed-text-link" href={lead.href}>
+            Read the explanation
+          </a>
+          {group.articles.slice(1).map((a) => (
+            <article className="ed-support-read" key={a.slug}>
+              <StoryCard article={a} />
+            </article>
+          ))}
+        </aside>
+      </section>
+      <section className="ed-question-section" id="subject-questions">
+        <div>
+          <span className="ed-kicker">Before you take the next step</span>
+          <h2>
+            Three questions
+            <br />
+            to work through.
+          </h2>
+          <a className="ed-text-link" href={topic.source}>
+            Consult the official guidance
+          </a>
+        </div>
+        <ol>
+          {group.questions.map((q, i) => (
+            <li key={q}>
+              <h3>{q}</h3>
+              <a
+                href={
+                  group.articles[Math.min(i, group.articles.length - 1)].href
+                }
+              >
+                Read the relevant guide
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="ed-subject-bottom">
+        <a className="ed-tool-panel" href={topic.tool.href}>
+          <span className="ed-kicker">Put it into practice</span>
+          <h2>{topic.tool.title}</h2>
+          <p>{topic.tool.description}</p>
+          <span className="ed-text-link">Take a closer look</span>
+        </a>
+        <nav id="related-subjects" aria-label="Related subjects">
+          <span className="ed-kicker">More in {topic.title.toLowerCase()}</span>
+          {topic.groups
+            .filter((g) => g.slug !== group.slug)
+            .map((g) => (
+              <a key={g.slug} href={g.href}>
+                <strong>{g.title}</strong>
+                <span>{g.description}</span>
+              </a>
+            ))}
+        </nav>
+      </section>
+      <EditorialNewsletter />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: group.title,
+            description: group.description,
+            url: siteUrl + group.href,
+            hasPart: group.articles.map((a) => ({
+              "@type": "Article",
+              headline: a.title,
+              url: siteUrl + a.href,
+            })),
+          }),
+        }}
+      />
+    </main>
+  );
+}

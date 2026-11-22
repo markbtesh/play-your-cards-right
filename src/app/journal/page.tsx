@@ -1,167 +1,98 @@
-import Link from "next/link";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { CardArt } from "@/components/card-art";
-import { EditorialArt } from "@/components/editorial-art";
-import { Arrow } from "@/components/icons";
-import { JournalFilter } from "@/components/journal-filter";
-import { getArticles, getProfiles, topics as siteTopics } from "@/lib/content";
+import { getArticles } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
-import "./journal.css";
-
+import {
+  StoryCard,
+  BrowseGuides,
+  EditorialNewsletter,
+} from "@/components/editorial";
 export const metadata = pageMetadata(
-  "The Journal — ideas for your next move",
-  "Explore thoughtful guides to choosing a card, understanding its costs, and getting comfortable with credit.",
+  "The Journal — credit cards, costs & credit health",
+  "Practical reading on card costs, account security, credit reports and rewards. Find explainers, comparisons and checklists.",
   "/journal/",
 );
-
 export default function Journal() {
-  const articles = getArticles();
-  const profiles = getProfiles();
-  const terms = articles.find(
-    (article) => article.slug === "credit-card-terms",
-  )!;
-  const topics = siteTopics.map(t=>({id:t.slug,label:t.title}));
-  const stories = articles.map((article, index) => ({
-    slug: article.slug,
-    topic: article.topic!,
-    content: (
-      <article
-        className={`journal-story ${index === 0 ? "lead-story" : "support-story"}`}
-      >
-        <Link href={`/learn/${article.slug}/`} className="journal-story-link">
-          {index === 0 ? (
-            <div className="journal-cover" aria-hidden="true">
-              <div className="cover-rule" />
-              <span className="cover-note">
-                YOUR LIFE DOESN’T COME
-                <br />
-                WITH A STANDARD HAND.
-              </span>
-              <div className="cover-cards">
-                {[profiles[1], profiles[2], profiles[0]].map((profile) => (
-                  <div
-                    className={`cover-card cover-card-${profile.tone}`}
-                    key={profile.slug}
-                  >
-                    <CardArt profile={profile} />
-                  </div>
-                ))}
-              </div>
-              <div className="cover-slip">
-                <span>BEFORE THE BONUS</span>
-                <strong>Find your fit.</strong>
-                <div>
-                  <span>YOUR HABITS</span>
-                  <span>YOUR PRIORITIES</span>
-                </div>
-              </div>
-              <span className="cover-index">THE OPENING READ / 01</span>
-            </div>
-          ) : (
-            <div className="support-illustration">
-              <EditorialArt kind={article.art} />
-            </div>
-          )}
-          <div className="journal-story-copy">
-            <div className="journal-story-meta">
-              <span>{article.category}</span>
-              <span>{article.minutes} MIN READ</span>
-            </div>
-            <h3>{article.title}</h3>
-            <p>{article.description}</p>
-            <span className="journal-read">
-              {index === 0 ? "Read the opening story" : "Read the story"}
-              <Arrow diagonal />
-            </span>
-          </div>
-        </Link>
-      </article>
-    ),
-  }));
+  const all = getArticles();
+  const pick = (s: string) => all.find((a) => a.slug === s)!;
   return (
-    <main id="main" className="container journal-page">
-      <Breadcrumbs items={[{ name: "The Journal", path: "/journal/" }]} />
-      <header className="journal-masthead">
+    <main id="main" className="ed-publication ed-journal">
+      <header className="ed-page-head">
         <div>
-          <p className="eyebrow">PLAY YOUR CARDS RIGHT / THE READING ROOM</p>
+          <p className="ed-kicker">Play Your Cards Right</p>
           <h1>
             The Journal<span>.</span>
           </h1>
         </div>
-        <div className="journal-masthead-aside">
-          <span className="journal-edition">
-            VOL. 01 <span>THE FIRST HAND</span>
-          </span>
-          <p>
-            A little curiosity.
-            <br />A more considered next move.
-          </p>
-        </div>
+        <p>
+          Explainers, comparisons and checklists
+          <br />
+          for the accounts you use every day.
+        </p>
       </header>
-      <JournalFilter stories={stories} topics={topics} />
-      <section className="journal-reference" aria-labelledby="reference-title">
-        <aside className="pocket-note">
-          <span className="note-tab">A QUESTION TO KEEP</span>
-          <span className="note-quote" aria-hidden="true">
-            “
-          </span>
-          <h2>Does this account still fit how I spend and pay?</h2>
-          <p>
-            A useful place to start.
-            <br />
-            An even better question to come back to.
-          </p>
-          <Link href="/learn/keep-or-close-a-card/" className="text-link">
-            Work through the decision <Arrow diagonal />
-          </Link>
-          <span className="note-foot">PLAY YOUR CARDS RIGHT / FIELD NOTES</span>
-        </aside>
-        <div className="reference-content">
-          <p className="eyebrow">IN THE MARGINS / QUICK REFERENCE</p>
-          <h2 id="reference-title">
-            The small print.
-            <br />A little clearer.
-          </h2>
-          <p className="reference-intro">
-            Three terms worth knowing before you compare.
-          </p>
-          <div className="reference-terms">
-            {terms.sections.slice(0, 3).map((term, index) => (
-              <details key={term.heading}>
-                <summary>
-                  <span>0{index + 1}</span>
-                  <h3>{term.heading}</h3>
-                  <span className="term-toggle" aria-hidden="true">
-                    +
-                  </span>
-                </summary>
-                <p>{term.body}</p>
-                <Link
-                  href={`/learn/${terms.slug}/#section-${index + 1}`}
-                  className="text-link"
-                >
-                  Read the full guide <Arrow diagonal />
-                </Link>
-              </details>
+      <section className="ed-journal-front" aria-label="Featured reading">
+        <article className="ed-front-lead">
+          <StoryCard
+            article={pick("statement-balance-vs-current-balance")}
+            image
+            feature
+          />
+        </article>
+        <div className="ed-front-support">
+          <article>
+            <StoryCard article={pick("bank-text-verification")} image />
+          </article>
+          <article>
+            <StoryCard article={pick("rewards-after-costs")} />
+          </article>
+        </div>
+        <aside className="ed-front-brief">
+          <span className="ed-kicker">Start with a question</span>
+          <h2>What’s on your mind?</h2>
+          <nav aria-label="Reading by situation">
+            {[
+              [
+                "Why is my balance still on my report?",
+                "utilization-after-paying",
+              ],
+              ["Should I keep an unused card?", "keep-or-close-a-card"],
+              ["A freeze or a fraud alert?", "credit-freeze-or-fraud-alert"],
+              [
+                "What should we agree before sharing a card?",
+                "authorized-user-agreement",
+              ],
+            ].map(([label, slug]) => (
+              <a href={"/learn/" + slug + "/"} key={slug}>
+                {label}
+              </a>
             ))}
-          </div>
-          <Link href="/learn/" className="reference-library">
-            Browse the learning library <Arrow />
-          </Link>
-        </div>
+          </nav>
+          <a className="ed-brief-footer" href="/learn/">
+            Explore the learning library
+          </a>
+        </aside>
       </section>
-      <section className="journal-next">
+      <BrowseGuides />
+      <section className="ed-reading-path">
         <div>
-          <p className="eyebrow">FROM READING TO YOUR NEXT MOVE</p>
-          <h2>Now, put it in perspective.</h2>
+          <span className="ed-kicker">Read together</span>
+          <h2>Get to know your monthly bill.</h2>
+          <p>
+            Three connected guides to balances, payment timing and the cost of
+            carrying debt.
+          </p>
         </div>
-        <Link href="/compare/">
-          Compare card types
-          <span>
-            <Arrow diagonal />
-          </span>
-        </Link>
+        <ol>
+          {[
+            "statement-balance-vs-current-balance",
+            "purchase-grace-period",
+            "credit-card-terms",
+          ].map((s) => (
+            <li key={s}>
+              <a href={"/learn/" + s + "/"}>{pick(s).title}</a>
+            </li>
+          ))}
+        </ol>
       </section>
+      <EditorialNewsletter />
     </main>
   );
 }

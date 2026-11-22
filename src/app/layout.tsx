@@ -9,6 +9,7 @@ import { indexable, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./editorial.css";
 import "./redesign.css";
+import "./publication.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
