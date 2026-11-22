@@ -1,3 +1,4 @@
+import { subjectMoves } from "@/lib/subject-moves";
 import { getConnections } from "@/lib/connections";
 import { getArticle } from "@/lib/content";
 import { editorialNote } from "@/lib/editorial";
@@ -6,26 +7,38 @@ import { pageMetadata, jsonLd, siteUrl } from "@/lib/site";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { StoryCard, EditorialNewsletter } from "@/components/editorial";
 export function generateStaticParams() {
-  return getConnections().navigation.flatMap((t) =>
-    t.groups.map((g) => ({ slug: t.slug, subtopic: g.slug })),
-  );
+  return [
+    ...getConnections().navigation.flatMap((t) =>
+      t.groups.map((g) => ({ slug: t.slug, subtopic: g.slug })),
+    ),
+    ...Object.keys(subjectMoves).map((path) => {
+      const [slug, subtopic] = path.split("/");
+      return { slug, subtopic };
+    }),
+  ];
 }
 async function find(params: Promise<{ slug: string; subtopic: string }>) {
-  const p = await params;
+  const original = await params;
+  const moved = subjectMoves[original.slug + "/" + original.subtopic];
+  const p = moved || original;
   const topic = getConnections().navigation.find((t) => t.slug === p.slug);
   const group = topic?.groups.find((g) => g.slug === p.subtopic);
-  return { topic, group };
+  return { topic, group, moved };
 }
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string; subtopic: string }>;
 }) {
-  const { topic, group } = await find(params);
+  const { topic, group, moved } = await find(params);
   return topic && group
     ? pageMetadata(
-        `${group.title} — ${topic.title}`,
-        `${group.description} Find practical questions, source-linked guides and related tools.`,
+        moved
+          ? `${group.title} — new location`
+          : `${group.title} — ${topic.title}`,
+        moved
+          ? `The ${group.title.toLowerCase()} subject has moved to Debt & repayment. Continue to its guides and resources.`
+          : `${group.description} Find practical questions, source-linked guides and related tools.`,
         group.href,
       )
     : {};
@@ -35,8 +48,24 @@ export default async function Subtopic({
 }: {
   params: Promise<{ slug: string; subtopic: string }>;
 }) {
-  const { topic, group } = await find(params);
+  const { topic, group, moved } = await find(params);
   if (!topic || !group) notFound();
+  if (moved)
+    return (
+      <>
+        <meta httpEquiv="refresh" content={"0;url=" + group.href} />
+        <main id="main" className="ed-publication">
+          <header className="ed-topic-head">
+            <p className="ed-kicker">Updated subject location</p>
+            <h1>{group.title} has moved.</h1>
+            <p>This subject is now part of Debt & repayment.</p>
+            <a href={group.href} className="ed-text-link">
+              Continue to {group.title.toLowerCase()}
+            </a>
+          </header>
+        </main>
+      </>
+    );
   const lead = group.articles[0];
   const article = getArticle(lead.slug)!;
   return (

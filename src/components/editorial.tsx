@@ -79,7 +79,7 @@ export function TopicDirectory() {
       <div className="ed-section-heading">
         <div>
           <span className="ed-kicker">Explore by subject</span>
-          <h2>Five topics. A clearer starting point.</h2>
+          <h2>Find a clearer starting point.</h2>
         </div>
       </div>
       <div className="ed-topic-index">
@@ -107,13 +107,36 @@ export function TopicCollection({ slug }: { slug: string }) {
   const others = t.articles.filter((a) => a.slug !== lead.slug);
   return (
     <>
+      {slug === "debt-repayment" && (
+        <section className="ed-debt-start" aria-labelledby="debt-start">
+          <div>
+            <span className="ed-kicker">Choose your starting point</span>
+            <h2 id="debt-start">What do you need to work through?</h2>
+          </div>
+          <nav aria-label="Repayment situations">
+            {[
+              ["I need a realistic plan", "credit-card-repayment-plan"],
+              ["I’m comparing payoff methods", "debt-snowball-vs-avalanche"],
+              ["I can’t cover the minimum", "cant-pay-credit-card-minimum"],
+              [
+                "I’m considering a balance transfer",
+                "balance-transfer-cost-checklist",
+              ],
+            ].map(([label, slug]) => (
+              <a key={slug} href={"/learn/" + slug + "/"}>
+                {label}
+              </a>
+            ))}
+          </nav>
+        </section>
+      )}
       <section className="ed-topic-feature">
         <article>
           <StoryCard article={lead} image feature />
         </article>
         <aside className="ed-topic-rail">
           <span className="ed-kicker">Also in {t.title.toLowerCase()}</span>
-          {others.map((a) => (
+          {others.slice(0, 2).map((a) => (
             <article key={a.slug}>
               <StoryCard article={a} />
             </article>
@@ -128,6 +151,18 @@ export function TopicCollection({ slug }: { slug: string }) {
           </a>
         </aside>
       </section>
+      {others.length > 2 && (
+        <section className="ed-topic-support">
+          <h2>More in {t.title.toLowerCase()}</h2>
+          <div>
+            {others.slice(2).map((a) => (
+              <article key={a.slug}>
+                <StoryCard article={a} />
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="ed-subtopics">
         <div className="ed-section-heading">
           <div>
@@ -212,6 +247,27 @@ export function ComparisonTable({ slug }: { slug: string }) {
       ],
       ["How long it lasts", "Until you lift it", "One year; can be renewed"],
       ["Cost", "Free to place or lift", "Free"],
+    ];
+  } else if (slug === "debt-snowball-vs-avalanche") {
+    caption = "Same accounts. Different first target.";
+    heads = ["", "Snowball", "Avalanche"];
+    rows = [
+      ["Starts with", "Smallest outstanding balance", "Highest current APR"],
+      [
+        "In this example",
+        "$600 account at 18% APR",
+        "$2,400 account at 29% APR",
+      ],
+      [
+        "Other accounts",
+        "Keep required minimum payments",
+        "Keep required minimum payments",
+      ],
+      [
+        "Main trade-off",
+        "Earlier account closures; may cost more interest",
+        "Targets the highest rate; first payoff may take longer",
+      ],
     ];
   } else return null;
   return (

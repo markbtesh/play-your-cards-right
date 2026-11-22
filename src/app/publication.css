@@ -1575,3 +1575,103 @@
     font-size: 55px;
   }
 }
+/* Navigation and indexes grow from the shared topic collection. */
+.ed-topic-index {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.ed-topic-index section {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+.footer-topics {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.ed-debt-start {
+  display: grid;
+  grid-template-columns: 0.8fr 1.6fr;
+  gap: 38px;
+  padding: 28px;
+  margin-top: 28px;
+  background: #edf4fa;
+  border: 1px solid #d5e0ea;
+  border-radius: 18px;
+  align-items: center;
+}
+.ed-debt-start h2 {
+  font-size: 29px;
+  margin-top: 10px;
+}
+.ed-debt-start nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ed-debt-start nav a {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #bdcedc;
+  border-radius: 10px;
+  padding: 15px 18px;
+  min-height: 62px;
+  font-size: 16px;
+  font-weight: 550;
+}
+.ed-debt-start nav a:hover {
+  border-color: #917039;
+  box-shadow: 0 3px 12px #16324f0c;
+}
+.design-header .topic-menu-link {
+  padding-left: 17px !important;
+  padding-right: 17px !important;
+}
+@media (max-width: 1150px) {
+  .ed-topic-index,
+  .footer-topics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ed-debt-start {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .ed-topic-index,
+  .footer-topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ed-debt-start {
+    padding: 22px;
+    gap: 20px;
+  }
+}
+@media (max-width: 480px) {
+  .ed-topic-index {
+    grid-template-columns: 1fr;
+  }
+  .ed-debt-start nav {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ed-topic-support {
+  padding: 0 0 30px;
+}
+.ed-topic-support > h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.ed-topic-support > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+.ed-topic-support article {
+  border-top: 1px solid #d5e0ea;
+  padding-top: 8px;
+}
+@media (max-width: 650px) {
+  .ed-topic-support > div {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

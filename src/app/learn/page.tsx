@@ -6,7 +6,7 @@ import {
 } from "@/components/editorial";
 export const metadata = pageMetadata(
   "Credit education library",
-  "Browse guides about credit cards, rewards, credit health, payments and fraud prevention.",
+  "Browse guides about credit cards, rewards, credit health, payments, debt repayment and fraud prevention.",
   "/learn/",
 );
 export default function Page() {

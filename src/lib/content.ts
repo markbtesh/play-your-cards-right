@@ -1,4 +1,5 @@
 import blogs from "./blogs.json" with { type: "json" };
+import { debtGuides } from "./debt-guides.ts";
 import { fieldNotes } from "./field-notes.ts";
 export type CardProfile = {
   slug: string;
@@ -223,6 +224,7 @@ export function getProfile(slug: string) {
   return profiles.find((profile) => profile.slug === slug);
 }
 const articleCovers: Record<string, string> = {
+  "debt-repayment": "/images/statements-desk.webp",
   "credit-health": "/images/credit-report-review.webp",
   "payments-costs": "/images/statements-desk.webp",
   "security-disputes": "/images/security-desk.webp",
@@ -236,15 +238,18 @@ const storyCovers: Record<string, string> = {
   "unfamiliar-charge-checklist": "/images/security-desk.webp",
   "credit-freeze-or-fraud-alert": "/redesign/security-desk.webp",
 };
-const localArticles = [...articles, ...fieldNotes, ...(blogs as Article[])].map(
-  (a) => ({
-    ...a,
-    coverImage:
-      a.coverImage ||
-      storyCovers[a.slug] ||
-      articleCovers[a.topic || "credit-cards"],
-  }),
-);
+const localArticles = [
+  ...articles,
+  ...fieldNotes,
+  ...(blogs as Article[]),
+  ...debtGuides,
+].map((a) => ({
+  ...a,
+  coverImage:
+    a.coverImage ||
+    storyCovers[a.slug] ||
+    articleCovers[a.topic || "credit-cards"],
+}));
 export function getArticles() {
   return localArticles;
 }

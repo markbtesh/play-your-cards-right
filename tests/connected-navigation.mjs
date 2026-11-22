@@ -14,7 +14,7 @@ page.on("console", (m) => {
 });
 await mkdir("work/connections", { recursive: true });
 await page.goto("http://127.0.0.1:4173/");
-for (let i = 0; i < 5; i++) {
+for (let i = 0; i < 6; i++) {
   await page.locator(".design-header .topic-menu-link").nth(i).hover();
   const menu = page.locator(".connected-mega");
   assert.equal(await menu.locator(".mega-groups section").count(), 5);
@@ -110,5 +110,5 @@ await page.screenshot({
 assert.deepEqual(errors, []);
 await browser.close();
 console.log(
-  "Five menus, subtopics, search, article links, journal filters, comparison destinations and responsive checks passed.",
+  "Six menus, subtopics, search, article links, journal filters, comparison destinations and responsive checks passed.",
 );

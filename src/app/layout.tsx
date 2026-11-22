@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description:
-    "Understand credit cards, explore your options, and make your next move with confidence.",
+    "Understand credit cards, compare repayment approaches, and explore guides to credit health, rewards and account security.",
   robots: { index: indexable, follow: indexable },
   icons: { icon: "/icon.svg" },
 };

@@ -82,6 +82,31 @@ export const editorialNotes: Record<
     answer:
       "Start with how you spend and repay. Compare fees, interest terms and reward restrictions before deciding which card category fits.",
   },
+  "credit-card-repayment-plan": {
+    format: "Checklist",
+    answer:
+      "List each balance, APR, minimum and due date. Work out a payment budget that fits alongside essential expenses before choosing a payoff order.",
+  },
+  "debt-snowball-vs-avalanche": {
+    format: "Comparison",
+    answer:
+      "Snowball starts with the smallest balance; avalanche starts with the highest APR. Both maintain minimum payments on the other debts and direct extra money toward a target.",
+  },
+  "credit-card-minimum-payments": {
+    format: "Explainer",
+    answer:
+      "The minimum due is the required amount for that bill. It does not clear the full balance, and the statement’s payoff estimate assumes no future purchases.",
+  },
+  "balance-transfer-cost-checklist": {
+    format: "Checklist",
+    answer:
+      "Compare the transfer fee, promotional deadline, rate afterward and purchase-interest treatment. Then check whether your payment budget can clear the transferred balance.",
+  },
+  "cant-pay-credit-card-minimum": {
+    format: "Checklist",
+    answer:
+      "Contact the issuer promptly. Prepare what you can afford, explain what changed, ask about the terms of any help, and retain written details.",
+  },
   "credit-card-terms": {
     format: "Explainer",
     answer:
@@ -97,6 +122,7 @@ export function editorialNote(a: Article) {
   );
 }
 export const topicLead: Record<string, string> = {
+  "debt-repayment": "credit-card-repayment-plan",
   "credit-cards": "find-your-card-fit",
   rewards: "rewards-after-costs",
   "credit-health": "utilization-after-paying",

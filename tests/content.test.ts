@@ -30,3 +30,36 @@ test("search handles case, whitespace, all content, and no matches", () => {
   assert.equal(filterProfiles(getProfiles(), "").length, getProfiles().length);
   assert.equal(filterProfiles(getProfiles(), "not-a-card").length, 0);
 });
+
+test("six-topic navigation connects every subject to real guides and primary subjects", async () => {
+  const { getConnections, primarySubtopic } =
+    await import("../src/lib/connections.ts");
+  const { navigation, searchItems } = getConnections();
+  assert.equal(navigation.length, 6);
+  const debt = navigation.find((t) => t.slug === "debt-repayment")!;
+  assert.ok(debt);
+  assert.equal(debt.groups.length, 5);
+  assert.equal(debt.articles.length, 5);
+  for (const topic of navigation) {
+    assert.ok(topic.tool.href);
+    for (const group of topic.groups) {
+      assert.ok(group.articles.length > 0);
+      assert.equal(group.questions.length, 3);
+      for (const article of group.articles) assert.ok(getArticle(article.slug));
+    }
+    for (const article of topic.articles)
+      assert.ok(
+        topic.groups.some((g) => g.slug === primarySubtopic[article.slug]),
+        article.slug + " primary subject",
+      );
+  }
+  assert.ok(searchItems.some((item) => item.href === debt.href));
+  for (const group of debt.groups)
+    assert.ok(searchItems.some((item) => item.href === group.href));
+  const payments = navigation.find((t) => t.slug === "payments-costs")!;
+  assert.ok(
+    !payments.groups.some((g) =>
+      ["paying-down-balances", "payment-difficulties"].includes(g.slug),
+    ),
+  );
+});
