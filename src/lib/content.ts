@@ -121,6 +121,7 @@ export type Article = {
   relatedProfile: string;
   topic?: string;
   image?: string;
+  coverImage?: string;
   takeaway?: string;
   source?: string;
   sources?: { title: string; url: string }[];
@@ -221,11 +222,11 @@ export function getProfiles() {
 export function getProfile(slug: string) {
   return profiles.find((profile) => profile.slug === slug);
 }
-export function getArticles() {
-  return [...articles, ...fieldNotes, ...(blogs as Article[])];
-}
+const articleCovers: Record<string,string> = {"credit-health": "/redesign/thumb-report.webp", "payments-costs": "/redesign/thumb-statements.webp", "security-disputes": "/redesign/thumb-security.webp", "rewards": "/redesign/card-hand-wide.webp", "credit-cards": "/redesign/card-hand.webp"};
+const localArticles = [...articles, ...fieldNotes, ...(blogs as Article[])].map(a=>({...a,coverImage:a.coverImage||articleCovers[a.topic||"credit-cards"]}));
+export function getArticles() { return localArticles; }
 export function getArticle(slug: string) {
-  return [...articles, ...fieldNotes, ...(blogs as Article[])].find((article) => article.slug === slug);
+  return getArticles().find((article) => article.slug === slug);
 }
 export function filterProfiles(items: CardProfile[], query: string) {
   const normalized = query.trim().toLowerCase();

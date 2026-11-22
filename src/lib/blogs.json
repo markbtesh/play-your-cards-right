@@ -8,7 +8,7 @@
     "art": "steps",
     "minutes": 2,
     "relatedProfile": "cash-back",
-    "image": "/redesign/statement-balance-vs-current-balance.svg",
+    "image": "/redesign/thumb-statements.webp",
     "sections": [
       {
         "heading": "The number changes because the clock keeps running",
@@ -50,7 +50,7 @@
     "art": "steps",
     "minutes": 2,
     "relatedProfile": "building-credit",
-    "image": "/redesign/utilization-after-paying.svg",
+    "image": "/redesign/thumb-report.webp",
     "sections": [
       {
         "heading": "A paid bill and a reported balance can coexist",
@@ -96,7 +96,7 @@
     "art": "steps",
     "minutes": 2,
     "relatedProfile": "cash-back",
-    "image": "/redesign/authorized-user-agreement.svg",
+    "image": "/redesign/card-hand.webp",
     "sections": [
       {
         "heading": "Shared access needs a shared understanding",
@@ -138,7 +138,7 @@
     "art": "steps",
     "minutes": 2,
     "relatedProfile": "cash-back",
-    "image": "/redesign/bank-text-verification.svg",
+    "image": "/redesign/thumb-security.webp",
     "sections": [
       {
         "heading": "Urgency is not proof",
@@ -184,7 +184,7 @@
     "art": "steps",
     "minutes": 2,
     "relatedProfile": "cash-back",
-    "image": "/redesign/unfamiliar-charge-checklist.svg",
+    "image": "/redesign/thumb-security.webp",
     "sections": [
       {
         "heading": "Start with the transaction details",
@@ -230,7 +230,7 @@
     "art": "steps",
     "minutes": 2,
     "relatedProfile": "cash-back",
-    "image": "/redesign/rewards-after-costs.svg",
+    "image": "/redesign/card-hand-wide.webp",
     "sections": [
       {
         "heading": "A rewards total is only the beginning",
