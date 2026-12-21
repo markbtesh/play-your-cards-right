@@ -53,7 +53,7 @@ export default async function ProfilePage({
         </div>
         <div className="profile-hero-art">
           <CardArt profile={p} />
-          <span>Original concept artwork · Not an available product</span>
+          <span>Card category illustration</span>
         </div>
       </div>
       <div className="detail-layout">

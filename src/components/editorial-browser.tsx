@@ -29,8 +29,8 @@ export function EditorialBrowser({
     <section className="ed-browser" aria-labelledby="browse-heading">
       <div className="ed-section-heading">
         <div>
-          <span className="ed-kicker">Browse the publication</span>
-          <h2 id="browse-heading">Find your next read.</h2>
+          <span className="ed-kicker">The guide library</span>
+          <h2 id="browse-heading">Search guides</h2>
         </div>
         <label className="ed-search-label">
           Search guides
@@ -42,7 +42,7 @@ export function EditorialBrowser({
           />
         </label>
       </div>
-      <div className="ed-filterbar">
+      {topics.length > 0 && <div className="ed-filterbar">
         <div role="group" aria-label="Filter stories by topic">
           {[{ slug: "all", title: "All guides" }, ...topics].map((t) => (
             <button
@@ -55,10 +55,7 @@ export function EditorialBrowser({
             </button>
           ))}
         </div>
-        <p role="status">
-          {visible.length} {visible.length === 1 ? "guide" : "guides"}
-        </p>
-      </div>
+      </div>}
       <div className={"ed-results ed-results-" + layout}>
         {visible.map((a) => (
           <article key={a.slug}>{a.content}</article>
@@ -67,7 +64,7 @@ export function EditorialBrowser({
       {visible.length === 0 && (
         <div className="ed-empty">
           <h3>No guides match that search.</h3>
-          <p>Try another phrase, or reset the topic filter.</p>
+          <p>Try another phrase, or show all guides.</p>
           <button
             onClick={() => {
               setQuery("");

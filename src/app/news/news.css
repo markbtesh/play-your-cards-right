@@ -1,0 +1,14 @@
+/* News uses the Blog's layout (journal-v3.css); only the archive list is specific to this page. */
+.news-archive ol{margin:0;padding:0;list-style:none;border-top:1px solid #10263b}
+.news-archive li{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(220px,300px);gap:clamp(20px,3vw,48px);padding:28px 0;border-bottom:1px solid #d6e1e9}
+.news-archive time{padding-top:3px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8292a0}
+.news-archive h3{margin:8px 0 0;font-size:clamp(21px,1.9vw,27px);font-weight:450;line-height:1.2;letter-spacing:-.015em}
+.news-archive h3 a{color:#10263b;text-decoration:none}
+.news-archive h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.news-archive li p{margin:10px 0 0;color:#61778a;font-size:16px;line-height:1.55}
+.news-archive dl{display:grid;gap:12px;align-content:start;margin:0;padding-left:20px;border-left:1px solid #d6e1e9}
+.news-archive dt{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a17d38}
+.news-archive dd{margin:4px 0 0;color:#10263b;font-size:14px;line-height:1.4}
+.news-archive dd a{color:#10263b;font-weight:650;text-decoration:none;border-bottom:1px solid #c6a76a}
+@media(max-width:900px){.news-archive li{grid-template-columns:minmax(0,1fr);gap:12px}.news-archive dl{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));padding:14px 0 0;border-left:0;border-top:1px solid #d6e1e9}}
+.news-v3 .ed-page-head+.journal-v3-section-label{margin-top:clamp(36px,4vw,56px)}

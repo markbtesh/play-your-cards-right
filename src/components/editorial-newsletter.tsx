@@ -5,15 +5,14 @@ export function EditorialNewsletter() {
   return (
     <section className="ed-newsletter" aria-labelledby="reading-newsletter">
       <div>
-        <span className="ed-kicker">The PYCR newsletter</span>
-        <h2 id="reading-newsletter">Make room for a better read.</h2>
-        <p>Credit cards, costs and account security, explained.</p>
+        <h2 id="reading-newsletter">Newsletter</h2>
+        <p>New guides by email. No offers or partner promotions.</p>
       </div>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           setMessage(
-            "Email signup is coming soon. No email address has been collected.",
+            "Signup isn't open yet, so your address wasn't saved.",
           );
         }}
       >
@@ -28,7 +27,7 @@ export function EditorialNewsletter() {
           <button type="submit">Subscribe</button>
         </div>
         <p role="status">
-          {message || "Coming soon. We are not collecting email addresses yet."}
+          {message}
         </p>
       </form>
     </section>

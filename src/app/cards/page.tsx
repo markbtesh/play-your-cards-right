@@ -22,7 +22,7 @@ export default function CardsPage() {
       </div>
       <div className="notice">
         <span>GOOD TO KNOW</span> These are educational card categories with
-        original concept artwork—not issuer products or available offers.
+        original concept artwork, not issuer products or available offers.
       </div>
       <Explorer profiles={getProfiles()} />
     <PageConnections topic="credit-cards"/></main>

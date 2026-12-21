@@ -25,7 +25,7 @@ export function Header({ menus, searchItems }: { menus: { slug: string; title: s
       <Link href="/" className="brand" aria-label="Play Your Cards Right home" onClick={() => {closeMenus();setOpen(false);}}><Suit/><span>play your<br/><strong>cards right.</strong></span></Link>
 <p className="masthead-promise">A clearer view of credit.<br/><span>Better questions. More informed decisions.</span></p>
 
-      <div className="publication-actions"><button className="search-launch" onClick={()=>{closeMenus();dialog.current?.showModal();}}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" strokeWidth="1.7"/><path d="m15 15 6 6" stroke="currentColor" strokeWidth="1.7"/></svg><span>Search</span></button><Link href="/journal/" className="journal-launch">The journal</Link></div>
+      <div className="publication-actions"><button className="search-launch" onClick={()=>{closeMenus();dialog.current?.showModal();}}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" strokeWidth="1.7"/><path d="m15 15 6 6" stroke="currentColor" strokeWidth="1.7"/></svg><span>Search</span></button><Link href="/journal/" className="journal-launch">The Blog</Link></div>
       <button className="menu-toggle" aria-expanded={open} aria-controls="primary-nav" onClick={()=>setOpen(!open)}>{open?"Close":"Menu"}<span aria-hidden="true">{open?"×":"☰"}</span></button>
     </div>
     <nav id="primary-nav" aria-label="Main navigation" className={open ? "nav open editorial-nav" : "nav editorial-nav"}>
@@ -35,7 +35,7 @@ export function Header({ menus, searchItems }: { menus: { slug: string; title: s
       </details>)}
 
     </nav>
-    <div className="publication-subnav"><span>ON YOUR RADAR</span><Link href="/learn/keep-or-close-a-card/">Keep or close?</Link><Link href="/topics/credit-cards/#authorized-users">Sharing credit</Link><Link href="/learn/purchase-grace-period/">Avoiding purchase interest</Link><Link href="/learn/credit-freeze-or-fraud-alert/">Freeze vs. fraud alert</Link><Link href="/topics/credit-health/#limits">Credit limits</Link><Link href="/compare/" className="subnav-compare">Compare card types</Link></div>
+    <div className="publication-subnav"><span>ON YOUR RADAR</span><Link href="/journal/keep-or-close-a-card/">Keep or close?</Link><Link href="/topics/credit-cards/#authorized-users">Sharing credit</Link><Link href="/journal/purchase-grace-period/">Avoiding purchase interest</Link><Link href="/journal/credit-freeze-or-fraud-alert/">Freeze vs. fraud alert</Link><Link href="/topics/credit-health/#limits">Credit limits</Link><Link href="/compare/" className="subnav-compare">Compare card types</Link></div>
     <dialog className="publication-search" ref={dialog} aria-labelledby="search-title">
       <div className="search-heading"><div><p className="eyebrow">THE LEARNING LIBRARY</p><h2 id="search-title">What would you like to understand?</h2></div><button aria-label="Close search" onClick={()=>dialog.current?.close()}>×</button></div>
       <label htmlFor="publication-search-input">Search guides and topics</label><input id="publication-search-input" autoFocus type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Try utilization, fraud, fees…"/>

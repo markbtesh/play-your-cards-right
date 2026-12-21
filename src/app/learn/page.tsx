@@ -1,6 +1,5 @@
 import { pageMetadata } from "@/lib/site";
 import {
-  TopicDirectory,
   BrowseGuides,
   EditorialNewsletter,
 } from "@/components/editorial";
@@ -16,23 +15,20 @@ export default function Page() {
         <div>
           <p className="ed-kicker">The learning library</p>
           <h1>
-            Make sense of
-            <br />
-            <em>the details.</em>
+            Credit card guides
           </h1>
           <p>
-            From your first card to an unfamiliar charge. Find the subject, then
-            the answer.
+            Step-by-step plans for decisions, payment routines, debt, credit reports and account security.
           </p>
           <nav aria-label="Popular starting points">
-            <a href="/topics/credit-cards/choosing-a-card/">Choosing a card</a>
-            <a href="/topics/payments-costs/statements-and-payment-timing/">
+            <a href="/learn/find-your-card-fit/">Choosing a card</a>
+            <a href="/learn/monthly-card-payment-routine/">
               Understanding your bill
             </a>
-            <a href="/topics/security-disputes/suspicious-charges/">
+            <a href="/learn/suspicious-alert-response-plan/">
               Checking a charge
             </a>
-            <a href="/topics/credit-health/understanding-credit-reports/">
+            <a href="/learn/credit-report-review-routine/">
               Reading your report
             </a>
           </nav>
@@ -58,18 +54,16 @@ export default function Page() {
               </a>
             </li>
             <li>
-              <a href="/learn/statement-balance-vs-current-balance/">
-                <strong>Read your first statement</strong>
+              <a href="/learn/monthly-card-payment-routine/">
+                <strong>Understand payment timing</strong>
                 <span>
-                  Know which balance you are looking at before scheduling a
-                  payment.
+                  Match the statement, due date and grace-period rules.
                 </span>
               </a>
             </li>
           </ol>
         </aside>
       </header>
-      <TopicDirectory />
       <BrowseGuides list />
       <EditorialNewsletter />
     </main>

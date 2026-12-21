@@ -1,9 +1,11 @@
+import {SiteHeader} from "./site-header";
 import {getConnections,primarySubtopic} from "@/lib/connections";
 import DesignInteractions from "./design-interactions";
 import {getArticles,topics} from "@/lib/content";
 import type {Article} from "@/lib/content";
 export function DesignPage({page,article,topic,children,sources}:{page:string;article?:Article;topic?:typeof topics[number];children?:React.ReactNode;sources?:React.ReactNode}){
  const connections=getConnections();
+ if(page === "header") return <SiteHeader items={connections.searchItems} navigation={connections.navigation}/>;
  const current=connections.navigation.find(t=>t.slug===(article?.topic||topic?.slug));
  const group=current?.groups.find(g=>g.slug===primarySubtopic[article?.slug||""]);
  const recommendations=article?[...new Map([...(group?.articles||[]),...(current?.articles||[])].filter(a=>a.slug!==article.slug).map(a=>[a.slug,a])).values()].slice(0,3):[];

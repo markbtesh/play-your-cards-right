@@ -1,0 +1,10 @@
+.ed-topic-index-v3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border:0;margin:28px 0 65px}
+.ed-topic-index-v3 .ed-topic-choice{display:flex;flex-direction:column;min-width:0;min-height:245px;padding:26px;border:1px solid #dfe7ee;border-radius:23px;background:#f8fafb;color:#10263b;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.ed-topic-index-v3 .ed-topic-choice:hover{background:#fff;transform:translateY(-3px);box-shadow:0 18px 38px -28px #10263b99}
+.ed-topic-index-v3 .ed-topic-choice-number{font-size:12px;letter-spacing:.1em;color:#9d7535;font-weight:700}
+.ed-topic-index-v3 .ed-topic-choice h3{font-size:27px;line-height:1.15;margin:25px 0 11px;font-weight:600}
+.ed-topic-index-v3 .ed-topic-choice p{font-size:15px;line-height:1.5;color:#51657a;margin:0 0 24px}
+.ed-topic-index-v3 .ed-topic-choice-action{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;margin-top:auto}
+.ed-topic-index-v3 .ed-topic-choice-action span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#e8edf2}
+@media(max-width:900px){.ed-topic-index-v3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ed-topic-index-v3{grid-template-columns:1fr;gap:12px;margin-bottom:45px}.ed-topic-index-v3 .ed-topic-choice{min-height:205px}}

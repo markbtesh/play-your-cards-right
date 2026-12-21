@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { getArticles, topics } from "@/lib/content";
+import { getGuides, topics } from "@/lib/content";
 export function StoryShelf({topic}:{topic?:string}){
- const all=getArticles(); const related=topic?all.filter(a=>a.topic===topic):[];
+ const all=getGuides(); const related=topic?all.filter(a=>a.topic===topic):[];
  const selection=[...related,...all.filter(a=>a.image&&!related.includes(a))].slice(0,4);
  const lead=selection[0];
  return <section className={`story-shelf ${topic?"collection-stories":""}`} aria-label="Reading selection">

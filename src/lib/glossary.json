@@ -11,7 +11,7 @@
     "topic": "Payments",
     "definition": "The time between the end of a billing cycle and the due date. Pay the full statement balance and new purchases usually avoid interest.",
     "slug": "grace-period",
-    "href": "/learn/purchase-grace-period/"
+    "href": "/journal/purchase-grace-period/"
   },
   {
     "term": "Utilization",
@@ -39,14 +39,14 @@
     "topic": "Security",
     "definition": "Restricts access to your credit report so new accounts are harder to open in your name. Free at all three bureaus.",
     "slug": "credit-freeze",
-    "href": "/learn/credit-freeze-or-fraud-alert/"
+    "href": "/journal/credit-freeze-or-fraud-alert/"
   },
   {
     "term": "Fraud alert",
     "topic": "Security",
     "definition": "Asks lenders to verify your identity before opening credit. Place it with one bureau and it notifies the other two.",
     "slug": "fraud-alert",
-    "href": "/learn/credit-freeze-or-fraud-alert/"
+    "href": "/journal/credit-freeze-or-fraud-alert/"
   },
   {
     "term": "Authorized user",

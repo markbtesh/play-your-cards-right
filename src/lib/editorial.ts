@@ -86,6 +86,11 @@ export const editorialNotes: Record<
     format: "Checklist",
     answer:
       "List each balance, APR, minimum and due date. Work out a payment budget that fits alongside essential expenses before choosing a payoff order.",
+    steps: [
+      "Collect the latest statement for each account.",
+      "Write down each balance, APR, minimum and due date.",
+      "Set a payment budget after essential expenses.",
+    ],
   },
   "debt-snowball-vs-avalanche": {
     format: "Comparison",
@@ -124,10 +129,10 @@ export function editorialNote(a: Article) {
 export const topicLead: Record<string, string> = {
   "debt-repayment": "credit-card-repayment-plan",
   "credit-cards": "find-your-card-fit",
-  rewards: "rewards-after-costs",
-  "credit-health": "utilization-after-paying",
-  "payments-costs": "statement-balance-vs-current-balance",
-  "security-disputes": "bank-text-verification",
+  rewards: "rewards-value-plan",
+  "credit-health": "credit-report-error-checklist",
+  "payments-costs": "monthly-card-payment-routine",
+  "security-disputes": "suspicious-alert-response-plan",
 };
 export const topicPrompt: Record<string, string> = {
   "credit-cards": "What do you need your card to do?",

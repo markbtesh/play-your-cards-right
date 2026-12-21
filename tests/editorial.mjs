@@ -30,7 +30,7 @@ assert.ok((await page.locator('.search-status').textContent()).includes('No matc
 await page.keyboard.press('Escape');
 await page.locator('dialog').waitFor({state:'hidden'});
 const actionBox=await page.locator('.hero-actions').boundingBox();const captionBox=await page.locator('.fan-caption').boundingBox();assert.ok(actionBox.y+actionBox.height<=captionBox.y,'Hero actions must not overlap fan caption');
-assert.equal(await page.locator('.shelf-stories .shelf-lead h3').first().textContent(),'The card you never use: keep it or close it?');
+assert.equal(await page.locator('.shelf-stories .shelf-lead h3').first().textContent(),'Should you close a card you rarely use?');
 await page.screenshot({path:'work/editorial-qa/home-desktop.png',fullPage:true});assert.equal(await page.locator('.topic-directory section').count(),5);assert.deepEqual(errors,[]);
 await page.getByRole('button',{name:'Rewards',exact:true}).click();
 assert.equal(await page.locator('.result-number').textContent(),'$265');

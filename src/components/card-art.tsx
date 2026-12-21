@@ -92,7 +92,7 @@ export function CardArt({
           <text
             x="27"
             y="35"
-            fontFamily="DM Sans,Arial,sans-serif"
+            fontFamily="Archivo, system-ui, sans-serif"
             fontSize="9"
             fontWeight="600"
             letterSpacing="1.2"
@@ -103,7 +103,7 @@ export function CardArt({
             x="312"
             y="35"
             textAnchor="end"
-            fontFamily="DM Sans,Arial,sans-serif"
+            fontFamily="Archivo, system-ui, sans-serif"
             fontSize="7"
             letterSpacing="1"
           >
@@ -113,7 +113,7 @@ export function CardArt({
             x="312"
             y="174"
             textAnchor="end"
-            fontFamily="DM Sans,Arial,sans-serif"
+            fontFamily="Archivo, system-ui, sans-serif"
             fontSize="36"
             fontWeight="500"
             letterSpacing="-1.8"
@@ -124,7 +124,7 @@ export function CardArt({
             x="310"
             y="193"
             textAnchor="end"
-            fontFamily="DM Sans,Arial,sans-serif"
+            fontFamily="Archivo, system-ui, sans-serif"
             fontSize="5.5"
             letterSpacing="1.7"
           >

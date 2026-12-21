@@ -5,7 +5,7 @@ const baseTopics = [
     description:
       "Choose a card type, understand the terms, and compare your options.",
     intro:
-      "Start with the job you need a card to do. Compare account costs and repayment terms alongside the benefits you expect to use.",
+      "Compare card types, see what to check before applying, and decide what to do with cards you already have.",
     sections: [
       {
         title: "Choose your starting point",
@@ -32,7 +32,7 @@ const baseTopics = [
     description:
       "Understand cash back, points, earning rules, and the cost of benefits.",
     intro:
-      "Evaluate rewards using the value you can actually redeem, the spending required to earn them, and the account costs.",
+      "Compare cash back and points, see how to redeem them, and work out what you keep after fees.",
     sections: [
       {
         title: "Follow the redemption rules",
@@ -45,7 +45,7 @@ const baseTopics = [
     ],
     links: [
       { label: "Cash back explained", href: "/cards/cash-back/" },
-      { label: "Annual fee checklist", href: "/learn/annual-fee-checklist/" },
+      { label: "Annual fee checklist", href: "/journal/annual-fee-checklist/" },
       { label: "Compare reward approaches", href: "/compare/" },
     ],
     source:
@@ -57,7 +57,7 @@ const baseTopics = [
     description:
       "Get familiar with credit reports, account history, and the information lenders see.",
     intro:
-      "Your credit report records account information. A credit score uses information from a report to estimate credit risk. Reviewing the underlying report is a useful starting point.",
+      "Read your credit reports, understand how card balances are reported, and correct errors.",
     sections: [
       {
         title: "Review the accounts on your report",
@@ -89,9 +89,9 @@ const baseTopics = [
     slug: "payments-costs",
     title: "Payments & costs",
     description:
-      "Make sense of billing cycles, grace periods, interest, and annual fees.",
+      "Guides to billing cycles, grace periods, interest, and annual fees.",
     intro:
-      "Your statement connects your balance, minimum payment, and due date. Read those details alongside the interest terms in your account agreement.",
+      "Read your statement, check when payments post, and see when interest or fees apply.",
     sections: [
       {
         title: "Understand your grace period",
@@ -109,7 +109,7 @@ const baseTopics = [
       },
       {
         label: "Decide whether an annual fee fits",
-        href: "/learn/annual-fee-checklist/",
+        href: "/journal/annual-fee-checklist/",
       },
       { label: "Compare category costs", href: "/compare/" },
     ],
@@ -122,7 +122,7 @@ const baseTopics = [
     description:
       "Build a repayment plan, compare payoff methods and understand options when payments are difficult.",
     intro:
-      "Start with what you owe and what you can realistically pay. Explore repayment plans, minimum payments, balance transfers and the questions to ask when you need help.",
+      "Build a payoff plan, compare balance transfer costs, or find out what to do if you can’t make the minimum.",
     sections: [
       {
         title: "A plan starts with your whole budget",
@@ -153,7 +153,7 @@ const baseTopics = [
     description:
       "Understand identity protection and find the right starting point for account problems.",
     intro:
-      "Identify whether the problem concerns an existing account, a purchase, or a new account opened in your name. That distinction helps you choose the appropriate official guidance.",
+      "Check an unfamiliar charge, spot a fake card alert, or respond to possible identity theft.",
     sections: [
       {
         title: "Credit freezes and fraud alerts",
@@ -221,7 +221,7 @@ const taxonomy: Record<
         title: "Keep, change or close",
         description:
           "Weigh the annual cost and usefulness of an account. Consider how losing its limit would change your overall utilization.",
-        href: "/learn/keep-or-close-a-card/",
+        href: "/journal/keep-or-close-a-card/",
         action: "Read the keep-or-close guide",
       },
     ],
@@ -281,7 +281,7 @@ const taxonomy: Record<
         title: "Interest & grace periods",
         description:
           "Understand when interest starts and which balances have different rates. Purchase grace periods do not apply to every transaction.",
-        href: "/learn/purchase-grace-period/",
+        href: "/journal/purchase-grace-period/",
         action: "Read the grace-period guide",
       },
       {
@@ -289,7 +289,7 @@ const taxonomy: Record<
         title: "Annual fees & account costs",
         description:
           "Compare costs with benefits you would actually use. Include conditions and expiration dates in your assessment.",
-        href: "/learn/annual-fee-checklist/",
+        href: "/journal/annual-fee-checklist/",
         action: "Use the annual-fee checklist",
       },
       {
@@ -327,7 +327,7 @@ const taxonomy: Record<
         title: "Fees versus real value",
         description:
           "Separate benefits you already use from benefits requiring extra purchases. Reassess ongoing value without introductory incentives.",
-        href: "/learn/annual-fee-checklist/",
+        href: "/journal/annual-fee-checklist/",
         action: "Work out what a fee buys",
       },
       {
@@ -365,7 +365,7 @@ const taxonomy: Record<
         title: "Credit freezes & identity theft",
         description:
           "A credit-file freeze helps restrict access for new-account applications. It is different from locking an existing payment card.",
-        href: "/learn/credit-freeze-or-fraud-alert/",
+        href: "/journal/credit-freeze-or-fraud-alert/",
         action: "Compare freezes and fraud alerts",
       },
       {

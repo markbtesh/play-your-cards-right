@@ -1,5 +1,6 @@
-import { getArticles, topics, getProfiles } from "./content.ts";
-export const articlePath = (slug: string) => `/learn/${slug}/`;
+import { getArticles, topics, getProfiles, isBlogPost, isNewsPost } from "./content.ts";
+export const articlePath = (slug: string) =>
+  `/${isNewsPost(slug) ? "news" : isBlogPost(slug) ? "journal" : "learn"}/${slug}/`;
 export const topicPath = (slug: string) => `/topics/${slug}/`;
 export const subtopicPath = (topic: string, subtopic: string) =>
   `/topics/${topic}/${subtopic}/`;
@@ -7,25 +8,28 @@ export const glossaryPath = (term: string) =>
   "/glossary/#" + term.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 // Explicit editorial relationships. Order is the suggested reading order, not a ranking.
 export const readingMap: Record<string, string[]> = {
-  "choosing-a-card": ["find-your-card-fit", "annual-fee-checklist"],
+  "choosing-a-card": ["find-your-card-fit", "annual-fee-checklist", "card-comparison-workbook", "credit-card-rates-fees-box", "college-credit-card-agreements-2026"],
   "sharing-an-account": [
     "authorized-user-agreement",
     "utilization-after-paying",
   ],
   "managing-an-existing-card": ["keep-or-close-a-card", "annual-fee-checklist"],
-  "credit-limits": ["utilization-after-paying", "keep-or-close-a-card"],
-  "applications-and-decisions": ["find-your-card-fit", "credit-card-terms"],
+  "credit-limits": ["utilization-after-paying", "keep-or-close-a-card", "credit-limit-increase-questions"],
+  "applications-and-decisions": ["find-your-card-fit", "credit-card-terms", "card-application-denied-next-steps", "cfpb-card-trends-update-2026"],
   "understanding-credit-reports": [
     "credit-report-error-checklist",
     "utilization-after-paying",
+    "credit-report-review-routine",
   ],
   "utilization-and-reporting": [
     "utilization-after-paying",
     "statement-balance-vs-current-balance",
+    "lower-limit-higher-utilization",
   ],
   "credit-scores-and-changes": [
     "utilization-after-paying",
     "credit-report-error-checklist",
+    "why-credit-scores-differ",
   ],
   "building-a-credit-history": [
     "authorized-user-agreement",
@@ -34,31 +38,38 @@ export const readingMap: Record<string, string[]> = {
   "correcting-report-problems": [
     "credit-report-error-checklist",
     "credit-freeze-or-fraud-alert",
+    "late-payment-on-credit-report",
   ],
   "statements-and-payment-timing": [
     "statement-balance-vs-current-balance",
     "purchase-grace-period",
+    "monthly-card-payment-routine",
   ],
   "interest-and-grace-periods": [
     "purchase-grace-period",
     "statement-balance-vs-current-balance",
+    "interest-after-grace-period",
   ],
   "fees-and-account-terms": ["credit-card-terms", "annual-fee-checklist"],
   "autopay-and-payment-methods": [
     "statement-balance-vs-current-balance",
     "purchase-grace-period",
+    "autopay-payment-did-not-post",
   ],
   "refunds-and-account-credits": [
     "statement-balance-vs-current-balance",
     "unfamiliar-charge-checklist",
+    "refund-after-statement",
   ],
   "repayment-plans": [
     "credit-card-repayment-plan",
     "credit-card-minimum-payments",
+    "multi-card-payoff-calendar",
   ],
   "payoff-strategies": [
     "debt-snowball-vs-avalanche",
     "credit-card-repayment-plan",
+    "which-card-to-pay-first",
   ],
   "minimum-payments": [
     "credit-card-minimum-payments",
@@ -67,27 +78,33 @@ export const readingMap: Record<string, string[]> = {
   "balance-transfers": [
     "balance-transfer-cost-checklist",
     "debt-snowball-vs-avalanche",
+    "balance-transfer-payoff-check",
   ],
   "payment-difficulties": [
     "cant-pay-credit-card-minimum",
     "credit-card-repayment-plan",
+    "prepare-hardship-call",
   ],
-  "earning-rules": ["rewards-after-costs", "find-your-card-fit"],
-  "redemption-value": ["rewards-after-costs", "annual-fee-checklist"],
-  "rewards-after-costs": ["rewards-after-costs", "annual-fee-checklist"],
-  "managing-rewards": ["rewards-after-costs", "keep-or-close-a-card"],
+  "earning-rules": ["rewards-after-costs", "find-your-card-fit", "flat-rate-vs-category-rewards"],
+  "redemption-value": ["rewards-after-costs", "annual-fee-checklist", "rewards-redemption-value-changes"],
+  "rewards-after-costs": ["rewards-after-costs", "annual-fee-checklist", "rewards-value-plan"],
+  "managing-rewards": ["rewards-after-costs", "keep-or-close-a-card", "rewards-before-closing-card"],
   "reward-problems": ["rewards-after-costs", "unfamiliar-charge-checklist"],
   "suspicious-charges": [
     "unfamiliar-charge-checklist",
     "bank-text-verification",
+    "suspicious-alert-response-plan",
   ],
   "scams-and-impersonation": [
     "bank-text-verification",
     "unfamiliar-charge-checklist",
+    "clicked-card-alert-link",
+    "fake-card-issuer-call",
   ],
   "protecting-accounts": [
     "bank-text-verification",
     "credit-freeze-or-fraud-alert",
+    "lost-card-first-steps",
   ],
   "identity-theft-and-credit-files": [
     "credit-freeze-or-fraud-alert",
@@ -97,6 +114,38 @@ export const readingMap: Record<string, string[]> = {
     "unfamiliar-charge-checklist",
     "credit-report-error-checklist",
   ],
+};
+// Each Blog post has a practical Guide; only closely connected posts get a next read.
+export const blogReadingPaths: Record<string, { guide: string; next?: string }> = {
+  "annual-fee-checklist": { guide: "rewards-value-plan", next: "rewards-after-costs" },
+  "keep-or-close-a-card": { guide: "card-comparison-workbook" },
+  "credit-freeze-or-fraud-alert": { guide: "suspicious-alert-response-plan", next: "bank-text-verification" },
+  "purchase-grace-period": { guide: "monthly-card-payment-routine" },
+  "statement-balance-vs-current-balance": { guide: "monthly-card-payment-routine", next: "refund-after-statement" },
+  "utilization-after-paying": { guide: "credit-report-review-routine", next: "lower-limit-higher-utilization" },
+  "authorized-user-agreement": { guide: "credit-report-review-routine" },
+  "bank-text-verification": { guide: "suspicious-alert-response-plan", next: "clicked-card-alert-link" },
+  "unfamiliar-charge-checklist": { guide: "suspicious-alert-response-plan", next: "bank-text-verification" },
+  "rewards-after-costs": { guide: "rewards-value-plan", next: "rewards-redemption-value-changes" },
+  "credit-card-minimum-payments": { guide: "credit-card-repayment-plan", next: "prepare-hardship-call" },
+  "credit-limit-increase-questions": { guide: "card-comparison-workbook" },
+  "rewards-redemption-value-changes": { guide: "rewards-value-plan" },
+  "lower-limit-higher-utilization": { guide: "credit-report-review-routine" },
+  "refund-after-statement": { guide: "monthly-card-payment-routine", next: "purchase-grace-period" },
+  "prepare-hardship-call": { guide: "cant-pay-credit-card-minimum" },
+  "clicked-card-alert-link": { guide: "suspicious-alert-response-plan", next: "unfamiliar-charge-checklist" },
+  "credit-card-rates-fees-box": { guide: "card-comparison-workbook", next: "card-application-denied-next-steps" },
+  "card-application-denied-next-steps": { guide: "card-comparison-workbook" },
+  "flat-rate-vs-category-rewards": { guide: "rewards-value-plan", next: "rewards-before-closing-card" },
+  "rewards-before-closing-card": { guide: "rewards-value-plan" },
+  "why-credit-scores-differ": { guide: "credit-report-review-routine", next: "late-payment-on-credit-report" },
+  "late-payment-on-credit-report": { guide: "credit-report-review-routine" },
+  "autopay-payment-did-not-post": { guide: "monthly-card-payment-routine", next: "interest-after-grace-period" },
+  "interest-after-grace-period": { guide: "monthly-card-payment-routine" },
+  "which-card-to-pay-first": { guide: "multi-card-payoff-calendar", next: "balance-transfer-payoff-check" },
+  "balance-transfer-payoff-check": { guide: "balance-transfer-cost-checklist" },
+  "fake-card-issuer-call": { guide: "suspicious-alert-response-plan", next: "lost-card-first-steps" },
+  "lost-card-first-steps": { guide: "suspicious-alert-response-plan" },
 };
 export const questions: Record<string, string[]> = {
   "choosing-a-card": [
@@ -279,19 +328,45 @@ export const toolMap: Record<
       "Compare a balance with its limit. This calculation does not predict a score.",
   },
   "payments-costs": {
-    title: "Understand your statement",
-    href: "/learn/statement-balance-vs-current-balance/",
+    title: "Understand grace periods",
+    href: articlePath("purchase-grace-period"),
     description:
-      "Separate the statement balance, current balance and amount still due.",
+      "Read how the purchase grace period works and what changes when you carry a balance.",
   },
   "security-disputes": {
-    title: "Review an unfamiliar charge",
-    href: "/learn/unfamiliar-charge-checklist/",
+    title: "Credit freeze vs. fraud alert",
+    href: articlePath("credit-freeze-or-fraud-alert"),
     description:
-      "Organize the details before contacting the issuer through a trusted channel.",
+      "Compare two ways to protect your credit file after a security concern.",
   },
 };
 export const primarySubtopic: Record<string, string> = {
+  "card-comparison-workbook": "choosing-a-card",
+  "rewards-value-plan": "rewards-after-costs",
+  "credit-report-review-routine": "understanding-credit-reports",
+  "monthly-card-payment-routine": "statements-and-payment-timing",
+  "multi-card-payoff-calendar": "repayment-plans",
+  "suspicious-alert-response-plan": "suspicious-charges",
+  "credit-limit-increase-questions": "credit-limits",
+  "rewards-redemption-value-changes": "redemption-value",
+  "lower-limit-higher-utilization": "utilization-and-reporting",
+  "refund-after-statement": "refunds-and-account-credits",
+  "prepare-hardship-call": "payment-difficulties",
+  "clicked-card-alert-link": "scams-and-impersonation",
+  "credit-card-rates-fees-box": "choosing-a-card",
+  "card-application-denied-next-steps": "applications-and-decisions",
+  "flat-rate-vs-category-rewards": "earning-rules",
+  "rewards-before-closing-card": "managing-rewards",
+  "why-credit-scores-differ": "credit-scores-and-changes",
+  "late-payment-on-credit-report": "correcting-report-problems",
+  "autopay-payment-did-not-post": "autopay-and-payment-methods",
+  "interest-after-grace-period": "interest-and-grace-periods",
+  "which-card-to-pay-first": "payoff-strategies",
+  "balance-transfer-payoff-check": "balance-transfers",
+  "fake-card-issuer-call": "scams-and-impersonation",
+  "lost-card-first-steps": "protecting-accounts",
+  "college-credit-card-agreements-2026": "choosing-a-card",
+  "cfpb-card-trends-update-2026": "applications-and-decisions",
   "credit-card-repayment-plan": "repayment-plans",
   "debt-snowball-vs-avalanche": "payoff-strategies",
   "credit-card-minimum-payments": "minimum-payments",
@@ -315,6 +390,7 @@ export function getConnections() {
   const articles = getArticles();
   const articleLinks = articles.map((a) => ({
     slug: a.slug,
+    kind: a.news ? "News" : isBlogPost(a.slug) ? "Blog post" : "Guide",
     title: a.title,
     description: a.description,
     category: a.category,
@@ -340,35 +416,35 @@ export function getConnections() {
     })),
     articles: articleLinks.filter((a) => a.topic === t.slug),
   }));
+  const blogNavigation = navigation.filter((t) => t.articles.some((a) => a.kind === "Blog post"));
   const aliases: Record<string, string> = {};
   const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
   const add = (label: string, url: string) => {
     aliases[key(label)] = url;
   };
   for (const a of articleLinks) add(a.title, a.href);
-  for (const t of navigation) {
+  for (const t of blogNavigation) {
     add(t.title, t.href);
-    for (const g of t.groups) add(g.title, g.href);
+    for (const g of t.groups.filter((group) => group.articles.some((a) => a.kind === "Blog post" && a.topic === t.slug))) add(g.title, g.href);
   }
   for (const p of getProfiles()) {
     add(p.label, "/cards/" + p.slug + "/");
     add(p.name, "/cards/" + p.slug + "/");
   }
   for (const [label, url] of Object.entries({
-    "First & secured cards": "/topics/credit-cards/choosing-a-card/",
+    "First & secured cards": articlePath("find-your-card-fit"),
     "Credit limits & building credit": "/topics/credit-cards/credit-limits/",
     "Suspicious charges & card fraud":
       "/topics/security-disputes/suspicious-charges/",
-    "A credit freeze or a fraud alert?": "/learn/credit-freeze-or-fraud-alert/",
-    "Repayment & getting help": "/topics/debt-repayment/payment-difficulties/",
+    "A credit freeze or a fraud alert?": articlePath("credit-freeze-or-fraud-alert"),
+    "Repayment & getting help": articlePath("credit-card-repayment-plan"),
     "Something wrong on your credit report?":
       "/learn/credit-report-error-checklist/",
-    "Disputes & reporting errors":
-      "/topics/credit-health/correcting-report-problems/",
+    "Disputes & reporting errors": articlePath("credit-report-error-checklist"),
     "Travel rewards or cash back?": "/compare/",
-    "Fees versus real value": "/learn/rewards-after-costs/",
+    "Fees versus real value": articlePath("rewards-after-costs"),
     "The interest-free window your next purchase may depend on":
-      "/learn/purchase-grace-period/",
+      "/journal/purchase-grace-period/",
   }))
     add(label, url);
   const searchItems = [
@@ -376,23 +452,23 @@ export function getConnections() {
       title: a.title,
       description: a.description,
       href: a.href,
-      kind: "Guide",
+      kind: a.kind,
     })),
-    ...navigation.flatMap((t) => [
+    ...blogNavigation.flatMap((t) => [
       {
         title: t.title,
         description: t.description,
         href: t.href,
         kind: "Topic",
       },
-      ...t.groups.map((g) => ({
+      ...t.groups.filter((group) => group.articles.some((a) => a.kind === "Blog post" && a.topic === t.slug)).map((g) => ({
         title: g.title,
         description: g.description,
         href: g.href,
         kind: t.title,
       })),
     ]),
-    ...Object.values(toolMap).map((t) => ({ ...t, kind: "Tool" })),
+    ...Object.values(toolMap).map((t) => ({ ...t, kind: t.href.startsWith("/learn/") ? "Guide" : "Tool" })),
     ...[
       {
         title: "Wallet check-up",
@@ -418,40 +494,57 @@ export function getConnections() {
   };
   return { navigation, articleLinks, aliases, searchItems, home };
 }
-export const contextualLinks = [
-  { phrase: "payoff strategies", href: "/learn/debt-snowball-vs-avalanche/" },
-  {
-    phrase: "repayment-plan guide",
-    href: "/learn/credit-card-repayment-plan/",
-  },
-  {
-    phrase: "payment-difficulties guide",
-    href: "/learn/cant-pay-credit-card-minimum/",
-  },
-  {
-    phrase: "balance transfer",
-    href: "/learn/balance-transfer-cost-checklist/",
-  },
-  { phrase: "purchase grace period", href: "/learn/purchase-grace-period/" },
-  { phrase: "authorized user", href: "/learn/authorized-user-agreement/" },
-  {
-    phrase: "statement balance",
-    href: "/learn/statement-balance-vs-current-balance/",
-  },
-  { phrase: "utilization", href: "/learn/utilization-after-paying/" },
-  { phrase: "annual fee", href: "/learn/annual-fee-checklist/" },
-  {
-    phrase: "credit report",
-    href: "/topics/credit-health/understanding-credit-reports/",
-  },
-  {
-    phrase: "identity theft",
-    href: "/topics/security-disputes/identity-theft-and-credit-files/",
-  },
-  {
-    phrase: "minimum payment",
-    href: "/topics/debt-repayment/minimum-payments/",
-  },
-  { phrase: "credit freeze", href: "/learn/credit-freeze-or-fraud-alert/" },
-  { phrase: "rewards", href: "/learn/rewards-after-costs/" },
+// Phrases that link to the page that explains them best. The first match of each target is
+// linked once per article (see components/contextual-text.tsx). Longer phrases win over shorter ones.
+const linkTerms: [phrase: string, href: string][] = [
+  ["payoff strategies", articlePath("debt-snowball-vs-avalanche")],
+  ["debt snowball", articlePath("debt-snowball-vs-avalanche")],
+  ["debt avalanche", articlePath("debt-snowball-vs-avalanche")],
+  ["repayment plan", articlePath("credit-card-repayment-plan")],
+  ["repayment-plan guide", articlePath("credit-card-repayment-plan")],
+  ["payment-difficulties guide", articlePath("cant-pay-credit-card-minimum")],
+  ["hardship program", articlePath("prepare-hardship-call")],
+  ["balance transfer", articlePath("balance-transfer-cost-checklist")],
+  ["promotional rate", articlePath("balance-transfer-payoff-check")],
+  ["purchase grace period", articlePath("purchase-grace-period")],
+  ["grace period", articlePath("purchase-grace-period")],
+  ["trailing interest", articlePath("interest-after-grace-period")],
+  ["residual interest", articlePath("interest-after-grace-period")],
+  ["APR", subtopicPath("payments-costs", "interest-and-grace-periods")],
+  ["cash advance", subtopicPath("payments-costs", "interest-and-grace-periods")],
+  ["authorized user", articlePath("authorized-user-agreement")],
+  ["statement balance", articlePath("statement-balance-vs-current-balance")],
+  ["current balance", articlePath("statement-balance-vs-current-balance")],
+  ["closing date", subtopicPath("payments-costs", "statements-and-payment-timing")],
+  ["due date", articlePath("monthly-card-payment-routine")],
+  ["autopay", articlePath("autopay-payment-did-not-post")],
+  ["utilization", articlePath("utilization-after-paying")],
+  ["credit limit", articlePath("credit-limit-increase-questions")],
+  ["annual fee", articlePath("annual-fee-checklist")],
+  ["rates and fees", articlePath("credit-card-rates-fees-box")],
+  ["cardholder agreement", articlePath("credit-card-terms")],
+  ["credit report", subtopicPath("credit-health", "understanding-credit-reports")],
+  ["credit score", articlePath("why-credit-scores-differ")],
+  ["late payment", articlePath("late-payment-on-credit-report")],
+  ["hard inquiry", subtopicPath("credit-cards", "applications-and-decisions")],
+  ["adverse action notice", articlePath("card-application-denied-next-steps")],
+  ["identity theft", subtopicPath("security-disputes", "identity-theft-and-credit-files")],
+  ["minimum payment", subtopicPath("debt-repayment", "minimum-payments")],
+  ["credit freeze", articlePath("credit-freeze-or-fraud-alert")],
+  ["fraud alert", articlePath("credit-freeze-or-fraud-alert")],
+  ["phishing", articlePath("clicked-card-alert-link")],
+  ["unfamiliar charge", articlePath("unfamiliar-charge-checklist")],
+  ["billing error", subtopicPath("security-disputes", "disputes-and-recovery")],
+  ["dispute", subtopicPath("security-disputes", "disputes-and-recovery")],
+  ["refund", articlePath("refund-after-statement")],
+  ["redemption value", articlePath("rewards-redemption-value-changes")],
+  ["flat-rate", articlePath("flat-rate-vs-category-rewards")],
+  ["bonus categories", articlePath("flat-rate-vs-category-rewards")],
+  ["rewards", articlePath("rewards-after-costs")],
+  ["cash back", "/cards/cash-back/"],
+  ["travel rewards", "/cards/travel/"],
+  ["secured card", "/cards/building-credit/"],
+  ["business card", "/cards/business/"],
+  ["glossary", "/glossary/"],
 ];
+export const contextualLinks = linkTerms.map(([phrase, href]) => ({ phrase, href }));

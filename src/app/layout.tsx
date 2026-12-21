@@ -1,4 +1,5 @@
 import {ConnectedFooter} from "@/components/connected-footer";
+import Script from "next/script";
 import type { Metadata } from "next";
 import { DesignPage } from "@/components/design-page";
 import Link from "next/link";
@@ -10,10 +11,11 @@ import "./globals.css";
 import "./editorial.css";
 import "./redesign.css";
 import "./publication.css";
+import "./site-v3.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — A better hand starts here`,
+    default: `${siteName}: a better hand starts here`,
     template: `%s | ${siteName}`,
   },
   description:
@@ -29,11 +31,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {process.env.NODE_ENV === "development" && (
+          <Script
+            src="//unpkg.com/react-grab/dist/index.global.js"
+            crossOrigin="anonymous"
+            strategy="beforeInteractive"
+          />
+        )}
         <link
           rel="preload"
-          href="/fonts/hanken.ttf"
+          href="/fonts/archivo-var.woff2"
           as="font"
-          type="font/ttf"
+          type="font/woff2"
           crossOrigin="anonymous"
         />
       </head>
@@ -45,6 +54,9 @@ export default function RootLayout({
         {children}
         <ConnectedFooter/>
 
+        {process.env.NODE_ENV === "development" && process.env.REACTOR_TOKEN && process.env.REACTOR_URL ? (
+          <script src={process.env.REACTOR_URL + "/overlay.js"} data-session={process.env.REACTOR_TOKEN} defer />
+        ) : null}
       </body>
     </html>
   );

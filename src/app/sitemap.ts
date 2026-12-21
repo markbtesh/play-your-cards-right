@@ -1,4 +1,4 @@
-import {getConnections} from "@/lib/connections";
+import {articlePath,getConnections} from "@/lib/connections";
 import type { MetadataRoute } from "next";
 import { getArticles, getProfiles, topics } from "@/lib/content";
 import { indexable, siteUrl } from "@/lib/site";
@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     "/",
-    ...getConnections().navigation.flatMap(t=>t.groups.map(g=>g.href)),
+    ...getConnections().navigation.flatMap(t=>t.groups.filter(g=>g.articles.some(a=>a.kind==="Blog post"&&a.topic===t.slug)).map(g=>g.href)),
     "/tools/",
     "/wallet/",
     "/glossary/",
@@ -17,11 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...topics.map((topic) => `/topics/${topic.slug}/`),
     "/learn/",
     "/journal/",
+    "/news/",
     "/about/",
     "/methodology/",
     "/disclosure/",
     "/privacy/",
     ...getProfiles().map((p) => `/cards/${p.slug}/`),
-    ...getArticles().map((a) => `/learn/${a.slug}/`),
+    ...getArticles().map((a) => articlePath(a.slug)),
   ].map((path) => ({ url: new URL(path, siteUrl).href }));
 }

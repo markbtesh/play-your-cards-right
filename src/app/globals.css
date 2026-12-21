@@ -16,15 +16,19 @@
   --muted: #697580;
   --line: #dce1e5;
   --paper: #f5f6f7;
-  --sans: "DM Sans", Arial, sans-serif;
+  --sans: var(--font-sans);
   --serif: var(--sans);
+  --site-header-height: 84px;
 }
 * {
   box-sizing: border-box;
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 30px;
+  scroll-padding-top: calc(var(--site-header-height) + 16px);
+}
+@media (max-width: 1000px) {
+  :root { --site-header-height: 76px; }
 }
 body {
   margin: 0;
@@ -77,10 +81,12 @@ h3 {
   letter-spacing: -0.055em;
 }
 h1 {
+  font-weight: 600;
   font-size: clamp(54px, 6.5vw, 96px);
   line-height: 1.02;
 }
 h2 {
+  font-weight: 600;
   font-size: 50px;
   line-height: 1.08;
 }
@@ -308,7 +314,7 @@ select:focus-visible {
 }
 .hero h1 {
   font-size: clamp(80px, 8.8vw, 145px);
-  font-weight: 500;
+  font-weight:600;
   letter-spacing: -0.078em;
   line-height: 0.94;
   margin-top: 34px;
@@ -756,8 +762,8 @@ select:focus-visible {
   box-shadow: 0 25px 40px -20px #102f4060;
 }
 .profile-hero-art > span {
-  font-size: 10px;
-  color: var(--muted);
+  font-size: 12px;
+  color: #243d54;
 }
 .detail-layout {
   display: grid;
@@ -1724,7 +1730,7 @@ select:focus-visible {
 .comparison-toolbar h2 {
   font-family: var(--editorial);
   font-size: clamp(23px, 3vw, 34px);
-  font-weight: 400;
+  font-weight:600;
 }
 .comparison-toolbar button {
   border: 1px solid #bacddb;
@@ -2026,7 +2032,7 @@ select:focus-visible {
   font-weight: 100 900;
   font-display: swap;
 }
-:root { --sans: Inter, Arial, sans-serif; }
+:root { --sans: var(--font-sans); }
 body { font-size: 16px; }
 h1, h2, h3 { font-family: var(--sans); }
 .card-menu-panel { width: min(1400px, calc(100vw - 64px)); color: var(--navy); padding: 30px; }

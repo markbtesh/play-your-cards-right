@@ -1,6 +1,6 @@
 import type { Article } from "@/lib/content";
-import { getArticles, topics } from "@/lib/content";
-import { getConnections } from "@/lib/connections";
+import { getGuides, topics } from "@/lib/content";
+import { articlePath, getConnections } from "@/lib/connections";
 import { editorialNote, topicLead } from "@/lib/editorial";
 import { EditorialNewsletter } from "./editorial-newsletter";
 import { EditorialBrowser } from "./editorial-browser";
@@ -9,19 +9,21 @@ type Preview = Pick<
   | "slug"
   | "title"
   | "description"
-  | "minutes"
   | "topic"
   | "coverImage"
   | "image"
+  | "news"
 >;
 export function StoryCard({
   article: a,
   image = false,
   feature = false,
+  showTopic = true,
 }: {
   article: Preview;
   image?: boolean;
   feature?: boolean;
+  showTopic?: boolean;
 }) {
   const topic = topics.find((t) => t.slug === a.topic);
   const Heading = feature ? "h2" : "h3";
@@ -32,7 +34,7 @@ export function StoryCard({
         (feature ? " ed-story-feature" : "") +
         (image ? " ed-story-photo" : "")
       }
-      href={"/learn/" + a.slug + "/"}
+      href={articlePath(a.slug)}
     >
       {image && (
         <img
@@ -44,12 +46,9 @@ export function StoryCard({
         />
       )}
       <div className="ed-story-copy">
-        <span className="ed-kicker">{topic?.title}</span>
+        {showTopic && topic && <span className="ed-kicker">{a.news ? "News · " : ""}{topic.title}</span>}
         <Heading>{a.title}</Heading>
         <p>{a.description}</p>
-        <span className="ed-story-meta">
-          {a.minutes} min read <span aria-hidden="true">·</span> Read guide
-        </span>
       </div>
     </a>
   );
@@ -58,8 +57,8 @@ export function BrowseGuides({ list = false }: { list?: boolean }) {
   return (
     <EditorialBrowser
       layout={list ? "list" : "grid"}
-      topics={topics}
-      stories={getArticles()
+      topics={[]}
+      stories={getGuides()
         .slice()
         .reverse()
         .map((a) => ({
@@ -79,23 +78,17 @@ export function TopicDirectory() {
       <div className="ed-section-heading">
         <div>
           <span className="ed-kicker">Explore by subject</span>
-          <h2>Find a clearer starting point.</h2>
+          <h2>Browse credit topics</h2>
         </div>
       </div>
-      <div className="ed-topic-index">
-        {navigation.map((t) => (
-          <section key={t.slug}>
-            <h3>
-              <a href={t.href}>{t.title}</a>
-            </h3>
-            <ul>
-              {t.groups.map((g) => (
-                <li key={g.slug}>
-                  <a href={g.href}>{g.title}</a>
-                </li>
-              ))}
-            </ul>
-          </section>
+      <div className="ed-topic-index ed-topic-index-v3">
+        {navigation.map((t, index) => (
+          <a href={t.href} key={t.slug} className="ed-topic-choice">
+            <span className="ed-topic-choice-number">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{t.title}</h3>
+            <p>{t.description}</p>
+            <span className="ed-topic-choice-action">Explore the topic <span aria-hidden="true">↗</span></span>
+          </a>
         ))}
       </div>
     </section>
@@ -103,8 +96,8 @@ export function TopicDirectory() {
 }
 export function TopicCollection({ slug }: { slug: string }) {
   const t = getConnections().navigation.find((t) => t.slug === slug)!;
-  const lead = getArticles().find((a) => a.slug === topicLead[slug])!;
-  const others = t.articles.filter((a) => a.slug !== lead.slug);
+  const lead = getGuides().find((a) => a.slug === topicLead[slug])!;
+  const others = t.articles.filter((a) => a.kind === "Guide" && a.slug !== lead.slug);
   return (
     <>
       {slug === "debt-repayment" && (
@@ -132,22 +125,18 @@ export function TopicCollection({ slug }: { slug: string }) {
       )}
       <section className="ed-topic-feature">
         <article>
-          <StoryCard article={lead} image feature />
+          <StoryCard article={lead} image feature showTopic={false} />
         </article>
         <aside className="ed-topic-rail">
           <span className="ed-kicker">Also in {t.title.toLowerCase()}</span>
           {others.slice(0, 2).map((a) => (
             <article key={a.slug}>
-              <StoryCard article={a} />
+              <StoryCard article={a} showTopic={false} />
             </article>
           ))}
           <a className="ed-tool-panel" href={t.tool.href}>
-            <span className="ed-kicker">Put it into practice</span>
             <h3>{t.tool.title}</h3>
             <p>{t.tool.description}</p>
-            <span className="ed-text-link">
-              Open {slug === "security-disputes" ? "the checklist" : "the tool"}
-            </span>
           </a>
         </aside>
       </section>
@@ -157,7 +146,7 @@ export function TopicCollection({ slug }: { slug: string }) {
           <div>
             {others.slice(2).map((a) => (
               <article key={a.slug}>
-                <StoryCard article={a} />
+                <StoryCard article={a} showTopic={false} />
               </article>
             ))}
           </div>
@@ -166,8 +155,7 @@ export function TopicCollection({ slug }: { slug: string }) {
       <section className="ed-subtopics">
         <div className="ed-section-heading">
           <div>
-            <span className="ed-kicker">Go deeper</span>
-            <h2>Find the question you came with.</h2>
+            <h2>Subtopics</h2>
           </div>
           <a className="ed-text-link" href="/learn/">
             Browse all guides
@@ -189,9 +177,6 @@ export function TopicCollection({ slug }: { slug: string }) {
                 </li>
               ))}
             </ul>
-            <a className="ed-small-link" href={g.href}>
-              View subject
-            </a>
           </section>
         ))}
       </section>
@@ -272,8 +257,10 @@ export function ComparisonTable({ slug }: { slug: string }) {
   } else return null;
   return (
     <div className="ed-table-wrap">
+      <h3>{caption}</h3>
+      <div className="ed-table-scroll">
       <table>
-        <caption>{caption}</caption>
+        <caption className="sr-only">{caption}</caption>
         <thead>
           <tr>
             {heads.map((h, i) => (
@@ -299,6 +286,7 @@ export function ComparisonTable({ slug }: { slug: string }) {
           ))}
         </tbody>
       </table>
+      </div>
       <p>
         Illustrative comparison. Check your account terms and the linked
         official guidance.

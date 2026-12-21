@@ -74,7 +74,7 @@ for (const src of scripts) {
 }
 assert.ok(gzipBytes < 200_000, `Initial script budget exceeded: ${gzipBytes}`);
 assert.ok(
-  home.includes("Your") && home.includes("move"),
+  home.includes("Know the card"),
   "Hero headline missing from server HTML",
 );
 console.log(

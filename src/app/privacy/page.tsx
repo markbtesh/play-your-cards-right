@@ -23,6 +23,11 @@ export default function Privacy() {
           selections stay in your browser’s current page state and are not
           submitted to an application server.
         </p>
+        <p>
+          The comment form is a preview. Names, email addresses, and comment
+          text entered there stay in the current page state. Previewing a
+          comment does not send, publish, or save it.
+        </p>
         <h2>Hosting and external links</h2>
         <p>
           The hosting provider may process requests and security logs under its
